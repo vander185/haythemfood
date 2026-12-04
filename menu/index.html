@@ -7,34 +7,88 @@
 <meta name="description" content="La carte de Haythem Food, snack halal Chaussée d'Anvers 25A à Bruxelles : dürüms, sandwichs, panini, tacos, kapsalon, menus, assiettes, grillades, tajines, sauces, boissons et desserts.">
 <meta name="theme-color" content="#061029">
 <link rel="canonical" href="https://haythemfood.com/menu/">
+<link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/">
+<link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl">
+<link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en">
+<link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es">
+<link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/">
 <link rel="icon" href="../icons/favicon.png">
 <meta property="og:title" content="La carte · Haythem Food">
-<meta property="og:image" content="https://haythemfood.com/menu/p-1.jpg?v=2">
+<meta property="og:image" content="https://haythemfood.com/menu/p-1.jpg?v=3">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#061029}
 body{font:600 15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f9e29c;background:radial-gradient(900px 500px at 50% 0%,#1b3d8c55,transparent 70%),#061029;min-height:100vh}
-.pages{max-width:900px;margin:0 auto;padding:10px 8px 96px;display:flex;flex-direction:column;gap:10px}
+.lg{position:sticky;top:0;z-index:2;display:flex;gap:6px;justify-content:center;padding:10px 8px calc(8px);background:linear-gradient(180deg,#061029 70%,#06102900)}
+.lg button{font:800 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;border:1px solid #d4af3780;background:#0c1b3e;color:#f9e29c;cursor:pointer}
+.lg button.on{color:#1a1200;background:linear-gradient(180deg,#fff2b8,#f9e29c 30%,#d4af37 70%,#b8902a);border-color:transparent}
+.pages{max-width:900px;margin:0 auto;padding:4px 8px 96px;display:flex;flex-direction:column;gap:10px}
 .pages img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 28px #000a;background:#0c1b3e;aspect-ratio:1240/1754}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#06102900,#061029 40%)}
 .bar a{flex:1;max-width:260px;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 10px;border-radius:14px;color:#1a1200;background:linear-gradient(180deg,#fff2b8,#f9e29c 30%,#d4af37 70%,#b8902a);box-shadow:0 8px 20px #000a}
 .bar a.o{color:#f9e29c;background:#0c1b3e;border:1px solid #d4af3780}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{.bar{display:none}.pages{padding:0;gap:0}.pages img{border-radius:0;box-shadow:none;page-break-after:always}}
+@media print{.bar,.lg{display:none}.pages{padding:0;gap:0}.pages img{border-radius:0;box-shadow:none;page-break-after:always}}
 </style>
 </head>
 <body>
 <h1>Haythem Food · La carte</h1>
-<div class="pages">
-  <img src="p-1.jpg?v=2" alt="La carte Haythem Food, page 1 : Dürüms, Sandwichs, Panini" width="1240" height="1754">
-  <img src="p-2.jpg?v=2" alt="Page 2 : Tacos, Kapsalon, Menus" width="1240" height="1754" loading="lazy">
-  <img src="p-3.jpg?v=2" alt="Page 3 : Bicky, Assiettes, Grillades, Spécialités" width="1240" height="1754" loading="lazy">
-  <img src="p-4.jpg?v=2" alt="Page 4 : Salades, Frites et plus, Sauces, Suppléments" width="1240" height="1754" loading="lazy">
-  <img src="p-5.jpg?v=2" alt="Page 5 : Boissons, Desserts" width="1240" height="1754" loading="lazy">
+<div class="lg" id="lg"></div>
+<div class="pages" id="pages">
+  <img src="p-1.jpg?v=3" alt="La carte Haythem Food, page 1" width="1240" height="1754">
+  <img src="p-2.jpg?v=3" alt="La carte Haythem Food, page 2" width="1240" height="1754" loading="lazy">
+  <img src="p-3.jpg?v=3" alt="La carte Haythem Food, page 3" width="1240" height="1754" loading="lazy">
+  <img src="p-4.jpg?v=3" alt="La carte Haythem Food, page 4" width="1240" height="1754" loading="lazy">
+  <img src="p-5.jpg?v=3" alt="La carte Haythem Food, page 5" width="1240" height="1754" loading="lazy">
 </div>
 <div class="bar">
-  <a class="o" href="../carte.pdf?v=2" download="Carte-Haythem-Food.pdf">⬇ PDF</a>
-  <a href="../">🛒 Commander</a>
+  <a class="o" id="pdf" href="../carte.pdf?v=3" download="Carte-Haythem-Food.pdf">⬇ PDF</a>
+  <a id="go" href="../">🛒 Commander</a>
 </div>
+<script>
+/* La carte dans la langue du client : ?lang=nl, sinon la langue déjà choisie sur le site, sinon celle du téléphone */
+(function () {
+  var V = '3', L = ['fr', 'nl', 'en', 'es', 'ar'];
+  var T = {
+    fr: { b: 'FR', t: 'La carte · Haythem Food · Snack halal Bruxelles', a: 'La carte Haythem Food, page ', o: '🛒 Commander', h: 'Haythem Food · La carte' },
+    nl: { b: 'NL', t: 'De kaart · Haythem Food · Halal snackbar Brussel', a: 'De kaart van Haythem Food, pagina ', o: '🛒 Bestellen', h: 'Haythem Food · De kaart' },
+    en: { b: 'EN', t: 'Menu · Haythem Food · Halal snack bar Brussels', a: 'Haythem Food menu, page ', o: '🛒 Order', h: 'Haythem Food · Menu' },
+    es: { b: 'ES', t: 'La carta · Haythem Food · Snack halal Bruselas', a: 'La carta de Haythem Food, página ', o: '🛒 Pedir', h: 'Haythem Food · La carta' },
+    ar: { b: 'عربي', t: 'قائمة الطعام · هيثم فود · مطعم حلال في بروكسل', a: 'قائمة طعام هيثم فود، صفحة ', o: '🛒 اطلب الآن', h: 'هيثم فود · قائمة الطعام' }
+  };
+  function pick() {
+    try { var q = new URLSearchParams(location.search).get('lang'); if (L.indexOf(q) > -1) return q; } catch (e) {}
+    try { var s = localStorage.getItem('hflang'); if (L.indexOf(s) > -1) return s; } catch (e) {}
+    try { var n = navigator.languages || [navigator.language || '']; for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (L.indexOf(c) > -1) return c; } } catch (e) {}
+    return 'fr';
+  }
+  function show(l, push) {
+    var t = T[l], dir = l === 'fr' ? '' : l + '/';
+    document.documentElement.lang = l;
+    document.title = t.t;
+    document.querySelector('h1').textContent = t.h;
+    var im = document.querySelectorAll('#pages img');
+    for (var i = 0; i < im.length; i++) { im[i].src = dir + 'p-' + (i + 1) + '.jpg?v=' + V; im[i].alt = t.a + (i + 1); }
+    var p = document.getElementById('pdf');
+    p.href = '../carte' + (l === 'fr' ? '' : '-' + l) + '.pdf?v=' + V;
+    p.setAttribute('download', 'Carte-Haythem-Food' + (l === 'fr' ? '' : '-' + l.toUpperCase()) + '.pdf');
+    var g = document.getElementById('go');
+    g.textContent = t.o; g.href = '../' + (l === 'fr' ? '' : '?lang=' + l);
+    var bs = document.querySelectorAll('#lg button');
+    for (var j = 0; j < bs.length; j++) bs[j].className = bs[j].dataset.l === l ? 'on' : '';
+    try { localStorage.setItem('hflang', l); } catch (e) {}
+    if (push) try { history.replaceState(null, '', location.pathname + (l === 'fr' ? '' : '?lang=' + l)); } catch (e) {}
+  }
+  var box = document.getElementById('lg');
+  L.forEach(function (l) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.l = l; b.lang = l; b.textContent = T[l].b;
+    b.onclick = function () { show(l, true); window.scrollTo(0, 0); };
+    box.appendChild(b);
+  });
+  show(pick(), false);
+})();
+</script>
 </body>
 </html>

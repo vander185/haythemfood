@@ -1,7 +1,15 @@
 /* ===== CONFIG & RÉGLAGES DYNAMIQUES — accès aux réglages : 5 clics sur le logo + code ===== */
 let CF = {};
 try { CF = JSON.parse(localStorage.getItem('hfc') || '{}') || {}; } catch (e) {}
-let lang = localStorage.getItem('hflang') || 'fr';
+/* Langue : ?lang=nl dans l'adresse (liens Google), sinon le choix déjà fait, sinon la langue du téléphone */
+const LANGS = ['fr', 'nl', 'en', 'es', 'ar'];
+const SCRP = /\/(cuisine|file)\//.test(location.pathname);
+let lang = (() => {
+  try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) { localStorage.setItem('hflang', q); return q; } } catch (e) {}
+  const s0 = localStorage.getItem('hflang'); if (LANGS.includes(s0)) return s0;
+  try { if (!SCRP) for (const l of (navigator.languages || [navigator.language || ''])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; } } catch (e) {}
+  return 'fr';
+})();
 
 const TR = {
   nl: {
@@ -70,7 +78,7 @@ const TR = {
     'Paiement au comptoir': 'Betaling aan de toonbank', 'Heure de retrait': 'Afhaaltijd',
     'Dès que possible': 'Zo snel mogelijk', 'Remarque pour la commande': 'Opmerking bij de bestelling',
     'Remarque (ex. sans oignons)': 'Opmerking (bv. zonder ui)', 'Suivant': 'Volgende',
-    ' article': ' artikel', ' articles': ' artikels', 'TVA': 'btw', 'N°': 'Nr.', 'Voir mon panier': 'Mijn mandje',
+    ' article': ' artikel', ' articles': ' artikels', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snackbar in Brussel · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snackbar in Brussel (Antwerpsesteenweg): dürüms, tacos, kapsalon, grillgerechten en tajines. Bestel online, hier opeten of meenemen.", "Frites": "Frietjes", "Vos frites ?": "Uw frietjes?", "Frites dedans": "Frietjes erin", "Frites à part": "Frietjes apart", "dedans": "erin", "à part": "apart", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Frietjes inbegrepen: erin of apart, naar keuze.", "Frites comprises (dedans ou à part)": "Frietjes inbegrepen (erin of apart)", 'TVA': 'btw', 'N°': 'Nr.', 'Voir mon panier': 'Mijn mandje',
     'Rechercher un plat…': 'Zoek een gerecht…', 'Cuisine halal': 'Halal keuken',
     'Faite minute': 'Vers bereid', 'Sur place ou à emporter': 'Ter plaatse of meenemen',
     'Appeler': 'Bellen', 'Itinéraire': 'Route', 'Donner un avis': 'Beoordeel ons',
@@ -169,7 +177,7 @@ const TR = {
     'Paiement au comptoir': 'Pay at the counter', 'Heure de retrait': 'Pickup time',
     'Dès que possible': 'As soon as possible', 'Remarque pour la commande': 'Note for the order',
     'Remarque (ex. sans oignons)': 'Note (e.g. no onions)', 'Suivant': 'Next',
-    ' article': ' item', ' articles': ' items', 'TVA': 'VAT', 'N°': 'No.', 'Voir mon panier': 'View my basket',
+    ' article': ' item', ' articles': ' items', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snack bar in Brussels · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snack bar in Brussels (Chaussée d’Anvers): dürüms, tacos, kapsalon, grills and tajines. Order online — eat in or take away.", "Frites": "Fries", "Vos frites ?": "Your fries?", "Frites dedans": "Fries inside", "Frites à part": "Fries on the side", "dedans": "inside", "à part": "on the side", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Fries included: inside or on the side, your choice.", "Frites comprises (dedans ou à part)": "Fries included (inside or on the side)", 'TVA': 'VAT', 'N°': 'No.', 'Voir mon panier': 'View my basket',
     'Rechercher un plat…': 'Search a dish…', 'Cuisine halal': 'Halal kitchen',
     'Faite minute': 'Made to order', 'Sur place ou à emporter': 'Eat in or takeaway',
     'Appeler': 'Call', 'Itinéraire': 'Directions', 'Donner un avis': 'Leave a review',
@@ -228,7 +236,7 @@ const TR = {
     "Remarque pour la commande": "Nota para el pedido",
     "Remarque (ex. sans oignons)": "Nota (p. ej. sin cebolla)",
     "Suivant": "Siguiente",
-    " article": " artículo", "TVA": "IVA", "N°": "N.º",
+    " article": " artículo", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Snack halal en Bruselas · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, snack halal en Bruselas (Chaussée d’Anvers): dürüms, tacos, kapsalon, parrilladas y tajines. Pide online, para comer aquí o para llevar.", "Frites": "Patatas fritas", "Vos frites ?": "¿Tus patatas?", "Frites dedans": "Patatas dentro", "Frites à part": "Patatas aparte", "dedans": "dentro", "à part": "aparte", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Patatas fritas incluidas: dentro o aparte, como prefieras.", "Frites comprises (dedans ou à part)": "Patatas incluidas (dentro o aparte)", "TVA": "IVA", "N°": "N.º",
     " articles": " artículos",
     "Voir mon panier": "Ver mi cesta",
     "Rechercher un plat…": "Buscar un plato…",
@@ -402,7 +410,7 @@ const TR = {
     "Remarque pour la commande": "ملاحظة على الطلب",
     "Remarque (ex. sans oignons)": "ملاحظة (مثلاً بدون بصل)",
     "Suivant": "التالي",
-    " article": " صنف", "TVA": "رقم الضريبة", "N°": "رقم",
+    " article": " صنف", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "مطعم حلال في بروكسل · دُروم، تاكوس، كابسالون", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "هيثم فود، مطعم حلال في بروكسل (Chaussée d’Anvers): دُروم، تاكوس، كابسالون، مشاوي وطواجن. اطلب أونلاين، للأكل في المطعم أو للأخذ.", "Frites": "البطاطا المقلية", "Vos frites ?": "البطاطا المقلية؟", "Frites dedans": "البطاطا في الداخل", "Frites à part": "البطاطا على حدة", "dedans": "في الداخل", "à part": "على حدة", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 البطاطا المقلية مشمولة: في الداخل أو على حدة، حسب اختيارك.", "Frites comprises (dedans ou à part)": "البطاطا مشمولة (في الداخل أو على حدة)", "TVA": "رقم الضريبة", "N°": "رقم",
     " articles": " أصناف",
     "Voir mon panier": "عرض سلّتي",
     "Rechercher un plat…": "ابحث عن طبق…",
@@ -550,12 +558,14 @@ const TR = {
     "Venez la récupérer au comptoir": "تعال لاستلامه من الكاونتر"
   }
 };
-const TFR = { WA_PH: '📲 WhatsApp pour être prévenu quand c’est prêt (facultatif)', WA_OK: '📲 Vous recevrez un WhatsApp dès que c’est prêt' };
+/* noms affichés en français (le nom interne reste, pour les commandes et la cuisine) */
+const FRN = { 'Extra sauce': 'Sauce en plus', 'Supplément Extra sauce': 'Sauce en plus' };
+const TFR = { ...FRN, WA_PH: '📲 WhatsApp pour être prévenu quand c’est prêt (facultatif)', WA_OK: '📲 Vous recevrez un WhatsApp dès que c’est prêt' };
 /* traductions naturelles (lang.js) : elles complètent et remplacent celles ci-dessus */
 if (window.HFL && HFL.UI) for (const k in HFL.UI) TR[k] = Object.assign(TR[k] || {}, HFL.UI[k]);
 const T = s => (TR[lang] || {})[s] || TFR[s] || (lang !== 'fr' && window.HFL && HFL.exact(s, lang)) || s;
 /* nom d'un plat pour le client (la cuisine et WhatsApp gardent toujours le nom français) */
-const TN = s => lang === 'fr' || !window.HFL ? s : HFL.TN(s, lang);
+const TN = s => lang === 'fr' ? (FRN[s] || s) : !window.HFL ? s : HFL.TN(s, lang);
 /* « Allergènes : » en français, « Allergens: » ailleurs */
 const colon = () => lang === 'fr' ? ' : ' : ': ';
 const sepL = () => lang === 'ar' ? '، ' : ', ';
@@ -580,6 +590,8 @@ const DEFAULT_CFG = {
   footer: '25A Chaussée d’Anvers, 1000 Bruxelles · Cuisine halal · Faite minute',
   galTitle: '✨ Nos incontournables',
   accNote: 'Accompagnement : salade composée, frites, sauces',
+  friCats: 'Dürüms, Sandwichs',
+  accCats: 'Assiettes, Grillades',
   dp: 1.5,
   logoUrl: '',
   heroBg: '',
@@ -1141,7 +1153,7 @@ const goutTxt = g => g ? hot(g[0]) + g[1] : '';
    certains plats ont leur propre texte (DESC_SOLO). La description saisie dans
    l'admin remplace toujours celle-ci. */
 const DESC_ING = {"Chawarma": "d’émincé de viande marinée grillée à la broche", "Kefta": "de kefta de bœuf haché aux épices, grillée minute", "Hamburger": "d’un steak haché grillé", "Poulet": "d’émincé de poulet mariné et grillé", "Poulet pané": "de filets de poulet panés et croustillants", "Merguez": "de merguez grillées", "Fallafels": "de falafels de pois chiches frits", "Falafels": "de falafels de pois chiches frits", "Foie": "de foie de bœuf poêlé aux épices", "Kebda": "de foie de bœuf poêlé aux épices", "Viande": "de viande de bœuf au choix, grillée minute", "Viande au choix": "de viande de bœuf au choix, grillée minute", "Poisson": "de filet de poisson pané et frit", "Fish": "de filet de poisson pané et frit", "Dinde": "d’émincé de dinde mariné et grillé", "Tenders": "de tenders de poulet panés, croustillants et moelleux", "Mixte": "de poulet et de viande grillés (mixte poulet + viande)", "Pita": "de viande pita à la broche", "Bicky": "d’un burger Bicky, sauce et oignons croquants", "Brochettes": "de brochettes de viande grillées à la braise", "Meze maison": "d’un assortiment de mezze préparés maison", "Grillade maison": "d’un assortiment de merguez, shawarma et poulet grillés", "Côte d’agneau": "de côtes d’agneau grillées", "Feta": "de feta émiettée", "Cheddar": "de cheddar fondu", "Extra sauce": "d’une portion de sauce supplémentaire"};
-const DESC_CAT = {"Dürüms": "Galette dürüm chaude garnie {}, crudités fraîches et sauce au choix.", "Sandwichs": "Pain frais garni {}, crudités fraîches et sauce au choix.", "Panini": "Panini pressé et doré, garni {}, crudités et sauce au choix.", "Tacos": "Tacos français roulé et pressé, garni {}, frites, sauce fromagère et sauce au choix.", "Kapsalon": "Barquette de frites maison recouverte {}, de fromage fondu, de crudités et de sauce au choix.", "Menus": "Formule complète : votre dürüm ou sandwich garni {}, accompagné de frites et d’une boisson.", "Bicky": "Le Bicky classique garni {}, avec sa sauce, ses oignons et ses pickles croquants.", "Assiettes": "Assiette généreuse {}, servie avec salade composée, frites et sauces.", "Salades": "Salade fraîche composée {}, servie avec notre vinaigrette maison.", "Suppléments": "Supplément {} à ajouter à votre plat."};
+const DESC_CAT = {"Dürüms": "Galette dürüm chaude garnie {}, crudités fraîches, frites (dedans ou à part) et sauce au choix.", "Sandwichs": "Pain frais garni {}, crudités fraîches, frites (dedans ou à part) et sauce au choix.", "Panini": "Panini pressé et doré, garni {}, crudités et sauce au choix.", "Tacos": "Tacos français roulé et pressé, garni {}, frites, sauce fromagère et sauce au choix.", "Kapsalon": "Barquette de frites maison recouverte {}, de fromage fondu, de crudités et de sauce au choix.", "Menus": "Formule complète : votre dürüm ou sandwich garni {}, accompagné de frites et d’une boisson.", "Bicky": "Le Bicky classique garni {}, avec sa sauce, ses oignons et ses pickles croquants.", "Assiettes": "Assiette généreuse {}, servie avec salade composée, frites et sauces.", "Salades": "Salade fraîche composée {}, servie avec notre vinaigrette maison.", "Suppléments": "Supplément {} à ajouter à votre plat."};
 const DESC_SOLO = {"Menus|Menu enfant": "Portion adaptée aux enfants : une petite viande au choix, des frites et une boisson.", "Grillades|Grillade (shawarma, poulet)": "Shawarma et poulet grillés à la braise, servis avec salade composée, frites et sauces.", "Grillades|Grillade maison (merguez, shawarma, poulet)": "Merguez, shawarma et poulet grillés à la braise, servis avec salade composée, frites et sauces.", "Grillades|Grillade du chef (kefta, shawarma, brochettes)": "Kefta, shawarma et brochettes grillés à la braise, servis avec salade composée, frites et sauces.", "Grillades|Grillade pacha (kefta, shawarma, poulet, brochettes)": "Notre plus grand assortiment : kefta, shawarma, poulet et brochettes grillés à la braise, avec salade composée, frites et sauces.", "Salades|Caprice": "Salade fraîche de saison, légère et croquante.", "Salades|Mixte": "Assortiment de crudités fraîches de saison.", "Salades|Maison": "Notre salade composée du moment, préparée chaque jour.", "Spécialités|Tajine kefta": "Tajine mijoté de boulettes de bœuf aux épices, sauce tomate relevée et œuf.", "Spécialités|Tajine poulet légumes": "Poulet mijoté lentement avec ses légumes de saison et ses épices douces.", "Spécialités|Tajine poulet citron olives": "Le classique marocain : poulet mijoté au citron confit et aux olives.", "Spécialités|Tajine agneau pruneaux": "Agneau fondant mijoté aux pruneaux et aux amandes, parfumé à la cannelle.", "Spécialités|Couscous viande au choix": "Semoule roulée, bouillon de légumes et viande au choix.", "Frites & plus|Frites petite": "Petite portion de frites fraîches, croustillantes dehors et fondantes dedans.", "Frites & plus|Frites moyenne": "Portion moyenne de frites fraîches, croustillantes dehors et fondantes dedans.", "Frites & plus|Frites grande": "Grande portion de frites fraîches, croustillantes dehors et fondantes dedans.", "Frites & plus|Ailes de poulet": "Ailes de poulet marinées et grillées, dorées et juteuses.", "Frites & plus|Bouchettes viande": "Brochettes de viande grillées, à partager ou pour soi.", "Frites & plus|Poulycroc": "Beignet de poulet pané, croustillant et doré.", "Frites & plus|Boulettes": "Boulette de viande frite, un classique de la friterie.", "Frites & plus|Fricadelles": "Fricadelle dorée à la friture, un incontournable belge.", "Boissons|Thé à la menthe 1 pers.": "Thé vert à la menthe fraîche, servi bien chaud dans sa théière.", "Boissons|Thé à la menthe 2 pers.": "Théière de thé vert à la menthe fraîche pour deux personnes.", "Boissons|Thé à la menthe 5 pers.": "Grande théière de thé vert à la menthe fraîche, à partager.", "Boissons|Café noir": "Café serré, fraîchement préparé.", "Boissons|Café au lait": "Café allongé de lait chaud.", "Boissons|Redbull": "Canette de boisson énergisante bien fraîche.", "Boissons|Freez": "Boisson glacée et rafraîchissante.", "Boissons|Softs 0,33 L": "Canette de 33 cl au choix parmi nos softs.", "Boissons|Caprisun": "Poche de jus de fruits, format enfant.", "Desserts|Dame blanche": "Glace vanille nappée de chocolat chaud et de crème fouettée.", "Desserts|Pâtisserie marocaine": "Pâtisserie marocaine aux amandes et au miel.", "Desserts|Tiramisu maison": "Tiramisu préparé maison, mascarpone et café."};
 const autoDesc = it => {
   if (!it) return '';
@@ -1175,8 +1187,11 @@ L = (st('hfl') || []).filter(l => I[l.id]);
 const full = i => i.pre && !i.n.toLowerCase().startsWith(i.pre.toLowerCase()) ? i.pre + ' ' + i.n : i.n;
 const mTypes = () => String(getCfg('mTypes')).split(',').map(x => x.trim()).filter(Boolean);
 const mTypeNo = () => String(getCfg('mTypeNo')).split(',').map(x => x.trim()).filter(Boolean);
+/* Frites comprises avec ces catégories : le client choisit « dedans » ou « à part » */
+const FRI = c => String(getCfg('friCats') || '').split(',').map(x => norm(x.trim())).filter(Boolean).includes(norm(c || ''));
 const opt = i => {
-  let o = ((CF.opt && CF.opt[i.cat] !== undefined) ? CF.opt[i.cat] : (DEFAULT_OPT[i.cat] || '')).replace(/t/g, '');
+  let o = ((CF.opt && CF.opt[i.cat] !== undefined) ? CF.opt[i.cat] : (DEFAULT_OPT[i.cat] || '')).replace(/[tf]/g, '');
+  if (FRI(i.cat)) o = 'f' + o;
   if (i.n && mTypes().length > 1 && norm(i.cat || '') === norm(getCfg('mTypeCat'))
       && !mTypeNo().some(x => norm(i.n).startsWith(norm(x)))) o = 't' + o;
   return o;
@@ -1187,6 +1202,8 @@ const unit = l => {
   const v = l.v && vrs(it).find(z => z.n === l.v);
   return (v ? vprice(it, v) : it.p) + (l.b && !/^menus?$/i.test(norm(it.cat || '')) ? dpOf(l.b) : 0) + supTot(l.x);
 };
+const ACC = c => String(getCfg('accCats') || '').split(',').map(x => norm(x.trim())).filter(Boolean).includes(norm(c || ''));
+const accNoteFor = c => FRI(c) ? T('🍟 Frites comprises : dedans ou à part, au choix.') : ACC(c) ? T(getCfg('accNote')) : '';
 const lineN = l => I[l.id] ? full(I[l.id]) + (l.v ? ' · ' + l.v : '') : '';
 /* même ligne, traduite pour le client */
 const lineNT = l => I[l.id] ? TN(full(I[l.id])) + (l.v ? ' · ' + T(l.v) : '') : '';
@@ -1196,9 +1213,10 @@ const dsc = l => {
   const CRU = getCRU();
   return [
     l.t && 'Formule : ' + l.t,
+    l.f && '🍟 Frites : ' + (l.f === 'a' ? 'À PART' : 'dedans'),
     l.r && l.r.length ? 'Garniture : ' + (isAllCru(l.r) ? 'toutes les crudités' : l.r.join(', ')) : l.no && l.no.r && 'Garniture : sans crudités',
     l.s && l.s.length ? 'Sauces : ' + l.s.join(', ') : l.no && l.no.s && 'Sauces : sans sauce',
-    l.x && l.x.length && 'Suppléments : ' + l.x.map(n => n + ' (' + eurP(supP(n)) + ')').join(', '),
+    l.x && l.x.length && 'Suppléments : ' + l.x.map(n => (FRN[n] || n) + ' (' + eurP(supP(n)) + ')').join(', '),
     l.b && 'Boisson : ' + l.b,
     l.nt && 'Remarque : ' + l.nt
   ].filter(Boolean);
@@ -1209,6 +1227,7 @@ const dscT = l => {
   const k = s => T(s) + colon(), tl = a => a.map(T).join(sepL());
   return [
     l.t && k('Formule') + T(l.t),
+    l.f && k('Frites') + T(l.f === 'a' ? 'à part' : 'dedans'),
     l.r && l.r.length ? k('Garniture') + (isAllCru(l.r) ? T('Toutes les crudités') : tl(l.r)) : l.no && l.no.r && k('Garniture') + T('Sans crudités'),
     l.s && l.s.length ? k('Sauces') + l.s.map(v => (window.HFL && HFL.SAU[lang] && HFL.SAU[lang][v]) || T(v)).join(sepL()) : l.no && l.no.s && k('Sauces') + T('Sans sauce'),
     l.x && l.x.length && k('Suppléments') + l.x.map(n => T(n) + ' (' + eurP(supP(n)) + ')').join(sepL()),
@@ -1236,7 +1255,7 @@ function applySiteSettings() {
 
   const h1 = $('.hero h1');
   if (h1) { h1.textContent = getCfg('title'); h1.dataset.t = getCfg('title'); }
-  document.title = getCfg('title') + ' · Commande';
+  if (!SCRP) setMeta(); else document.title = getCfg('title') + ' · Commande';
 
   const hp = $('.hero > p');
   if (hp) hp.textContent = T(getCfg('sub'));
@@ -1500,12 +1519,12 @@ function openPV(id) {
   }
   const u = IMG(it), o = opt(it), c = cats.find(c => c.n === it.cat) || {};
   const gt = goutOf(it);
-  const feats = [gt && hot(gt[0]) + T(gt[1]), o.includes('r') && T('Garniture au choix'), o.includes('s') && T('Sauces au choix'), o.includes('x') && getSUP().length && T('Suppléments au choix'), o.includes('b') && T('Boisson en option') + ' (' + eurP(getDP()) + ')'].filter(Boolean);
+  const feats = [gt && hot(gt[0]) + T(gt[1]), o.includes('f') && T('Frites comprises (dedans ou à part)'), o.includes('r') && T('Garniture au choix'), o.includes('s') && T('Sauces au choix'), o.includes('x') && getSUP().length && T('Suppléments au choix'), o.includes('b') && T('Boisson en option') + ' (' + eurP(getDP()) + ')'].filter(Boolean);
   const desc = descOf(it);
   el.innerHTML = `<div class="pvc"><button class="pvx" data-x="pvc" aria-label="${esc(T('Fermer'))}">✕</button>
 <div class="pvi">${u ? `<i${bg(HDU(u), 1)}></i>` : `<span>${it.e}</span>`}<small>${c.e || ''} ${esc(T(c.l || it.cat))}</small></div>
 <div class="pvb"><h3>${esc(TN(full(it)))}</h3><div class="pvp">${eur(it.p)}</div>${desc ? `<p>${esc(desc)}</p>` : ''}
-${feats.length ? `<div class="pvf">${feats.map(f => `<span>✦ ${esc(f)}</span>`).join('')}</div>` : ''}${o ? `<p class="nt">${esc(T(getCfg('accNote')))}</p>` : ''}
+${feats.length ? `<div class="pvf">${feats.map(f => `<span>✦ ${esc(f)}</span>`).join('')}</div>` : ''}${accNoteFor(it.cat) ? `<p class="nt">${esc(accNoteFor(it.cat))}</p>` : ''}
 ${(() => {
   const a = algShow(it), ck = String(getCfg('algChecked')) === '1';
   if (!a) return algLine() ? `<p class="alg">${esc(T(algLine()))}</p>` : '';
@@ -1517,9 +1536,19 @@ ${it.out ? `<span class="so">${esc(T('Épuisé'))}</span>` : `<button class="btn
 const closePV = () => { const el = $('#pv'); if (el) el.classList.remove('on'); };
 addEventListener('keydown', e => { if (e.key === 'Escape') closePV(); });
 
+/* titre et description dans la langue du client (Google lit aussi les adresses ?lang=…) */
+function setMeta() {
+  try {
+    document.title = getCfg('title') + ' – ' + T('Snack halal à Bruxelles · Dürüm, tacos, kapsalon');
+    const d = document.querySelector('meta[name=description]');
+    if (d) d.content = T('Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.');
+  } catch (e) {}
+}
 window.setLang = l => {
   lang = l;
   localStorage.setItem('hflang', l);
+  if (!SCRP) try { history.replaceState(null, '', location.pathname + (l === 'fr' ? '' : '?lang=' + l) + location.hash); } catch (e) {}
+  if (!SCRP) setMeta();
   langDir();
   build();
   upd();
@@ -1532,7 +1561,7 @@ function build() {
   const vis = cats.filter(c => !c.hide && c.items.length);
   $('#chips').innerHTML = vis.map(c => `<button class="chip" data-k="c${c.i}">${c.e} ${esc(T(c.l))}</button>`).join('');
   trkDraw();
-  $('#carte').innerHTML = (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${opt(c.items[0]) ? `<p class="nt">${esc(T(getCfg('accNote')))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
+  $('#carte').innerHTML = (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${accNoteFor(c.n) ? `<p class="nt">${esc(accNoteFor(c.n))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
 }
 
 const ctl = id => {
@@ -1572,7 +1601,7 @@ function upd() {
   if ($('#sh').classList.contains('on') && $('#shk .upsh')) upDraw();
 }
 
-const lkey = o => JSON.stringify([o.id, o.s || [], o.r || [], o.b || '', o.nt || '', o.v || '', o.t || '', o.x || []]);
+const lkey = o => JSON.stringify([o.id, o.s || [], o.r || [], o.b || '', o.nt || '', o.v || '', o.t || '', o.x || [], o.f || '']);
 function addLine(o) {
   const k = lkey(o);
   const f = L.find(l => lkey(l) === k);
@@ -1604,25 +1633,25 @@ const oUrl = (g, v) => {
 };
 const oi = (g, v) => {
   const u = oUrl(g, v);
-  return u ? `<i class="pi" style="background-image:url('${cssu(u)}')"></i>` : `<i class="pi">${v.startsWith('Sans') || v === 'Non merci' ? '🚫' : g === 's' ? '🥫' : g === 'r' ? '🥗' : g === 'x' ? '➕' : '🥤'}</i>`;
+  return u ? `<i class="pi" style="background-image:url('${cssu(u)}')"></i>` : `<i class="pi">${g === 'f' ? (v === 'Frites à part' ? '🍟' : ed && I[ed.id] && /^sandwich/i.test(norm(I[ed.id].cat || '')) ? '🥖' : '🌯') : v.startsWith('Sans') || v === 'Non merci' ? '🚫' : g === 's' ? '🥫' : g === 'r' ? '🥗' : g === 'x' ? '➕' : '🥤'}</i>`;
 };
 
 function sheet() {
   const x = I[ed.id], SUP = getSUP();
-  const ks = [...'trsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || SUP.length)), k = Math.min(ed.k, ks.length - 1), g = ks[k], last = k === ks.length - 1;
+  const ks = [...'tfrsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || SUP.length)), k = Math.min(ed.k, ks.length - 1), g = ks[k], last = k === ks.length - 1;
   const CRU = getCRU(), SAU = getSAU(), DRK = getDRK();
-  const N = { t: T('Dürüm ou Sandwich'), r: T('Garniture'), s: T('Sauces'), x: T('Suppléments'), b: T('Boisson') };
-  const list = g === 't' ? mTypes() : g === 's' ? ['Sans sauce', ...SAU] : g === 'x' ? ['Non merci', ...SUP.map(z => z.n)] : g === 'r' ? ['Sans crudités', 'Toutes les crudités', ...CRU] : ['Non merci', ...DRK];
+  const N = { t: T('Dürüm ou Sandwich'), f: T('Frites'), r: T('Garniture'), s: T('Sauces'), x: T('Suppléments'), b: T('Boisson') };
+  const list = g === 'f' ? ['Frites dedans', 'Frites à part'] : g === 't' ? mTypes() : g === 's' ? ['Sans sauce', ...SAU] : g === 'x' ? ['Non merci', ...SUP.map(z => z.n)] : g === 'r' ? ['Sans crudités', 'Toutes les crudités', ...CRU] : ['Non merci', ...DRK];
   const TS = v => g === 's' && lang !== 'fr' && window.HFL && HFL.SAU[lang] && HFL.SAU[lang][v] || T(v);
   const isOn = v => v === 'Non merci' || v === 'Sans sauce' || v === 'Sans crudités' ? !!(ed.no && ed.no[g]) : sel.includes(v);
-  const sel = g === 't' ? [ed.t] : g === 'b' ? [ed.b] : g === 'x' ? (ed.x || []) : g === 'r' ? [...ed.r, ...(isAllCru(ed.r) ? ['Toutes les crudités'] : [])] : ed.s;
+  const sel = g === 'f' ? [ed.f === 'a' ? 'Frites à part' : 'Frites dedans'] : g === 't' ? [ed.t] : g === 'b' ? [ed.b] : g === 'x' ? (ed.x || []) : g === 'r' ? [...ed.r, ...(isAllCru(ed.r) ? ['Toutes les crudités'] : [])] : ed.s;
   const px = v => {
     if (v === 'Non merci') return '';
     if (g === 'x') return `<em>${eurP(supP(v))}</em>`;
     if (g === 's') { const z = goutN(v); return z ? `<em class="h${z[0]}">${esc(hot(z[0]))}${esc(T(z[1]))}</em>` : ''; }
     return '';
   };
-  const ttl = g === 't' ? T('Dürüm ou Sandwich ?') : g === 'b' ? (/^menus?$/i.test(norm(x.cat || '')) ? T('Boisson incluse dans le menu') : T('Ajouter une boisson') + ' (' + eurP(getDP()) + ')')
+  const ttl = g === 'f' ? T('Vos frites ?') : g === 't' ? T('Dürüm ou Sandwich ?') : g === 'b' ? (/^menus?$/i.test(norm(x.cat || '')) ? T('Boisson incluse dans le menu') : T('Ajouter une boisson') + ' (' + eurP(getDP()) + ')')
     : g === 'x' ? T(getCfg('supTitle')) : g === 'r' ? T('Choisissez vos crudités') : T('Choisissez vos sauces');
   const sup = supTot(ed.x);
   $('#shk').innerHTML = `<div class="th"><h3>${esc(TN(full(x)))}</h3><button class="chip" data-x="shut">✕</button></div>
@@ -1658,13 +1687,14 @@ function tg(g, v) {
     if (v === 'Non merci') {
       if (g === 'x') ed.x = []; else ed.b = '';
       ed.no[g] = true;
-      const x = I[ed.id], n = [...'trsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)).length;
+      const x = I[ed.id], n = [...'tfrsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)).length;
       if (ed.k < n - 1) { ed.mv = 'fw'; ed.pk = ed.k; ed.k++; }
       sheet();
       return;
     }
     ed.no[g] = false;
   }
+  if (g === 'f') { ed.f = v === 'Frites à part' ? 'a' : 'd'; return stepFwd(); }
   if (g === 't') ed.t = v;
   else if (g === 'x') { ed.x = ed.x || []; ed.x = ed.x.includes(v) ? ed.x.filter(a => a !== v) : [...ed.x, v]; }
   else if (g === 'b') ed.b = ed.b === v ? '' : v;
@@ -1684,20 +1714,20 @@ function tg(g, v) {
 }
 /* « Sans … » choisi : on passe tout seul à l'étape suivante */
 function stepFwd() {
-  const x = I[ed.id], n = [...'trsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)).length;
+  const x = I[ed.id], n = [...'tfrsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)).length;
   if (ed.k < n - 1) { ed.mv = 'fw'; ed.pk = ed.k; ed.k++; }
   sheet();
 }
 /* Garniture et sauces : le client doit choisir (ou dire « Sans ») avant de continuer */
 function stepMissing(onlyCur) {
   if (!ed) return -1;
-  const x = I[ed.id], ks = [...'trsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length));
+  const x = I[ed.id], ks = [...'tfrsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length));
   const miss = k => (k === 's' && !ed.s.length && !(ed.no && ed.no.s)) || (k === 'r' && !ed.r.length && !(ed.no && ed.no.r));
   if (onlyCur) { const k = Math.min(ed.k, ks.length - 1); return miss(ks[k]) ? k : -1; }
   return ks.findIndex(miss);
 }
 function stepAsk(i) {
-  const x = I[ed.id], ks = [...'trsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)), g = ks[i];
+  const x = I[ed.id], ks = [...'tfrsxb'].filter(k => opt(x).includes(k) && (k !== 'x' || getSUP().length)), g = ks[i];
   if (ed.k !== i) { ed.pk = ed.k; ed.mv = i > ed.k ? 'fw' : 'bk'; ed.k = i; sheet(); }
   toast('👉 ' + (g === 's' ? T('Choisissez vos sauces') + ' · ' + T('Sans sauce') : T('Choisissez vos crudités') + ' · ' + T('Sans crudités')));
   const o = $('#shk .opts'); if (o) { o.classList.remove('need'); void o.offsetWidth; o.classList.add('need'); }
@@ -2197,7 +2227,7 @@ document.addEventListener('click', e => {
     else if (a === 'occ') $('#oc').classList.remove('on');
     else if (a === 'cpush') custPush();
     else if (a === 'oco') ocDraw();
-    else if (a === 'pva') { closePV(); if (I[b] && vrs(I[b]).length) { ed = { id: b }; vsheet(); } else if (I[b] && opt(I[b])) { ed = { id: b, s: [], r: [], x: [], b: '', nt: '', k: 0, t: opt(I[b]).includes('t') ? mTypes()[0] : '' }; sheet(); } else addLine({ id: b, s: [], r: [], b: '' }); }
+    else if (a === 'pva') { closePV(); if (I[b] && vrs(I[b]).length) { ed = { id: b }; vsheet(); } else if (I[b] && opt(I[b])) { ed = { id: b, s: [], r: [], x: [], b: '', nt: '', k: 0, t: opt(I[b]).includes('t') ? mTypes()[0] : '', f: opt(I[b]).includes('f') ? 'd' : '' }; sheet(); } else addLine({ id: b, s: [], r: [], b: '' }); }
     else if (a === 'vo') { ed = { id: b }; vsheet(); }
     else if (a === 'vp') { const o = ed; shut(); const n = { id: b, s: [], r: [], b: '', v: c }; if (o && o.ei !== undefined) setLine(o.ei, n); else addLine(n); }
     else if (a === 'crm') { L.splice(+b, 1); upd(); }
@@ -2205,18 +2235,18 @@ document.addEventListener('click', e => {
     else if (a === 'ced') {
       const l = L[+b];
       if (!l || !I[l.id]) return;
-      ed = { id: l.id, s: [...(l.s || [])], r: [...(l.r || [])], x: [...(l.x || [])], b: l.b || '', nt: l.nt || '', t: l.t || '', k: 0, ei: +b, no: { ...(l.no || {}), ...(l.b ? {} : { b: true }) } };
+      ed = { id: l.id, s: [...(l.s || [])], r: [...(l.r || [])], x: [...(l.x || [])], b: l.b || '', nt: l.nt || '', t: l.t || '', f: l.f || (opt(I[l.id]).includes('f') ? 'd' : ''), k: 0, ei: +b, no: { ...(l.no || {}), ...(l.b ? {} : { b: true }) } };
       vrs(I[l.id]).length ? vsheet() : sheet();
     }
     else if (a === 'cp') copyTxt(x.dataset.x.slice(3));
     else if (a === 'inc') addLine({ id: b, s: [], r: [], b: '' });
     else if (a === 'dec') { const i = L.findLastIndex(l => l.id === b); if (i > -1) { L[i].q--; if (!L[i].q) L.splice(i, 1); } upd(); }
-    else if (a === 'open') { ed = { id: b, s: [], r: [], x: [], b: '', nt: '', k: 0, t: opt(I[b]).includes('t') ? mTypes()[0] : '' }; sheet(); }
+    else if (a === 'open') { ed = { id: b, s: [], r: [], x: [], b: '', nt: '', k: 0, t: opt(I[b]).includes('t') ? mTypes()[0] : '', f: opt(I[b]).includes('f') ? 'd' : '' }; sheet(); }
     else if (a === 'shut') shut();
     else if (a === 'stp') { ed.mv = +b < ed.k ? 'bk' : 'fw'; ed.pk = ed.k; ed.k = +b; sheet(); }
     else if (a === 'nxt') { const m = stepMissing(1); if (m > -1) stepAsk(m); else { ed.mv = 'fw'; ed.pk = ed.k; ed.k++; sheet(); } }
     else if (a === 'tg') tg(b, c);
-    else if (a === 'done') { const m = stepMissing(); if (m > -1) { stepAsk(m); return; } const o = ed; shut(); const n = { id: o.id, s: o.s, r: o.r, x: o.x || [], b: o.b, nt: o.nt, t: o.t, ...(o.no && (o.no.s || o.no.r) ? { no: { s: !!o.no.s, r: !!o.no.r } } : {}) }; if (o.ei !== undefined) setLine(o.ei, n); else { if (window.hfMoDone) hfMoDone(o); addLine(n); if (window.hfMenuOffer) hfMenuOffer(n); } }
+    else if (a === 'done') { const m = stepMissing(); if (m > -1) { stepAsk(m); return; } const o = ed; shut(); const n = { id: o.id, s: o.s, r: o.r, x: o.x || [], b: o.b, nt: o.nt, t: o.t, ...(o.f ? { f: o.f } : {}), ...(o.no && (o.no.s || o.no.r) ? { no: { s: !!o.no.s, r: !!o.no.r } } : {}) }; if (o.ei !== undefined) setLine(o.ei, n); else { if (window.hfMoDone) hfMoDone(o); addLine(n); if (window.hfMenuOffer) hfMenuOffer(n); } }
     else if (a === 'mode') { mode = b; draw(); }
     else if (a === 'pay') { pay = b; draw(); }
     else if (a === 'wh') { when = b; draw(); }
@@ -3045,6 +3075,10 @@ window.showAdmTab = (tab, btn) => {
       <h4>🥗 Accompagnements, Crudités & Boissons</h4>
       <label>Texte d'accompagnement affiché sous les catégories</label>
       <input id="c_accNote" value="${esc(getCfg('accNote'))}">
+      <label>Catégories avec cette phrase (séparées par des virgules)</label>
+      <input id="c_accCats" value="${esc(getCfg('accCats'))}">
+      <label>Catégories avec frites comprises (le client choisit dedans ou à part)</label>
+      <input id="c_friCats" value="${esc(getCfg('friCats'))}">
       <label>Prix du supplément boisson dans le menu (€)</label>
       <input id="c_dp" type="number" step="0.1" value="${getDP()}">
       <label>Liste des crudités (séparées par une virgule)</label>
@@ -3356,7 +3390,7 @@ window.saveDesignCfg = () => {
 
 window.saveOptCfg = () => {
   CF.cfg = CF.cfg || {};
-  ['payTitle', 'molName', 'molInfo', 'molFn', 'bankHolder', 'bankIban', 'bankBic', 'bankName', 'bankNote', 'accNote', 'upTitle', 'upCats', 'loyGift', 'mTypeCat', 'mTypes', 'mTypeNo', 'cruNo', 'supCat', 'supNo', 'supTitle', 'noPre', 'algNote', 'algCross', 'bce', 'mail'].forEach(k => {
+  ['payTitle', 'molName', 'molInfo', 'molFn', 'bankHolder', 'bankIban', 'bankBic', 'bankName', 'bankNote', 'accNote', 'friCats', 'accCats', 'upTitle', 'upCats', 'loyGift', 'mTypeCat', 'mTypes', 'mTypeNo', 'cruNo', 'supCat', 'supNo', 'supTitle', 'noPre', 'algNote', 'algCross', 'bce', 'mail'].forEach(k => {
     const el = $('#c_' + k);
     if (el) CF.cfg[k] = el.value.trim();
   });

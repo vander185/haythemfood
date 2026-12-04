@@ -1,5 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://haythemfood.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://haythemfood.com/menu/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://haythemfood.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/"/>
+  </url>
+  <url><loc>https://haythemfood.com/?lang=nl</loc><changefreq>weekly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/"/>
+  </url>
+  <url><loc>https://haythemfood.com/?lang=en</loc><changefreq>weekly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/"/>
+  </url>
+  <url><loc>https://haythemfood.com/?lang=es</loc><changefreq>weekly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/"/>
+  </url>
+  <url><loc>https://haythemfood.com/?lang=ar</loc><changefreq>weekly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/"/>
+  </url>
+  <url><loc>https://haythemfood.com/menu/</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/"/>
+  </url>
+  <url><loc>https://haythemfood.com/menu/?lang=nl</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/"/>
+  </url>
+  <url><loc>https://haythemfood.com/menu/?lang=en</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/"/>
+  </url>
+  <url><loc>https://haythemfood.com/menu/?lang=es</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/"/>
+  </url>
+  <url><loc>https://haythemfood.com/menu/?lang=ar</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://haythemfood.com/menu/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://haythemfood.com/menu/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://haythemfood.com/menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://haythemfood.com/menu/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://haythemfood.com/menu/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/"/>
+  </url>
 </urlset>
