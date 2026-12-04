@@ -70,7 +70,7 @@ const TR = {
     'Paiement au comptoir': 'Betaling aan de toonbank', 'Heure de retrait': 'Afhaaltijd',
     'Dès que possible': 'Zo snel mogelijk', 'Remarque pour la commande': 'Opmerking bij de bestelling',
     'Remarque (ex. sans oignons)': 'Opmerking (bv. zonder ui)', 'Suivant': 'Volgende',
-    ' article': ' artikel', ' articles': ' artikels', 'Voir mon panier': 'Mijn mandje',
+    ' article': ' artikel', ' articles': ' artikels', 'TVA': 'btw', 'N°': 'Nr.', 'Voir mon panier': 'Mijn mandje',
     'Rechercher un plat…': 'Zoek een gerecht…', 'Cuisine halal': 'Halal keuken',
     'Faite minute': 'Vers bereid', 'Sur place ou à emporter': 'Ter plaatse of meenemen',
     'Appeler': 'Bellen', 'Itinéraire': 'Route', 'Donner un avis': 'Beoordeel ons',
@@ -169,7 +169,7 @@ const TR = {
     'Paiement au comptoir': 'Pay at the counter', 'Heure de retrait': 'Pickup time',
     'Dès que possible': 'As soon as possible', 'Remarque pour la commande': 'Note for the order',
     'Remarque (ex. sans oignons)': 'Note (e.g. no onions)', 'Suivant': 'Next',
-    ' article': ' item', ' articles': ' items', 'Voir mon panier': 'View my basket',
+    ' article': ' item', ' articles': ' items', 'TVA': 'VAT', 'N°': 'No.', 'Voir mon panier': 'View my basket',
     'Rechercher un plat…': 'Search a dish…', 'Cuisine halal': 'Halal kitchen',
     'Faite minute': 'Made to order', 'Sur place ou à emporter': 'Eat in or takeaway',
     'Appeler': 'Call', 'Itinéraire': 'Directions', 'Donner un avis': 'Leave a review',
@@ -228,7 +228,7 @@ const TR = {
     "Remarque pour la commande": "Nota para el pedido",
     "Remarque (ex. sans oignons)": "Nota (p. ej. sin cebolla)",
     "Suivant": "Siguiente",
-    " article": " artículo",
+    " article": " artículo", "TVA": "IVA", "N°": "N.º",
     " articles": " artículos",
     "Voir mon panier": "Ver mi cesta",
     "Rechercher un plat…": "Buscar un plato…",
@@ -402,7 +402,7 @@ const TR = {
     "Remarque pour la commande": "ملاحظة على الطلب",
     "Remarque (ex. sans oignons)": "ملاحظة (مثلاً بدون بصل)",
     "Suivant": "التالي",
-    " article": " صنف",
+    " article": " صنف", "TVA": "رقم الضريبة", "N°": "رقم",
     " articles": " أصناف",
     "Voir mon panier": "عرض سلّتي",
     "Rechercher un plat…": "ابحث عن طبق…",
@@ -911,7 +911,9 @@ const epc = (amount, comm) => {
 };
 
 const $ = s => document.querySelector(s);
-const eur = n => (+n).toFixed(2).replace('.', ',') + ' €';
+const eur = n => { const v = (+n).toFixed(2).replace('.', ',') + ' €'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
+/* « +1,50 € » : le signe reste collé au montant, aussi en arabe */
+const eurP = n => { const v = '+' + (+n).toFixed(2).replace('.', ',') + ' €'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cssu = u => String(u || '').replace(/["'()\\]/g, c => '%' + c.charCodeAt(0).toString(16));
 const fk = s => String(s).replace(/[.#$\/\[\]]/g, '_');
@@ -1196,7 +1198,7 @@ const dsc = l => {
     l.t && 'Formule : ' + l.t,
     l.r && l.r.length ? 'Garniture : ' + (isAllCru(l.r) ? 'toutes les crudités' : l.r.join(', ')) : l.no && l.no.r && 'Garniture : sans crudités',
     l.s && l.s.length ? 'Sauces : ' + l.s.join(', ') : l.no && l.no.s && 'Sauces : sans sauce',
-    l.x && l.x.length && 'Suppléments : ' + l.x.map(n => n + ' (+' + eur(supP(n)) + ')').join(', '),
+    l.x && l.x.length && 'Suppléments : ' + l.x.map(n => n + ' (' + eurP(supP(n)) + ')').join(', '),
     l.b && 'Boisson : ' + l.b,
     l.nt && 'Remarque : ' + l.nt
   ].filter(Boolean);
@@ -1209,7 +1211,7 @@ const dscT = l => {
     l.t && k('Formule') + T(l.t),
     l.r && l.r.length ? k('Garniture') + (isAllCru(l.r) ? T('Toutes les crudités') : tl(l.r)) : l.no && l.no.r && k('Garniture') + T('Sans crudités'),
     l.s && l.s.length ? k('Sauces') + l.s.map(v => (window.HFL && HFL.SAU[lang] && HFL.SAU[lang][v]) || T(v)).join(sepL()) : l.no && l.no.s && k('Sauces') + T('Sans sauce'),
-    l.x && l.x.length && k('Suppléments') + l.x.map(n => T(n) + ' (+' + eur(supP(n)) + ')').join(sepL()),
+    l.x && l.x.length && k('Suppléments') + l.x.map(n => T(n) + ' (' + eurP(supP(n)) + ')').join(sepL()),
     l.b && k('Boisson') + T(l.b),
     l.nt && k('Remarque') + l.nt
   ].filter(Boolean);
@@ -1351,7 +1353,8 @@ function applySiteSettings() {
     /* Mentions légales et allergènes, en bas de page */
     let fl = ft.querySelector('.fml');
     if (!fl) { fl = document.createElement('span'); fl.className = 'fml'; ft.appendChild(fl); }
-    const ml = [getCfg('bce') && 'TVA ' + getCfg('bce'), getCfg('tel'), getCfg('mail')].filter(Boolean).join(' · ');
+    const tl = String(getCfg('tel') || '').replace(/^\+32(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '0$1$2 $3 $4 $5').replace(/^0(4\d\d)(\d{2})(\d{2})(\d{2})$/, '0$1 $2 $3 $4');
+    const ml = [getCfg('bce') && T('TVA') + ' ' + getCfg('bce'), tl, getCfg('mail')].filter(Boolean).join(' · ');
     fl.innerHTML = [ml ? esc(ml) : '', algLine() ? esc(T(algLine())) : ''].filter(Boolean).map(x => '<span>' + x + '</span>').join('');
   }
 }
@@ -1497,7 +1500,7 @@ function openPV(id) {
   }
   const u = IMG(it), o = opt(it), c = cats.find(c => c.n === it.cat) || {};
   const gt = goutOf(it);
-  const feats = [gt && hot(gt[0]) + T(gt[1]), o.includes('r') && T('Garniture au choix'), o.includes('s') && T('Sauces au choix'), o.includes('x') && getSUP().length && T('Suppléments au choix'), o.includes('b') && T('Boisson en option') + ' (+' + eur(getDP()) + ')'].filter(Boolean);
+  const feats = [gt && hot(gt[0]) + T(gt[1]), o.includes('r') && T('Garniture au choix'), o.includes('s') && T('Sauces au choix'), o.includes('x') && getSUP().length && T('Suppléments au choix'), o.includes('b') && T('Boisson en option') + ' (' + eurP(getDP()) + ')'].filter(Boolean);
   const desc = descOf(it);
   el.innerHTML = `<div class="pvc"><button class="pvx" data-x="pvc" aria-label="${esc(T('Fermer'))}">✕</button>
 <div class="pvi">${u ? `<i${bg(HDU(u), 1)}></i>` : `<span>${it.e}</span>`}<small>${c.e || ''} ${esc(T(c.l || it.cat))}</small></div>
@@ -1557,7 +1560,7 @@ function upd() {
   L = L.filter(l => I[l.id] && !I[l.id].out);
   document.querySelectorAll('.ctl[data-c]').forEach(e => e.innerHTML = ctl(e.dataset.c));
   $('#bar').classList.toggle('on', cnt() > 0);
-  $('#bc').textContent = cnt() + T(cnt() > 1 ? ' articles' : ' article');
+  $('#bc').textContent = cnt() + T((lang === 'fr' ? cnt() > 1 : cnt() !== 1) ? ' articles' : ' article');
   $('#bt').textContent = eur(tot());
   const b = $('#bar');
   b.classList.remove('pop');
@@ -1615,17 +1618,17 @@ function sheet() {
   const sel = g === 't' ? [ed.t] : g === 'b' ? [ed.b] : g === 'x' ? (ed.x || []) : g === 'r' ? [...ed.r, ...(isAllCru(ed.r) ? ['Toutes les crudités'] : [])] : ed.s;
   const px = v => {
     if (v === 'Non merci') return '';
-    if (g === 'x') return `<em>+${eur(supP(v))}</em>`;
+    if (g === 'x') return `<em>${eurP(supP(v))}</em>`;
     if (g === 's') { const z = goutN(v); return z ? `<em class="h${z[0]}">${esc(hot(z[0]))}${esc(T(z[1]))}</em>` : ''; }
     return '';
   };
-  const ttl = g === 't' ? T('Dürüm ou Sandwich ?') : g === 'b' ? (/^menus?$/i.test(norm(x.cat || '')) ? T('Boisson incluse dans le menu') : T('Ajouter une boisson') + ' (+' + eur(getDP()) + ')')
+  const ttl = g === 't' ? T('Dürüm ou Sandwich ?') : g === 'b' ? (/^menus?$/i.test(norm(x.cat || '')) ? T('Boisson incluse dans le menu') : T('Ajouter une boisson') + ' (' + eurP(getDP()) + ')')
     : g === 'x' ? T(getCfg('supTitle')) : g === 'r' ? T('Choisissez vos crudités') : T('Choisissez vos sauces');
   const sup = supTot(ed.x);
   $('#shk').innerHTML = `<div class="th"><h3>${esc(TN(full(x)))}</h3><button class="chip" data-x="shut">✕</button></div>
  <div class="chips" style="margin:12px 0 0">${ks.map((s, j) => `<button class="chip ${j === k ? 'on' + (ed.mv ? ' mv' : '') : j < k ? 'dn' + (ed.mv && j === ed.pk ? ' jd' : '') : ''}" data-x="stp|${j}">${N[s]}</button>`).join('')}</div>
  ${ks.length > 1 ? (() => { const p = Math.round((k + 1) / ks.length * 100), p0 = window._lpE === ed && window._lp != null ? window._lp : 0; window._lpE = ed; window._lp = p; return `<div class="spb" style="--p0:${p0}%;--p:${p}%"><i></i></div>`; })() : ''}
- <div class="stepw${ed.mv ? ' mv-' + ed.mv : ''}"><h4>${ttl}</h4>${g === 'x' ? `<p class="nt" style="margin:-4px 0 8px">${esc(T('En option, payant. Touchez pour ajouter ou retirer.'))}${sup ? ' · <b>+' + eur(sup) + '</b>' : ''}</p>` : ''}${g === 's' ? `<p class="nt" style="margin:-4px 0 8px">${esc(T('Le goût est indiqué sous chaque sauce.'))} 🌶️ ${esc(T('peu'))} · 🌶️🌶️ ${esc(T('relevé'))} · 🌶️🌶️🌶️ ${esc(T('très piquant'))}</p>` : ''}
+ <div class="stepw${ed.mv ? ' mv-' + ed.mv : ''}"><h4>${ttl}</h4>${g === 'x' ? `<p class="nt" style="margin:-4px 0 8px">${esc(T('En option, payant. Touchez pour ajouter ou retirer.'))}${sup ? ' · <b>' + eurP(sup) + '</b>' : ''}</p>` : ''}${g === 's' ? `<p class="nt" style="margin:-4px 0 8px">${esc(T('Le goût est indiqué sous chaque sauce.'))} 🌶️ ${esc(T('peu'))} · 🌶️🌶️ ${esc(T('relevé'))} · 🌶️🌶️🌶️ ${esc(T('très piquant'))}</p>` : ''}
  <div class="opts og${g === 'x' ? ' ox' : ''}">${list.map(v => `<button class="${isOn(v) ? 'on' : ''}${v === 'Non merci' ? ' nox' : ''}" data-x="tg|${g}|${esc(v)}">${oi(g, v)}<span>${esc(TS(v))}${px(v)}</span></button>`).join('')}</div></div>
  ${last ? `<textarea rows="2" placeholder="${T('Remarque (ex. sans oignons)')}" oninput="ed.nt=this.value">${esc(ed.nt || '')}</textarea>` : ''}<div class="shf"><button class="btn" style="width:100%" data-x="${last ? 'done' : 'nxt'}">${last ? (ed.ei !== undefined ? T('Enregistrer') : T('Ajouter')) + ' · ' + eur(unit(ed)) : T('Suivant')}</button></div>`;
   $('#sh').classList.add('on');
@@ -2121,7 +2124,7 @@ function trkDraw() {
   if (!p) { p = document.createElement('button'); p.id = 'trk'; p.type = 'button'; p.dataset.x = 'oco'; document.body.appendChild(p); }
   const s = o.done ? 3 : (o.st || 0);
   p.className = s >= 2 ? 'rdy' : '';
-  p.textContent = '🧾 N° ' + o.no + ' · ' + (s === 3 ? T('Bon appétit !') : STL()[s]);
+  p.textContent = '🧾 ' + T('N°') + ' ' + o.no + ' · ' + (s === 3 ? T('Bon appétit !') : STL()[s]);
   if ($('#oc') && $('#oc').classList.contains('on')) ocDraw();
 }
 function ocDraw() {
@@ -2169,7 +2172,7 @@ async function trkTick() {
     const ns = r.st || 0;
     if (ns === (cur.st || 0)) return;
     cur.st = ns;
-    if (ns === 2) { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} toast('✅ N° ' + cur.no + ' · ' + T('Votre commande est prête !')); }
+    if (ns === 2) { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} toast('✅ ' + T('N°') + ' ' + cur.no + ' · ' + T('Votre commande est prête !')); }
   }
   st('hfo', cur);
   if (cur.st === 2 && !cur.done) ocDraw(); else trkDraw();
