@@ -91,6 +91,7 @@
   };
   P.up = '<path d="m18 15-6-6-6 6"/>';
   P.x = '<path d="M18 6 6 18M6 6l12 12"/>';
+  P.chili = '<path d="M13.5 7.2c3.6.4 6.3 3.3 6 7-.2 2.4-1.6 3.8-3.4 3.6-3-.3-4.4-3.4-8.3-3.3-2.4.1-4.6 1.2-4.8-.6-.3-3.2 4.7-7.1 10.5-6.7z"/><path d="M13.6 7.2c.2-1.9 1.2-3.2 3-3.6"/>';
   var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.menu) + '</svg>'; };
   var nk = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var catIc = function (n) {
@@ -233,7 +234,7 @@
       return '<article class="bc" style="--i:' + i + '" data-pv="' + E(it.id) + '" role="button" tabindex="0">' +
         '<i class="bci"' + (typeof bg === 'function' ? bg(u, i < 2) : ' style="background-image:url(\'' + E(u) + '\')"') + '></i>' +
         (i < 3 ? '<em class="rib">' + ic('star') + E(tx('top')) + '</em>' : '') +
-        '<div class="bcx"><b>' + E(TN(full(it))) + '</b><span><small>' + eur(it.p) + '</small>' +
+        '<div class="bcx"><b>' + E(TN(full(it))) + '</b>' + (function () { var d = ''; try { d = NOEMO(descOf(it)); } catch (e) {} return d ? '<em class="bcd">' + E(d) + '</em>' : ''; })() + '<span><small>' + eur(it.p) + '</small>' +
         '<span class="bca" aria-label="' + E(tx('add')) + '">' + ic('plus') + '</span></span></div></article>';
     }).join('');
     try { $$('.bci[data-bg]', row).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {}
@@ -455,6 +456,21 @@
     $$('.ov:not(#adm) button, .ov:not(#adm) .chip').forEach(function (b) {
       if (b.childElementCount === 0 && /^\s*[\u2715\u2716\u00D7]\s*$/.test(b.textContent)) { b.innerHTML = ic('x', 'xi'); if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Fermer'); }
     });
+    /* piments « 🌶️ » (niveau de piquant des sauces) → petits piments dessinés */
+    $$('.ov:not(#adm), #ts').forEach(function (root) {
+      var w0 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t0, list0 = [];
+      while ((t0 = w0.nextNode())) if (t0.textContent.indexOf('\u{1F336}') > -1 && !t0.parentElement.closest('#adm,textarea')) list0.push(t0);
+      list0.forEach(function (node) {
+        var parts = node.textContent.split(/((?:\u{1F336}\uFE0F?)+)/u), frag = document.createDocumentFragment();
+        parts.forEach(function (pt) {
+          if (!pt) return;
+          var n = (pt.match(/\u{1F336}/gu) || []).length;
+          if (n) { var sp = document.createElement('span'); sp.className = 'chl'; sp.setAttribute('aria-label', n + '/3'); sp.innerHTML = new Array(n + 1).join(ic('chili')); frag.appendChild(sp); }
+          else frag.appendChild(document.createTextNode(pt));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
     $$('.ov:not(#adm), .ft, #trk, #ts').forEach(function (root) {
       if (root.closest('#adm')) return;
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, todo = [];
@@ -569,10 +585,13 @@
       }
       var place = function () {
         var bar = $('#bar'), on = bar && bar.classList.contains('on');
-        f.style.setProperty('--wfb', on ? (bar.offsetHeight + 22) + 'px' : '0px');
+        f.style.setProperty('--wfb', '0px');
         var ov = $$('.ov.on, #dr.on, #sh.on, #pv.on').length > 0;
         var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-        f.classList.toggle('hid', ov || typing || document.body.classList.contains('ctvis') || document.body.classList.contains('k') || document.body.classList.contains('f'));
+        var hide = ov || typing || document.body.classList.contains('ctvis') || document.body.classList.contains('k') || document.body.classList.contains('f');
+        f.classList.toggle('hid', hide);
+        /* panier visible : le bouton WhatsApp se range à côté de la barre « Voir ma commande », sur la même ligne */
+        document.body.classList.toggle('wabar', !!on && !hide);
       };
       new MutationObserver(function () { requestAnimationFrame(place); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
       document.addEventListener('focusin', place); document.addEventListener('focusout', function () { setTimeout(place, 50); });
