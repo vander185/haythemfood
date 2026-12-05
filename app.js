@@ -1624,6 +1624,11 @@ function setLine(i, o) {
 const oUrl = (g, v) => {
   const customPh = CF.ph && (CF.ph['Sauces|' + v] || CF.ph[fk('Sauces|' + v)] || CF.ph['opt|' + v]);
   if (customPh) return customPh;
+  /* Frites : « à part » = photo des frites, « dedans » = photo du plat lui-même (les frites se voient dedans) */
+  if (g === 'f') {
+    if (v === 'Frites à part') { const fr = Object.values(I).find(i => /^frites (petite|moyenne|grande)/.test(norm(full(i)))) || Object.values(I).find(i => /^frites/.test(norm(full(i))) && IMG(i)); return (fr && IMG(fr)) || ''; }
+    return (ed && I[ed.id] && IMG(I[ed.id])) || '';
+  }
   if (g === 't') {
     const m = /sandw|broodje/i.test(v) ? PH.s : PH.d;
     return (m && (m['Chawarma'] || Object.values(m)[0])) || '';
