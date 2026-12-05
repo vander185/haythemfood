@@ -246,7 +246,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.backgroundImage = "url('" + el.dataset.lbg.replace(/'/g, '%27') + "')"; lzo.unobserve(el); } });
   }, { rootMargin: '300px 0px' }) : null;
   /* photo choisie pour chaque catégorie (la plus belle, sans canette de marque) */
-  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-mixte'],
+  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-hamburger'],
     [/bicky/, 'bicky-hamburger'], [/assiet/, 'assiettes-mixte'], [/boisson/, 'b-the-a-la-menthe-1'], [/suppl/, 'supplements-cote-dagneau']];
   function catPhoto(sec) {
     var c0 = (typeof cats !== 'undefined') && cats.filter(function (c) { return 'c' + c.i === sec.id; })[0];
@@ -360,6 +360,13 @@
     openSec(sec, 'top');
     if (t.classList.contains('chip')) try { var cs = t.parentElement; cs.scrollTo({ left: t.offsetLeft - (cs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); } catch (x) {}
   }, true);
+  /* la barre des catégories met en avant seulement la catégorie ouverte (pas celle qui passe à l'écran) */
+  addEventListener('scroll', function () {
+    requestAnimationFrame(function () {
+      if (!$('#carte.accm')) return;
+      $$('.chip[data-k]').forEach(function (c) { var a = c.dataset.k === OPEN; if (c.classList.contains('on') !== a) c.classList.toggle('on', a); });
+    });
+  }, { passive: true });
   /* recherche : tous les résultats visibles, catégories ouvertes */
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'q') qSync(); });
   function ribFix() {

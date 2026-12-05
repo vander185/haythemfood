@@ -296,3 +296,32 @@ body.lux #delv .dvi .ic{width:22px;height:22px}
 
 /* 6. bouton « remonter » retiré : le petit logo de la barre du haut remonte déjà en haut */
 body.lux #totop{display:none!important}
+
+/* =====================================================================
+   Design 3 : écriture des tuiles bien lisible (bandeau sous la photo),
+   livraison sur une ligne, pied de page plus lisible
+   ===================================================================== */
+#carte.accm>section.acc:not(.on) .acch{display:block;padding:0;aspect-ratio:auto;min-height:0;background:#0a1633}
+#carte.accm>section.acc:not(.on) .acch::before{display:none}
+#carte.accm>section.acc:not(.on) .acp{position:relative;display:block;width:100%;aspect-ratio:1/.8;inset:auto;opacity:1;border-radius:0}
+#carte.accm>section.acc:not(.on) .acn{display:flex;padding:10px 12px 12px;background:linear-gradient(180deg,#10234d,#0a1633);border-top:1px solid #d4af374d}
+#carte.accm>section.acc:not(.on) .acn b{font:800 17px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0;color:#fff;text-shadow:none}
+#carte.accm>section.acc:not(.on) .acn small{font:700 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--lx-gold2);text-shadow:none}
+html[lang=ar] #carte.accm>section.acc:not(.on) .acn b,html[lang=ar] #carte.accm>section.acc:not(.on) .acn small{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
+@media(min-width:900px){#carte.accm>section.acc:not(.on) .acn b{font-size:19px}}
+/* bannière ouverte : nom encore plus lisible */
+#carte.accm>section.acc.on .acn b{text-shadow:0 2px 10px #000,0 0 2px #000}
+#carte.accm>section.acc.on .acn small{color:#fff;text-shadow:0 1px 6px #000,0 0 2px #000}
+
+/* livraison : un seul petit bandeau */
+body.lux #delv .dv{padding:10px 14px}
+body.lux #delv .dvb b{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:15.5px}
+body.lux #delv .dvb b em{margin:0}
+body.lux #delv .dva{flex-wrap:nowrap;gap:6px;margin-top:7px;overflow-x:auto;scrollbar-width:none}
+body.lux #delv .dva::-webkit-scrollbar{display:none}
+body.lux #delv .dva span,body.lux #delv .dva a{flex:none;padding:4px 11px;font-size:12.5px}
+
+/* pied de page plus lisible */
+body.lux .ft{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body.lux .ft p,body.lux .ft small,body.lux .ft div{color:#c9d3e6}
+body.lux .ft{color:#d5dcea;letter-spacing:.01em;font-size:14px;line-height:1.55}
