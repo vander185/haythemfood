@@ -472,8 +472,7 @@ html[lang=ar] #ts{font-family:'Cairo',sans-serif}
    Affinage : plats plus lumineux et appétissants, moins d'or, meilleur contraste
    ===================================================================== */
 /* 1. photos des plats : lumière plus chaude et franche (le fond sombre les fait ressortir) */
-body.lux #carte .it .ph,body.lux .bci,body.lux .acp,body.lux #pv .pvi i,body.lux #tk .lnp,body.lux .uprow i,body.lux #shk .pi,body.lux .gc{
-  filter:brightness(1.08) saturate(1.12) contrast(1.04)}
+/* (la retouche chaude est maintenant appliquée directement dans les photos : plus de filtre ici) */
 /* tuiles : dégradé sombre plus bas, la photo respire davantage */
 #carte.accm>section.acc:not(.on) .acch::before{background:linear-gradient(180deg,#04091400 0%,#04091400 52%,#04091499 66%,#040914e6 82%,#040914 100%)}
 #carte.accm>section.acc:not(.on) .acch{aspect-ratio:1/1.16}
