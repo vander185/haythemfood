@@ -336,3 +336,24 @@ body.lux .ft{color:#d5dcea;letter-spacing:.01em;font-size:14px;line-height:1.55}
 #carte.accm .acch .acp{z-index:0}
 #carte.accm .acch::before{z-index:1}
 #carte.accm .acch>span{z-index:2}
+
+/* =====================================================================
+   Design 5 : contours dorés bien visibles et boutons dorés sur les tuiles
+   ===================================================================== */
+/* contour doré dégradé (or clair en haut, or foncé en bas) */
+#carte.accm>section.acc .acch{border:0;
+  box-shadow:0 14px 30px -14px #000e,0 0 18px -6px #d4af3755}
+#carte.accm>section.acc .acch::after{content:"";display:block!important;position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;padding:1.6px;
+  background:linear-gradient(160deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#8a6418 78%,#e9c968 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:none;width:auto;height:auto;left:0;bottom:0}
+#carte.accm>section.acc.on .acch{box-shadow:0 0 0 1px #f3d77a66,0 18px 36px -14px #d4af3780}
+/* boutons dorés : flèche (ouvrir) en or plein, icône de catégorie cerclée d'or */
+#carte.accm>section.acc .acch .acv{background:var(--lx-btn);color:var(--lx-ink);border:0;box-shadow:0 4px 12px -2px #000c,0 0 0 1px #fff3c466 inset}
+#carte.accm>section.acc .acch .acv .ic{stroke-width:2.6}
+#carte.accm>section.acc .acch .ci{border:1.5px solid var(--lx-gold2);background:radial-gradient(circle at 30% 25%,#d4af3740,#040914d9 70%);color:var(--lx-gold2);box-shadow:0 4px 12px -2px #000c}
+#carte.accm>section.acc .acch:active .acv{transform:scale(.9)}
+section.acc.on .acv{transform:rotate(180deg)!important}
+/* même contour doré sur les cartes des plats et les incontournables */
+body.lux #carte .it,.bc{border:1px solid #d4af3780}
+body.lux #carte .it:hover,.bc:hover{border-color:#f3d77a}
