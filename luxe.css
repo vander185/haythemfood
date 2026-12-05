@@ -571,3 +571,12 @@ body.qon section.acc.on .accback{display:none}
 [dir=rtl] .accback .ic{transform:scaleX(-1)}
 .accback:active{background:#ffffff26}
 html[lang=ar] .accback{font-family:'Cairo',sans-serif}
+
+/* Revue : petits arguments en pastilles (plus de point orphelin en début de ligne) */
+body.lux .pr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+body.lux .pr span{padding:5px 11px;border:1px solid #d4af3759;border-radius:999px;background:#04091466;font-size:10.5px;letter-spacing:.08em;color:#f6e9c2}
+body.lux .pr span+span::before{content:none}
+html[lang=ar] body.lux .pr span{font-size:12.5px;letter-spacing:0}
+/* bouton WhatsApp flottant un peu plus discret */
+#waf{height:46px;min-width:46px;padding:0 11px}
+#waf .ic{width:22px;height:22px}
