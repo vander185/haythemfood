@@ -300,14 +300,27 @@
     else if (OPEN === sec.id) OPEN = '';
     $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
     document.body.classList.toggle('catopen', !!OPEN);
+    if (on) setTimeout(centerChip, 60);
+  }
+  /* la catégorie ouverte est toujours bien visible au milieu de la barre */
+  function centerChip() {
+    var cs = $('#chips'), t = OPEN && $('.chip[data-k="' + OPEN + '"]', cs); if (!cs || !t) return;
+    var d = t.getBoundingClientRect().left - cs.getBoundingClientRect().left - (cs.clientWidth - t.offsetWidth) / 2;
+    cs._lx = 1; try { cs.scrollTo({ left: cs.scrollLeft + d, behavior: 'smooth' }); } catch (e) { cs.scrollLeft += d; } cs._lx = 0;
   }
   /* ---------- Retour facile vers toutes les catégories ---------- */
   var pushed = false;
   function backFix() {
     var ch = $('#chips'); if (!ch) return;
-    var b = $('.cback', ch);
-    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'chip cback'; b.onclick = function (e) { e.stopPropagation(); toGrid(); }; ch.insertBefore(b, ch.firstChild); }
-    b.innerHTML = ic('back') + ic('grid') + '<span>' + E(tx('cats')) + '</span>'; b.setAttribute('aria-label', tx('allc'));
+    /* le bouton est placé À CÔTÉ de la barre qui défile (pas dedans) : il ne cache plus aucune catégorie */
+    var row = ch.parentElement;
+    if (!row.classList.contains('chiprow')) { row = document.createElement('div'); row.className = 'chiprow'; ch.parentElement.insertBefore(row, ch); row.appendChild(ch); }
+    var old = $('.cback', ch); if (old) old.remove();
+    /* l'ancien suivi au défilement (fx.js) recentrait la barre sur la tuile visible, pas sur la catégorie ouverte : on ne garde que notre centrage */
+    if (!ch._lxs) { ch._lxs = 1; var o0 = ch.scrollTo; ch.scrollTo = function () { if (ch._lx) return o0.apply(ch, arguments); }; }
+    var b = $('.cbk', row);
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cbk'; b.onclick = function (e) { e.stopPropagation(); toGrid(); }; row.insertBefore(b, ch); }
+    b.innerHTML = ic('back') + '<span>' + E(tx('cats')) + '</span>'; b.setAttribute('aria-label', tx('allc')); b.title = tx('allc');
     $$('#carte > section.acc').forEach(function (sec) {
       var a = $('.accback', sec);
       if (!a) { a = document.createElement('button'); a.type = 'button'; a.className = 'accback'; a.onclick = function () { toGrid(); }; sec.insertBefore(a, sec.firstChild); }
@@ -418,7 +431,7 @@
     e.stopPropagation(); e.preventDefault();
     if (document.body.classList.contains('qon')) { var q = $('#q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
     openSec(sec, 'top');
-    if (t.classList.contains('chip')) try { var cs = t.parentElement; cs.scrollTo({ left: t.offsetLeft - (cs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); } catch (x) {}
+
   }, true);
   /* la barre des catégories met en avant seulement la catégorie ouverte (pas celle qui passe à l'écran) */
   addEventListener('scroll', function () {

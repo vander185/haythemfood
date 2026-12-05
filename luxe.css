@@ -580,3 +580,27 @@ html[lang=ar] body.lux .pr span{font-size:12.5px;letter-spacing:0}
 /* bouton WhatsApp flottant un peu plus discret */
 #waf{height:46px;min-width:46px;padding:0 11px}
 #waf .ic{width:22px;height:22px}
+
+/* =====================================================================
+   Bouton « ‹ Catégories » : à côté de la barre (ne cache plus rien), aux couleurs du site
+   ===================================================================== */
+body.lux .chip.cback{display:none!important}
+.chiprow{display:flex;align-items:center;gap:0;min-width:0}
+.chiprow>#chips{flex:1;min-width:0}
+.cbk{display:none;flex:none;align-items:center;gap:4px;height:42px;padding:0 13px 0 8px;margin-inline-end:8px;border-radius:999px;
+  background:linear-gradient(180deg,#0a1633,#060f26);border:1.5px solid var(--lx-gold);color:var(--lx-gold3);
+  font:700 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 4px 12px -6px #000c,0 0 12px -4px #d4af3766;cursor:pointer;
+  animation:cbkin .35s cubic-bezier(.2,.8,.2,1)}
+.cbk .ic{width:18px;height:18px;stroke-width:2.6;color:var(--lx-gold2)}
+.cbk:active{transform:scale(.95);background:#d4af3726}
+body.lux.catopen .cbk{display:inline-flex}
+body.qon .cbk{display:none!important}
+[dir=rtl] .cbk{padding:0 8px 0 13px}
+[dir=rtl] .cbk .ic{transform:scaleX(-1)}
+html[lang=ar] .cbk{font-family:'Cairo',sans-serif}
+@keyframes cbkin{from{opacity:0;transform:translateX(-8px)}}
+/* petit séparateur entre le bouton et les catégories */
+body.lux.catopen .chiprow>#chips{border-inline-start:1px solid #ffffff26;padding-inline-start:8px}
+@media(max-width:360px){.cbk span{display:none}.cbk{padding:0 10px}}
+/* les catégories se centrent correctement à côté du bouton */
+body.lux #chips{position:relative}
