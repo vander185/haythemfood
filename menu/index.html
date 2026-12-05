@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://haythemfood.com/menu/">
 <link rel="icon" href="../icons/favicon.png">
 <meta property="og:title" content="La carte · Haythem Food">
-<meta property="og:image" content="https://haythemfood.com/menu/p-1.jpg?v=3">
+<meta property="og:image" content="https://haythemfood.com/menu/p-1.jpg?v=4">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#061029}
@@ -36,20 +36,20 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 <h1>Haythem Food · La carte</h1>
 <div class="lg" id="lg"></div>
 <div class="pages" id="pages">
-  <img src="p-1.jpg?v=3" alt="La carte Haythem Food, page 1" width="1240" height="1754">
-  <img src="p-2.jpg?v=3" alt="La carte Haythem Food, page 2" width="1240" height="1754" loading="lazy">
-  <img src="p-3.jpg?v=3" alt="La carte Haythem Food, page 3" width="1240" height="1754" loading="lazy">
-  <img src="p-4.jpg?v=3" alt="La carte Haythem Food, page 4" width="1240" height="1754" loading="lazy">
-  <img src="p-5.jpg?v=3" alt="La carte Haythem Food, page 5" width="1240" height="1754" loading="lazy">
+  <img src="p-1.webp?v=4" alt="La carte Haythem Food, page 1" width="1240" height="1754">
+  <img src="p-2.webp?v=4" alt="La carte Haythem Food, page 2" width="1240" height="1754" loading="lazy">
+  <img src="p-3.webp?v=4" alt="La carte Haythem Food, page 3" width="1240" height="1754" loading="lazy">
+  <img src="p-4.webp?v=4" alt="La carte Haythem Food, page 4" width="1240" height="1754" loading="lazy">
+  <img src="p-5.webp?v=4" alt="La carte Haythem Food, page 5" width="1240" height="1754" loading="lazy">
 </div>
 <div class="bar">
-  <a class="o" id="pdf" href="../carte.pdf?v=3" download="Carte-Haythem-Food.pdf">⬇ PDF</a>
+  <a class="o" id="pdf" href="../carte.pdf?v=4" download="Carte-Haythem-Food.pdf">⬇ PDF</a>
   <a id="go" href="../">🛒 Commander</a>
 </div>
 <script>
 /* La carte dans la langue du client : ?lang=nl, sinon la langue déjà choisie sur le site, sinon celle du téléphone */
 (function () {
-  var V = '3', L = ['fr', 'nl', 'en', 'es', 'ar'];
+  var V = '4', L = ['fr', 'nl', 'en', 'es', 'ar'];
   var T = {
     fr: { b: 'FR', t: 'La carte · Haythem Food · Snack halal Bruxelles', a: 'La carte Haythem Food, page ', o: '🛒 Commander', h: 'Haythem Food · La carte' },
     nl: { b: 'NL', t: 'De kaart · Haythem Food · Halal snackbar Brussel', a: 'De kaart van Haythem Food, pagina ', o: '🛒 Bestellen', h: 'Haythem Food · De kaart' },
@@ -69,7 +69,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     document.title = t.t;
     document.querySelector('h1').textContent = t.h;
     var im = document.querySelectorAll('#pages img');
-    for (var i = 0; i < im.length; i++) { im[i].src = dir + 'p-' + (i + 1) + '.jpg?v=' + V; im[i].alt = t.a + (i + 1); }
+    for (var i = 0; i < im.length; i++) { im[i].src = dir + 'p-' + (i + 1) + '.webp?v=' + V; im[i].alt = t.a + (i + 1); }
     var p = document.getElementById('pdf');
     p.href = '../carte' + (l === 'fr' ? '' : '-' + l) + '.pdf?v=' + V;
     p.setAttribute('download', 'Carte-Haythem-Food' + (l === 'fr' ? '' : '-' + l.toUpperCase()) + '.pdf');
