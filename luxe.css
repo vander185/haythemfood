@@ -528,3 +528,24 @@ body.wabar #bar #bc{font-size:14px;gap:7px}
 body.wabar #bar #bc .ic{width:18px;height:18px}
 body.wabar #bar #bt{font-size:15px}
 @media(max-width:360px){body.wabar #bar #bc b{display:none}}
+
+/* =====================================================================
+   Barre horizontale des catégories : bien visible et élégante
+   ===================================================================== */
+/* la barre se détache du fond : bleu un peu plus clair, verre dépoli, fin filet doré dessous */
+body.lux .nav{background:linear-gradient(180deg,#0f2152f2,#0a1838f2);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid #d4af3780;box-shadow:0 12px 28px -10px #000d,0 1px 0 #fff3c41a inset;padding-bottom:10px}
+/* boutons : plus clairs que la barre, texte blanc bien lisible, icône dorée */
+body.lux .chip[data-k]{min-height:42px;padding:9px 16px 9px 13px;border-radius:999px;border:1px solid #ffffff38;
+  background:linear-gradient(180deg,#24407e,#172e63);color:#fff;font:700 15px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;
+  box-shadow:0 4px 12px -6px #000c,0 1px 0 #ffffff2e inset}
+body.lux .chip[data-k]:not(.on){border-color:#ffffff38;color:#fff}
+body.lux .chip[data-k] .ic{width:18px;height:18px;color:var(--lx-gold2)}
+body.lux .chip[data-k]:active{transform:scale(.96)}
+/* catégorie ouverte : or plein */
+body.lux .chip[data-k].on{background:var(--lx-btn);color:var(--lx-ink);border-color:transparent;box-shadow:0 6px 16px -4px #d4af37aa,0 0 0 1px #fff3c466 inset}
+body.lux .chip[data-k].on .ic{color:var(--lx-ink)}
+/* les bords s'effacent en fondu : on comprend qu'on peut faire glisser */
+body.lux .nav .chips{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);padding:2px 22px 2px 6px}
+[dir=rtl] body.lux .nav .chips{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(270deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);padding:2px 6px 2px 22px}
+html[lang=ar] body.lux .chip[data-k]{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
