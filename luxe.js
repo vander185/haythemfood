@@ -24,6 +24,7 @@
     cart: { fr: 'Voir ma commande', nl: 'Mijn bestelling', en: 'View my order', es: 'Ver mi pedido', ar: 'عرض طلبي' },
     search: { fr: 'Dürüm, tacos, sauce…', nl: 'Dürüm, taco’s, saus…', en: 'Dürüm, tacos, sauce…', es: 'Dürüm, tacos, salsa…', ar: 'دُرُم، تاكوس، صلصة…' },
     reviews: { fr: 'avis Google', nl: 'Google-reviews', en: 'Google reviews', es: 'reseñas en Google', ar: 'تقييم على Google' },
+    wamsg: { fr: 'Bonjour Haythem Food, ', nl: 'Hallo Haythem Food, ', en: 'Hello Haythem Food, ', es: 'Hola Haythem Food, ', ar: 'مرحباً Haythem Food، ' },
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
@@ -51,6 +52,7 @@
     truck: '<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
     hand: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5V4a1.5 1.5 0 0 1 3 0v6"/><path d="M15 9a1.5 1.5 0 0 1 3 0v4.5a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.8-2.4L3 14.5a1.6 1.6 0 0 1 2.5-2l2 2V8a1.5 1.5 0 0 1 3 0"/>',
     alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    wa: '<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9.2 8.6c-.3 2.7 2.6 5.9 5.6 6l1-1.2-1.8-1-.9.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.9-.9-1.9z"/>',
     zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
     cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -148,7 +150,14 @@
 
   function actions() {
     var ct = $('#ct-bar'); if (!ct) return;
-    var map = [[/^tel:/, 'phone'], [/maps|goo\.gl\/maps|q=/, 'pin'], [/review|g\.page/, 'star']];
+    /* bouton WhatsApp, juste après « Appeler » */
+    var wn = String(cfg('WA') || '').replace(/\D/g, '');
+    if (wn && !$('a.wab', ct)) {
+      var w = document.createElement('a'); w.className = 'btn g wab'; w.target = '_blank'; w.rel = 'noopener';
+      w.href = 'https://wa.me/' + wn + '?text=' + encodeURIComponent(tx('wamsg')); w.textContent = 'WhatsApp';
+      var tel = $('a[href^="tel:"]', ct); if (tel) tel.insertAdjacentElement('afterend', w); else ct.insertBefore(w, ct.firstChild);
+    }
+    var map = [[/^tel:/, 'phone'], [/wa\.me/, 'wa'], [/maps|goo\.gl\/maps|q=/, 'pin'], [/review|g\.page/, 'star']];
     $$('a.btn, button.btn', ct).forEach(function (b) {
       if (b.dataset.lx) return; b.dataset.lx = 1;
       var h = b.getAttribute('href') || '', n = b.dataset.x === 're' ? 'again' : '';

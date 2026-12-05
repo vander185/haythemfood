@@ -357,3 +357,21 @@ section.acc.on .acv{transform:rotate(180deg)!important}
 /* même contour doré sur les cartes des plats et les incontournables */
 body.lux #carte .it,.bc{border:1px solid #d4af3780}
 body.lux #carte .it:hover,.bc:hover{border-color:#f3d77a}
+
+/* =====================================================================
+   Boutons de contact : 2 × 2, un peu plus visibles (sans en faire trop)
+   Appeler · WhatsApp / Itinéraire · Avis
+   ===================================================================== */
+body.lux #ct-bar{grid-template-columns:1fr 1fr;gap:10px;width:min(100%,400px);margin-top:10px!important}
+body.lux #ct-bar .lxa{flex-direction:row;justify-content:flex-start;gap:10px;min-height:54px;padding:8px 12px;border-radius:16px;
+  background:linear-gradient(160deg,#13285a,#0b1836);border:1px solid #d4af3799;color:#fff;font:700 14px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;
+  box-shadow:0 8px 18px -10px #000,0 0 0 1px #fff3c41a inset;text-align:start}
+body.lux #ct-bar .lxa .ic{width:34px;height:34px;padding:7px;flex:none;border-radius:50%;background:#d4af3726;border:1px solid #d4af3780;color:var(--lx-gold2);stroke-width:1.9}
+body.lux #ct-bar .lxa span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.lux #ct-bar .lxa:active{transform:scale(.97);background:#d4af3726}
+/* WhatsApp : vert profond, écriture dorée */
+body.lux #ct-bar .lxa.wab{background:linear-gradient(160deg,#128c4a,#0b5e33);border-color:#f3d77a;color:var(--lx-gold3)}
+body.lux #ct-bar .lxa.wab .ic{background:#ffffff1f;border-color:#f3d77acc;color:var(--lx-gold3)}
+body.lux #ct-bar .lxa[data-x=re]{grid-column:1/-1;justify-content:center}
+html[lang=ar] body.lux #ct-bar .lxa{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
+@media(min-width:900px){body.lux #ct-bar{grid-template-columns:repeat(4,1fr);width:min(100%,720px)}}
