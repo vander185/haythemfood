@@ -46,6 +46,14 @@
     truck: '<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
     hand: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5V4a1.5 1.5 0 0 1 3 0v6"/><path d="M15 9a1.5 1.5 0 0 1 3 0v4.5a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.8-2.4L3 14.5a1.6 1.6 0 0 1 2.5-2l2 2V8a1.5 1.5 0 0 1 3 0"/>',
     alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    ban: '<circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    card: '<rect x="1.5" y="4.5" width="21" height="15" rx="2"/><path d="M1.5 10h21"/>',
+    note: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     fries: '<path d="M6 11h12l-1.6 10H7.6z"/><path d="M8 11V5M11 11V3M14 11V4M16.5 11V6.5"/>',
     /* catégories */
     wrap: '<path d="M6.5 21 3 17.5 14.2 6.3a4.6 4.6 0 0 1 6.5 6.5z"/><path d="m12.5 8 3.5 3.5M9.5 11l3.5 3.5"/>',
@@ -263,6 +271,39 @@
       }, { passive: true });
     }
   }
+
+  /* ---------- Derniers emojis (panier, composition, paiement, bas de page, messages) ---------- */
+  var EMAP = { '\u{1F552}': 'clock', '\u{1F550}': 'clock', '⏰': 'clock', '⏱': 'clock', '⚡': 'zap', '\u{1F4B6}': 'cash', '\u{1F4B5}': 'cash', '\u{1F512}': 'lock',
+    '\u{1F5D1}': 'trash', '\u{1F370}': 'ice', '\u{1F368}': 'ice', '\u{1F366}': 'ice', '\u{1F964}': 'cup', '\u{1F35F}': 'fries', '\u{1F32F}': 'wrap', '\u{1F956}': 'baguette', '\u{1F6AB}': 'ban',
+    '⚠': 'alert', '\u{1F4F2}': 'phone', '\u{1F4DE}': 'phone', '✅': 'check', '✔': 'check', '\u{1F501}': 'again', '\u{1F6CD}': 'bag', '\u{1F6D2}': 'bag', '\u{1F4CD}': 'pin',
+    '⭐': 'star', '\u{1F31F}': 'star', '\u{1F4B3}': 'card', '\u{1F4DD}': 'note', '\u{1F9FE}': 'note', '\u{1F96B}': 'pot', '\u{1F957}': 'leaf', '➕': 'plusc', '\u{1F525}': 'star',
+    '\u{1F37D}': 'menu', '\u{1F468}': 'menu', '\u{1F6F5}': 'truck', '\u{1F4E6}': 'bag', '\u{1F514}': 'phone', '\u{1F44B}': 'hand', '\u{1F446}': 'hand', '\u{1F449}': 'hand', '\u{1F447}': 'hand', '\u261D': 'hand', '\u{1F389}': 'star', '\u{1F381}': 'star', '\u{1F60A}': 'star', '\u{1F64F}': 'star' };
+  var LEAD = /^(\s*)([\p{Extended_Pictographic}☀-➿](?:[️‍]|[\p{Extended_Pictographic}])*)\s*/u;
+  function deEmoji() {
+    $$('.ov:not(#adm), .ft, #trk, #ts').forEach(function (root) {
+      if (root.closest('#adm')) return;
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, todo = [];
+      while ((n = w.nextNode())) {
+        var pe = n.parentElement; if (!pe || pe.closest('#adm,script,style,textarea,option')) continue;
+        var m = LEAD.exec(n.textContent); if (!m) continue;
+        var k = Array.from(m[2])[0], nm = EMAP[k] || (/[\u{1F7E2}\u{1F534}\u{1F7E0}]/u.test(k) ? 'dot' : '');
+        if (nm) todo.push([n, m, nm]);
+      }
+      todo.forEach(function (t) {
+        var node = t[0], rest = node.textContent.slice(t[1][0].length);
+        var span = document.createElement('span');
+        span.innerHTML = t[2] === 'dot' ? '<i class="dot" aria-hidden="true"></i>' : ic(t[2], 'em');
+        node.parentNode.insertBefore(span.firstChild, node);
+        node.textContent = rest ? ' ' + rest : '';
+        if (!rest) node.parentElement && node.parentElement.classList.add('emi');
+      });
+    });
+  }
+  try {
+    var dq = 0;
+    new MutationObserver(function () { if (dq) return; dq = requestAnimationFrame(function () { dq = 0; try { deEmoji(); } catch (e) {} }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) {}
 
   /* ---------- 5. Barre panier ---------- */
   function barFix() {

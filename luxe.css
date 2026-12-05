@@ -185,3 +185,10 @@ body.lux #q{padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xm
 
 body.lux.shut #op{display:none!important}
 #pv .pvi small span{font-size:inherit;animation:none}
+
+/* icônes à la place des derniers emojis */
+.ic.em{width:1.1em;height:1.1em;vertical-align:-.18em;color:var(--lx-gold2)}
+.btn .ic.em,#bar .ic.em,.chip.on .ic.em,.add .ic.em{color:currentColor}
+.pi.emi .ic.em,.pi .ic.em{width:.85em;height:.85em;vertical-align:middle;stroke-width:1.5}
+.fth .ic.em{margin-inline-end:4px}
+#ts .ic.em{color:currentColor;margin-inline-end:4px}

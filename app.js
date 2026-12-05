@@ -587,9 +587,9 @@ const DEFAULT_CFG = {
   tel: '+32493393983',
   maps: 'https://maps.google.com/?q=25A+Chaussee+d+Anvers+1000+Bruxelles',
   review: 'https://search.google.com/local/writereview?placeid=ChIJ9VtNqZzDw0cR3xVjoXyanQw&source=g.page.m._&laa=merchant-review-solicitation',
-  gNote: '',
+  gNote: '4,8',
   gNb: '',
-  gUrl: '',
+  gUrl: 'https://search.google.com/local/reviews?placeid=ChIJ9VtNqZzDw0cR3xVjoXyanQw',
   footer: '25A Chaussée d’Anvers, 1000 Bruxelles · Cuisine halal · Faite minute',
   galTitle: '✨ Nos incontournables',
   accNote: 'Accompagnement : salade composée, frites, sauces',
@@ -1757,6 +1757,8 @@ function closeMin() {
 /* Heures de retrait proposées : jamais après la fermeture */
 const WL = () => {
   const a = [T('Dès que possible')], c = getCfg('openStatus') === 'auto' ? closeMin() : null;
+  /* fermé : pas d'heures avant l'ouverture, la commande partira dès l'ouverture */
+  if (!openNow().open) return a;
   [15, 30, 45, 60].forEach(m => {
     const d = new Date(Date.now() + m * 6e4);
     d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5);
