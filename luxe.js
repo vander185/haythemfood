@@ -234,7 +234,10 @@
     ribFix();
     var tip = $('#pvtip'); if (tip && !tip.dataset.lx) { tip.dataset.lx = 1; tip.innerHTML = ic('hand') + '<span>' + E(tip.textContent) + '</span>'; }
     bestRow();
+    descFix();
     accFix();
+    plusFix();
+    bsAuto();
   }
 
   /* ---------- 6. Carte en accordéon : chaque catégorie fermée, on la touche pour l'ouvrir ---------- */
@@ -242,7 +245,18 @@
   var lzo = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.backgroundImage = "url('" + el.dataset.lbg.replace(/'/g, '%27') + "')"; lzo.unobserve(el); } });
   }, { rootMargin: '300px 0px' }) : null;
+  /* photo choisie pour chaque catégorie (la plus belle, sans canette de marque) */
+  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-mixte'],
+    [/bicky/, 'bicky-hamburger'], [/assiet/, 'assiettes-mixte'], [/boisson/, 'b-the-a-la-menthe-1'], [/suppl/, 'supplements-cote-dagneau']];
   function catPhoto(sec) {
+    var c0 = (typeof cats !== 'undefined') && cats.filter(function (c) { return 'c' + c.i === sec.id; })[0];
+    if (c0) {
+      var k = nk(c0.n);
+      for (var j = 0; j < CATPH.length; j++) if (CATPH[j][0].test(k)) {
+        var want = '/' + CATPH[j][1], hit = $$('.it [data-pv]', sec).map(function (m) { return I[m.dataset.pv] && IMG(I[m.dataset.pv]); }).filter(function (x) { return x && x.indexOf(want) > -1; })[0];
+        if (hit) return hit;
+      }
+    }
     var g = $('.gs .gc[data-go="' + sec.id + '"]');
     var u = g && (g.dataset.bg || (g.style.backgroundImage || '').replace(/^url\(["']?/, '').replace(/["']?\)$/, ''));
     if (u) return u;
@@ -330,7 +344,7 @@
     var h = e.target.closest && e.target.closest('#carte .acch'); if (!h) return;
     var sec = h.parentElement;
     if (document.body.classList.contains('qon')) return;
-    if (sec.classList.contains('on')) closeSec(sec); else openSec(sec, 'keep');
+    if (sec.classList.contains('on')) closeSec(sec, true); else openSec(sec, 'top');
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('acch')) { e.preventDefault(); e.target.click(); }
@@ -351,7 +365,16 @@
   function ribFix() {
     var hf = $$('#carte .hfb'); if (!hf.length) return;
     $$('#carte .rib').forEach(function (r) { r.remove(); });
+    /* « Le plus commandé » : 3 plats maximum, un par catégorie, sinon il ne veut plus rien dire */
+    var seenSec = {}, tops = 0;
     hf.forEach(function (b) {
+      if (!b.classList.contains('top')) return;
+      var sc = b.closest('section'), id = sc ? sc.id : '';
+      if (tops >= 3 || seenSec[id]) { b.classList.remove('top'); b.classList.add('drop'); return; }
+      seenSec[id] = 1; tops++;
+    });
+    hf.forEach(function (b) {
+      if (b.classList.contains('drop')) { b.remove(); return; }
       var it = b.closest('.it'); if (!it) return;
       var top = b.classList.contains('top');
       var r = document.createElement('em'); r.className = 'rib ' + (top ? 'top' : 'new');
@@ -424,8 +447,50 @@
       .observe(document.body, { childList: true, subtree: true, characterData: true });
   } catch (e) {}
 
+  /* ---------- Cartes : bouton doré « + » rond et ligne de description ---------- */
+  function plusFix() {
+    $$('#carte .ctl .add, #carte .ctl button[data-x^="inc|"]:only-child').forEach(function (b) {
+      if (b.dataset.lp === b.textContent) return;
+      var t = b.textContent.trim(), m = /^(\d+)\s*·\s*(.*)$/.exec(t), q = m ? m[1] : '', lab = (m ? m[2] : t) || tx('add');
+      b.setAttribute('aria-label', lab); b.title = lab;
+      b.innerHTML = ic('plus') + (q ? '<em class="qb">' + q + '</em>' : '');
+      b.classList.add('plusb'); b.dataset.lp = b.textContent;
+    });
+  }
+  function descFix() {
+    if (typeof descOf !== 'function') return;
+    $$('#carte .it').forEach(function (it) {
+      if ($('.ds', it)) return;
+      var m = $('[data-pv]', it), x = m && I[m.dataset.pv]; if (!x) return;
+      var d = ''; try { d = descOf(x); } catch (e) {}
+      d = NOEMO(d); if (!d) return;
+      var b = $('b', m); if (!b) return;
+      var sp = document.createElement('span'); sp.className = 'ds'; sp.textContent = d;
+      b.insertAdjacentElement('afterend', sp);
+    });
+  }
+
+  /* ---------- Incontournables : défilement automatique (remplace la bannière) ---------- */
+  var bsT = 0;
+  function bsAuto() {
+    var row = $('.bsx'); if (!row || row.dataset.auto) return; row.dataset.auto = 1;
+    var hold = 0, rtl = document.documentElement.dir === 'rtl';
+    var stop = function () { hold = Date.now() + 6000; };
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, stop, { passive: true }); });
+    clearInterval(bsT);
+    bsT = setInterval(function () {
+      var r = $('.bsx'); if (!r || Date.now() < hold || document.hidden) return;
+      var bx = r.getBoundingClientRect(); if (bx.bottom < 0 || bx.top > innerHeight) return;
+      var card = $('.bc', r); if (!card) return;
+      var step = card.offsetWidth + 12, max = r.scrollWidth - r.clientWidth, cur = Math.abs(r.scrollLeft);
+      var next = cur + step > max + 4 ? 0 : cur + step;
+      r.scrollTo({ left: rtl ? -next : next, behavior: 'smooth' });
+    }, 3800);
+  }
+
   /* ---------- 5. Barre panier ---------- */
   function barFix() {
+    plusFix();
     var bc = $('#bc'); if (!bc || typeof cnt !== 'function') return;
     var n = cnt();
     bc.innerHTML = ic('bag') + '<span>' + E(tx('cart')) + ' <b>(' + n + ')</b></span>';
