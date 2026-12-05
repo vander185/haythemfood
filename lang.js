@@ -336,16 +336,16 @@
   };
   const FIL = {
     en: { 'Chawarma': 'Shawarma', 'Kefta': 'Kefta', 'Hamburger': 'Burger', 'Poulet': 'Chicken', 'Poulet pané': 'Breaded chicken', 'Merguez': 'Merguez',
-      'Falafels': 'Falafel', 'Falafels': 'Falafel', 'Foie': 'Liver', 'Kebda': 'Liver', 'Viande': 'Beef', 'Poisson': 'Fish', 'Fish': 'Fish', 'Dinde': 'Turkey',
+      'Falafels': 'Falafel', 'Falafels': 'Falafel', 'Foie': 'Liver', 'Foie': 'Liver', 'Viande': 'Beef', 'Poisson': 'Fish', 'Fish': 'Fish', 'Dinde': 'Turkey',
       'Tenders': 'Chicken tenders', 'Mixte': 'Mixed', 'Pita': 'Pita', 'Brochettes': 'Skewer', 'Bicky': 'Bicky', 'Feta': 'feta', 'Cheddar': 'cheddar' },
     nl: { 'Chawarma': 'shoarma', 'Kefta': 'kefta', 'Hamburger': 'hamburger', 'Poulet': 'kip', 'Poulet pané': 'gepaneerde kip', 'Merguez': 'merguez',
-      'Falafels': 'falafel', 'Falafels': 'falafel', 'Foie': 'lever', 'Kebda': 'lever', 'Viande': 'rundvlees', 'Poisson': 'vis', 'Fish': 'vis', 'Dinde': 'kalkoen',
+      'Falafels': 'falafel', 'Falafels': 'falafel', 'Foie': 'lever', 'Foie': 'lever', 'Viande': 'rundvlees', 'Poisson': 'vis', 'Fish': 'vis', 'Dinde': 'kalkoen',
       'Tenders': 'kiptenders', 'Mixte': 'mix', 'Pita': 'pita', 'Brochettes': 'spiesjes', 'Bicky': 'Bicky', 'Feta': 'feta', 'Cheddar': 'cheddar' },
     es: { 'Chawarma': 'shawarma', 'Kefta': 'kefta', 'Hamburger': 'hamburguesa', 'Poulet': 'pollo', 'Poulet pané': 'pollo empanado', 'Merguez': 'merguez',
-      'Falafels': 'falafel', 'Falafels': 'falafel', 'Foie': 'hígado', 'Kebda': 'hígado', 'Viande': 'ternera', 'Poisson': 'pescado', 'Fish': 'pescado', 'Dinde': 'pavo',
+      'Falafels': 'falafel', 'Falafels': 'falafel', 'Foie': 'hígado', 'Foie': 'hígado', 'Viande': 'ternera', 'Poisson': 'pescado', 'Fish': 'pescado', 'Dinde': 'pavo',
       'Tenders': 'tenders de pollo', 'Mixte': '=mixto', 'Pita': 'pita', 'Brochettes': 'brochetas', 'Bicky': '=Bicky', 'Feta': 'feta', 'Cheddar': 'cheddar' },
     ar: { 'Chawarma': 'شاورما', 'Kefta': 'كفتة', 'Hamburger': 'همبرغر', 'Poulet': 'دجاج', 'Poulet pané': 'دجاج مقرمش', 'Merguez': 'مرقاز',
-      'Falafels': 'فلافل', 'Falafels': 'فلافل', 'Foie': 'كبدة', 'Kebda': 'كبدة', 'Viande': 'لحم', 'Poisson': 'سمك', 'Fish': 'سمك', 'Dinde': 'ديك رومي',
+      'Falafels': 'فلافل', 'Falafels': 'فلافل', 'Foie': 'كبدة', 'Foie': 'كبدة', 'Viande': 'لحم', 'Poisson': 'سمك', 'Fish': 'سمك', 'Dinde': 'ديك رومي',
       'Tenders': 'تندرز دجاج', 'Mixte': 'مشكّل', 'Pita': 'بيتا', 'Brochettes': 'أسياخ', 'Bicky': 'بيكي', 'Feta': 'جبن فيتا', 'Cheddar': 'جبن شيدر' }
   };
   /* sauces : nom court (étape « Sauces ») et nom complet (carte) */
@@ -461,7 +461,7 @@
     en: {
       ing: { 'Chawarma': 'marinated meat roasted on the spit', 'Kefta': 'spiced minced-beef kefta, grilled to order', 'Hamburger': 'a grilled beef patty',
         'Poulet': 'marinated grilled chicken strips', 'Poulet pané': 'crispy breaded chicken fillets', 'Merguez': 'grilled merguez sausages',
-        'Falafels': 'crispy chickpea falafel', 'Falafels': 'crispy chickpea falafel', 'Foie': 'pan-fried spiced beef liver', 'Kebda': 'pan-fried spiced beef liver',
+        'Falafels': 'crispy chickpea falafel', 'Falafels': 'crispy chickpea falafel', 'Foie': 'pan-fried spiced beef liver', 'Foie': 'pan-fried spiced beef liver',
         'Viande': 'beef of your choice, grilled to order', 'Viande au choix': 'beef of your choice, grilled to order', 'Poisson': 'a crispy fried fish fillet', 'Fish': 'a crispy fried fish fillet',
         'Dinde': 'marinated grilled turkey strips', 'Tenders': 'crispy, juicy chicken tenders', 'Mixte': 'grilled chicken and beef (mixed chicken + beef)', 'Pita': 'pita meat roasted on the spit',
         'Bicky': 'a Bicky burger with sauce and crispy onions', 'Brochettes': 'grilled meat skewers', 'Meze maison': 'a selection of homemade mezze',
@@ -496,7 +496,7 @@
     nl: {
       ing: { 'Chawarma': 'gemarineerd vlees van het spit', 'Kefta': 'gekruide kefta van rundergehakt, vers gegrild', 'Hamburger': 'een gegrilde hamburger van rundvlees',
         'Poulet': 'gemarineerde, gegrilde kipreepjes', 'Poulet pané': 'krokante gepaneerde kipfilet', 'Merguez': 'gegrilde merguezworstjes',
-        'Falafels': 'krokante falafel van kikkererwten', 'Falafels': 'krokante falafel van kikkererwten', 'Foie': 'gebakken, gekruide runderlever', 'Kebda': 'gebakken, gekruide runderlever',
+        'Falafels': 'krokante falafel van kikkererwten', 'Falafels': 'krokante falafel van kikkererwten', 'Foie': 'gebakken, gekruide runderlever', 'Foie': 'gebakken, gekruide runderlever',
         'Viande': 'rundvlees naar keuze, vers gegrild', 'Viande au choix': 'rundvlees naar keuze, vers gegrild', 'Poisson': 'een krokant gebakken visfilet', 'Fish': 'een krokant gebakken visfilet',
         'Dinde': 'gemarineerde, gegrilde kalkoenreepjes', 'Tenders': 'krokante, sappige kiptenders', 'Mixte': 'gegrilde kip en rundvlees (mix kip + vlees)', 'Pita': 'pitavlees van het spit',
         'Bicky': 'een Bickyburger met saus en krokante uitjes', 'Brochettes': 'gegrilde vleesspiesjes', 'Meze maison': 'een selectie huisgemaakte mezze',
@@ -531,7 +531,7 @@
     es: {
       ing: { 'Chawarma': 'carne marinada asada en el asador', 'Kefta': 'kefta de ternera picada con especias, hecha al momento', 'Hamburger': 'una hamburguesa de ternera a la plancha',
         'Poulet': 'tiras de pollo marinado a la plancha', 'Poulet pané': 'filetes de pollo empanado y crujiente', 'Merguez': 'salchichas merguez a la parrilla',
-        'Falafels': 'falafel de garbanzos crujiente', 'Falafels': 'falafel de garbanzos crujiente', 'Foie': 'hígado de ternera salteado con especias', 'Kebda': 'hígado de ternera salteado con especias',
+        'Falafels': 'falafel de garbanzos crujiente', 'Falafels': 'falafel de garbanzos crujiente', 'Foie': 'hígado de ternera salteado con especias', 'Foie': 'hígado de ternera salteado con especias',
         'Viande': 'ternera a elegir, hecha al momento', 'Viande au choix': 'ternera a elegir, hecha al momento', 'Poisson': 'un filete de pescado frito y crujiente', 'Fish': 'un filete de pescado frito y crujiente',
         'Dinde': 'tiras de pavo marinado a la plancha', 'Tenders': 'tenders de pollo crujientes y jugosos', 'Mixte': 'pollo y ternera a la parrilla (mixto pollo + ternera)', 'Pita': 'carne de pita asada en el asador',
         'Bicky': 'una hamburguesa Bicky con salsa y cebolla crujiente', 'Brochettes': 'brochetas de carne a la parrilla', 'Meze maison': 'un surtido de mezze caseros',
@@ -566,7 +566,7 @@
     ar: {
       ing: { 'Chawarma': 'شاورما لحم متبّلة ومشوية على السيخ', 'Kefta': 'كفتة لحم بقري مفروم بالتوابل، تُشوى عند الطلب', 'Hamburger': 'شريحة همبرغر لحم بقري مشوية',
         'Poulet': 'شرائح دجاج متبّلة ومشوية', 'Poulet pané': 'فيليه دجاج مقرمش', 'Merguez': 'نقانق مرقاز مشوية',
-        'Falafels': 'فلافل حمّص مقرمشة', 'Falafels': 'فلافل حمّص مقرمشة', 'Foie': 'كبدة بقري مقلية بالتوابل', 'Kebda': 'كبدة بقري مقلية بالتوابل',
+        'Falafels': 'فلافل حمّص مقرمشة', 'Falafels': 'فلافل حمّص مقرمشة', 'Foie': 'كبدة بقري مقلية بالتوابل', 'Foie': 'كبدة بقري مقلية بالتوابل',
         'Viande': 'لحم بقري حسب اختيارك، يُشوى عند الطلب', 'Viande au choix': 'لحم بقري حسب اختيارك، يُشوى عند الطلب', 'Poisson': 'فيليه سمك مقلي ومقرمش', 'Fish': 'فيليه سمك مقلي ومقرمش',
         'Dinde': 'شرائح ديك رومي متبّلة ومشوية', 'Tenders': 'قطع دجاج مقرمشة وطريّة', 'Mixte': 'دجاج ولحم مشويين (مشكّل دجاج + لحم)', 'Pita': 'لحم بيتا مشوي على السيخ',
         'Bicky': 'برغر بيكي مع الصلصة والبصل المقرمش', 'Brochettes': 'أسياخ لحم مشوية', 'Meze maison': 'تشكيلة مقبلات منزلية',
