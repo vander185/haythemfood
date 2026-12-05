@@ -35,6 +35,8 @@
     empty: { fr: 'Votre panier est vide', nl: 'Uw mandje is leeg', en: 'Your basket is empty', es: 'Tu cesta está vacía', ar: 'سلتك فارغة' },
     emptyS: { fr: 'Choisissez vos plats dans la carte, ils apparaîtront ici.', nl: 'Kies uw gerechten op de kaart, ze verschijnen hier.', en: 'Pick your dishes from the menu, they will appear here.', es: 'Elige tus platos en la carta, aparecerán aquí.', ar: 'اختر أطباقك من القائمة وستظهر هنا.' },
     seeMenu: { fr: 'Voir la carte', nl: 'Bekijk de kaart', en: 'See the menu', es: 'Ver la carta', ar: 'عرض القائمة' },
+    cats: { fr: 'Catégories', nl: 'Categorieën', en: 'Categories', es: 'Categorías', ar: 'الفئات' },
+    allc: { fr: 'Toutes les catégories', nl: 'Alle categorieën', en: 'All categories', es: 'Todas las categorías', ar: 'كل الفئات' },
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
@@ -90,6 +92,8 @@
     ice: '<path d="m7.5 11 4.5 10.5L16.5 11"/><path d="M7 11a5 5 0 0 1 10 0z"/>'
   };
   P.up = '<path d="m18 15-6-6-6 6"/>';
+  P.back = '<path d="m15 18-6-6 6-6"/>';
+  P.grid = '<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>';
   P.x = '<path d="M18 6 6 18M6 6l12 12"/>';
   P.chili = '<path d="M13.5 7.2c3.6.4 6.3 3.3 6 7-.2 2.4-1.6 3.8-3.4 3.6-3-.3-4.4-3.4-8.3-3.3-2.4.1-4.6 1.2-4.8-.6-.3-3.2 4.7-7.1 10.5-6.7z"/><path d="M13.6 7.2c.2-1.9 1.2-3.2 3-3.6"/>';
   var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.menu) + '</svg>'; };
@@ -295,10 +299,41 @@
     if (on) { OPEN = sec.id; try { $$('.ph[data-bg], .ph.lz', sec).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {} }
     else if (OPEN === sec.id) OPEN = '';
     $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
+    document.body.classList.toggle('catopen', !!OPEN);
   }
+  /* ---------- Retour facile vers toutes les catégories ---------- */
+  var pushed = false;
+  function backFix() {
+    var ch = $('#chips'); if (!ch) return;
+    var b = $('.cback', ch);
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'chip cback'; b.onclick = function (e) { e.stopPropagation(); toGrid(); }; ch.insertBefore(b, ch.firstChild); }
+    b.innerHTML = ic('back') + ic('grid') + '<span>' + E(tx('cats')) + '</span>'; b.setAttribute('aria-label', tx('allc'));
+    $$('#carte > section.acc').forEach(function (sec) {
+      var a = $('.accback', sec);
+      if (!a) { a = document.createElement('button'); a.type = 'button'; a.className = 'accback'; a.onclick = function () { toGrid(); }; sec.insertBefore(a, sec.firstChild); }
+      a.innerHTML = ic('back') + '<span>' + E(tx('allc')) + '</span>';
+    });
+  }
+  /* referme la catégorie ouverte et remonte à la grille des catégories */
+  function toGrid(fromHistory) {
+    var sec = OPEN && document.getElementById(OPEN), car = $('#carte');
+    if (sec && car) { car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight; requestAnimationFrame(function () { car.classList.remove('noanim'); }); }
+    var t = $('#acctip') || car;
+    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - navH() - 6, behavior: 'smooth' });
+    if (pushed && !fromHistory) { pushed = false; try { history.back(); } catch (e) {} }
+    if (fromHistory) pushed = false;
+  }
+  /* bouton « retour » du téléphone : referme la catégorie au lieu de quitter le site */
+  function pushCat() { if (pushed) return; try { history.pushState({ hfcat: 1 }, ''); pushed = true; } catch (e) {} }
+  addEventListener('popstate', function () {
+    if (!pushed) return;
+    if ($$('.ov.on, #pv.on, #sh.on, #dr.on').length) { pushed = false; if (OPEN) pushCat(); return; }
+    if (OPEN) toGrid(true); else pushed = false;
+  });
   /* ouvre une catégorie (et referme les autres) ; scroll : 'top' = amener le titre en haut, 'keep' = garder le titre à sa place */
   function openSec(sec, scroll) {
     var car = $('#carte'); if (!sec || !car) return;
+    pushCat();
     var hd = $('.acch', sec), y0 = hd ? hd.getBoundingClientRect().top : 0;
     car.classList.add('noanim');
     $$('#carte > section.acc.on').forEach(function (o) { if (o !== sec) setOpen(o, false); });
@@ -314,6 +349,7 @@
     }
   }
   function closeSec(sec, fromBottom) {
+    if (pushed) { pushed = false; try { history.back(); } catch (e) {} }
     var hd = $('.acch', sec);
     if (fromBottom && hd) {
       var car = $('#carte'); car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight;
@@ -360,6 +396,7 @@
     if (OPEN && document.getElementById(OPEN)) setOpen(document.getElementById(OPEN), true);
     else $$('.chip[data-k]').forEach(function (c) { c.classList.remove('on'); });
     qSync();
+    backFix();
   }
   function qSync() { var q = $('#q'); document.body.classList.toggle('qon', !!(q && q.value.trim())); }
   /* toucher un titre : ouvrir / fermer */
