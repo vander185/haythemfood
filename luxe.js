@@ -27,7 +27,12 @@
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
-    add: { fr: 'Ajouter', nl: 'Toevoegen', en: 'Add', es: 'Añadir', ar: 'أضف' }
+    add: { fr: 'Ajouter', nl: 'Toevoegen', en: 'Add', es: 'Añadir', ar: 'أضف' },
+    plat: { fr: 'plat', nl: 'gerecht', en: 'item', es: 'plato', ar: 'طبق' },
+    plats: { fr: 'plats', nl: 'gerechten', en: 'items', es: 'platos', ar: 'أطباق' },
+    from: { fr: 'dès', nl: 'vanaf', en: 'from', es: 'desde', ar: 'ابتداءً من' },
+    close: { fr: 'Refermer', nl: 'Sluiten', en: 'Close', es: 'Cerrar', ar: 'إغلاق' },
+    tapc: { fr: 'Touchez une catégorie pour voir ses plats', nl: 'Tik op een categorie om de gerechten te zien', en: 'Tap a category to see its dishes', es: 'Toca una categoría para ver sus platos', ar: 'اضغط على فئة لرؤية أطباقها' }
   };
   var tx = function (k) { return (TX[k] && (TX[k][LG()] || TX[k].fr)) || k; };
   var LNAME = { fr: 'Français', nl: 'Nederlands', en: 'English', es: 'Español', ar: 'العربية' };
@@ -72,6 +77,7 @@
     cup: '<path d="M6.5 8h11l-1.3 13H7.8z"/><path d="M5.5 8h13"/><path d="m12 8 2-6h3"/>',
     ice: '<path d="m7.5 11 4.5 10.5L16.5 11"/><path d="M7 11a5 5 0 0 1 10 0z"/>'
   };
+  P.up = '<path d="m18 15-6-6-6 6"/>';
   var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.menu) + '</svg>'; };
   var nk = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var catIc = function (n) {
@@ -222,13 +228,126 @@
     $$('#carte > section').forEach(function (s) {
       var c = byId[s.id], h = $('h2', s); if (!c || !h || h.dataset.lx) return;
       h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + ic(catIc(c.n)) + '</span><span>' + E(T(c.l)) + '</span>';
-      $$('.nt', s).forEach(function (n) { var t = NOEMO(n.textContent); if (t !== n.textContent.trim()) { n.innerHTML = ic(/frite|friet|fries|patat|بطاط/i.test(t) ? 'fries' : 'menu') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); } });
+      $$('.nt', s).forEach(function (n) { var t = NOEMO(n.textContent); if (t !== n.textContent.trim()) { n.innerHTML = ic(/frite|friet|fries|patat|بطاط/i.test(t) ? 'check' : 'menu') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); } });
     });
     $$('#carte .pvb').forEach(function (b) { b.remove(); });
     ribFix();
     var tip = $('#pvtip'); if (tip && !tip.dataset.lx) { tip.dataset.lx = 1; tip.innerHTML = ic('hand') + '<span>' + E(tip.textContent) + '</span>'; }
     bestRow();
+    accFix();
   }
+
+  /* ---------- 6. Carte en accordéon : chaque catégorie fermée, on la touche pour l'ouvrir ---------- */
+  var OPEN = '';                      /* catégorie ouverte (gardée quand on change de langue) */
+  var lzo = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.backgroundImage = "url('" + el.dataset.lbg.replace(/'/g, '%27') + "')"; lzo.unobserve(el); } });
+  }, { rootMargin: '300px 0px' }) : null;
+  function catPhoto(sec) {
+    var g = $('.gs .gc[data-go="' + sec.id + '"]');
+    var u = g && (g.dataset.bg || (g.style.backgroundImage || '').replace(/^url\(["']?/, '').replace(/["']?\)$/, ''));
+    if (u) return u;
+    var ms = $$('.it:not(.out) [data-pv]', sec);
+    for (var i = 0; i < ms.length; i++) { var it = I[ms[i].dataset.pv]; var x = it && IMG(it); if (x) return x; }
+    return '';
+  }
+  function navH() { var n = $('.nav'), cb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cbh')) || 0; var c = $('#cbar'); if (!c || c.hidden || !c.offsetHeight) cb = 0; return (n ? n.offsetHeight : 0) + cb; }
+  function setOpen(sec, on) {
+    sec.classList.toggle('on', on);
+    var h = $('.acch', sec); if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var b = $('.accb', sec); if (b) b.inert = !on;
+    if (on) { OPEN = sec.id; try { $$('.ph[data-bg], .ph.lz', sec).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {} }
+    else if (OPEN === sec.id) OPEN = '';
+    $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
+  }
+  /* ouvre une catégorie (et referme les autres) ; scroll : 'top' = amener le titre en haut, 'keep' = garder le titre à sa place */
+  function openSec(sec, scroll) {
+    var car = $('#carte'); if (!sec || !car) return;
+    var hd = $('.acch', sec), y0 = hd ? hd.getBoundingClientRect().top : 0;
+    car.classList.add('noanim');
+    $$('#carte > section.acc.on').forEach(function (o) { if (o !== sec) setOpen(o, false); });
+    void car.offsetHeight;
+    if (scroll === 'keep' && hd) { var d = hd.getBoundingClientRect().top - y0; if (Math.abs(d) > 1) window.scrollBy(0, d); }
+    requestAnimationFrame(function () { car.classList.remove('noanim'); setOpen(sec, true); });
+    if (scroll === 'top') {
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - navH() - 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } else if (hd) {
+      /* si le titre est trop bas, on le remonte un peu pour voir les plats */
+      setTimeout(function () { var t = hd.getBoundingClientRect().top; if (t > window.innerHeight * 0.45) window.scrollTo({ top: window.pageYOffset + t - navH() - 8, behavior: 'smooth' }); }, 80);
+    }
+  }
+  function closeSec(sec, fromBottom) {
+    var hd = $('.acch', sec);
+    if (fromBottom && hd) {
+      var car = $('#carte'); car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight;
+      window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - navH() - 8 });
+      requestAnimationFrame(function () { car.classList.remove('noanim'); });
+    } else setOpen(sec, false);
+  }
+  function accFix() {
+    var car = $('#carte'); if (!car || typeof cats === 'undefined') return;
+    car.classList.add('accm');
+    var byId = {}; cats.forEach(function (c) { byId['c' + c.i] = c; });
+    $$('#carte > section').forEach(function (sec) {
+      if (sec.classList.contains('acc')) return;
+      var c = byId[sec.id], h2 = $('h2', sec); if (!c || !h2) return;
+      sec.classList.add('acc');
+      /* contenu repliable */
+      var body = document.createElement('div'); body.className = 'accb'; body.id = sec.id + '-b';
+      var inner = document.createElement('div'); inner.className = 'acci';
+      while (h2.nextSibling) inner.appendChild(h2.nextSibling);
+      var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'accx';
+      cl.innerHTML = ic('up') + '<span>' + E(tx('close')) + ' · ' + E(T(c.l)) + '</span>';
+      cl.onclick = function () { closeSec(sec, true); };
+      inner.appendChild(cl);
+      body.appendChild(inner); sec.appendChild(body);
+      /* en-tête : photo, icône, nom, nombre de plats, prix de départ */
+      var ids = $$('.it [data-pv]', inner).map(function (m) { return m.dataset.pv; });
+      var n = ids.length, prices = ids.map(function (id) { return I[id] && !I[id].out ? +I[id].p : NaN; }).filter(function (x) { return x > 0; });
+      var min = prices.length ? Math.min.apply(null, prices) : 0;
+      var u = catPhoto(sec);
+      h2.className = 'acch'; h2.setAttribute('role', 'button'); h2.tabIndex = 0;
+      h2.setAttribute('aria-expanded', 'false'); h2.setAttribute('aria-controls', body.id);
+      h2.innerHTML = '<i class="acp"' + (u ? ' data-lbg="' + E(u) + '"' : '') + '></i>' +
+        '<span class="ci">' + ic(catIc(c.n)) + '</span>' +
+        '<span class="acn"><b>' + E(T(c.l)) + '</b><small>' + n + ' ' + E(tx(n > 1 ? 'plats' : 'plat')) + (min ? ' · ' + E(tx('from')) + ' ' + eur(min) : '') + '</small></span>' +
+        '<span class="acv">' + ic('down') + '</span>';
+      var ph = $('.acp', h2);
+      if (u) { if (lzo) lzo.observe(ph); else ph.style.backgroundImage = "url('" + u + "')"; }
+      body.inert = true;
+    });
+    var tip = $('#pvtip');
+    if (!$('#acctip')) { var t = document.createElement('p'); t.id = 'acctip'; t.className = 'acctip'; car.insertBefore(t, car.firstChild); }
+    $('#acctip').innerHTML = ic('hand') + '<span>' + E(tx('tapc')) + '</span>';
+    if (tip) tip.remove();   /* le conseil « touchez un plat » apparaît maintenant dans chaque catégorie ouverte */
+    if (OPEN && document.getElementById(OPEN)) setOpen(document.getElementById(OPEN), true);
+    else $$('.chip[data-k]').forEach(function (c) { c.classList.remove('on'); });
+    qSync();
+  }
+  function qSync() { var q = $('#q'); document.body.classList.toggle('qon', !!(q && q.value.trim())); }
+  /* toucher un titre : ouvrir / fermer */
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('#carte .acch'); if (!h) return;
+    var sec = h.parentElement;
+    if (document.body.classList.contains('qon')) return;
+    if (sec.classList.contains('on')) closeSec(sec); else openSec(sec, 'keep');
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('acch')) { e.preventDefault(); e.target.click(); }
+  });
+  /* barre des catégories, bannière, incontournables : ouvrent la bonne catégorie */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || e.target.closest('[data-x],[data-pv],[data-bn]')) return;
+    var t = e.target.closest('.chip[data-k], [data-go]'); if (!t) return;
+    var id = t.dataset.k || t.dataset.go, sec = document.getElementById(id);
+    if (!sec || !sec.classList.contains('acc')) return;
+    e.stopPropagation(); e.preventDefault();
+    if (document.body.classList.contains('qon')) { var q = $('#q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
+    openSec(sec, 'top');
+    if (t.classList.contains('chip')) try { var cs = t.parentElement; cs.scrollTo({ left: t.offsetLeft - (cs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); } catch (x) {}
+  }, true);
+  /* recherche : tous les résultats visibles, catégories ouvertes */
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'q') qSync(); });
   function ribFix() {
     var hf = $$('#carte .hfb'); if (!hf.length) return;
     $$('#carte .rib').forEach(function (r) { r.remove(); });
@@ -252,7 +371,7 @@
       var t = NOEMO(sm.textContent), cc = cats.filter(function (k) { return NOEMO(T(k.l)) === t || k.l === t; })[0];
       sm.innerHTML = ic(cc ? catIc(cc.n) : 'menu') + '<span>' + E(t) + '</span>';
     }
-    $$('.pvb .nt', c).forEach(function (n) { var t = NOEMO(n.textContent); n.innerHTML = ic('fries') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); });
+    $$('.pvb .nt', c).forEach(function (n) { var t = NOEMO(n.textContent); n.innerHTML = ic('check') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); });
     var a = $('.pvb .alg', c);
     if (a && a.firstChild && a.firstChild.nodeType === 3 && NOEMO(a.firstChild.textContent) !== a.firstChild.textContent.trim()) {
       a.firstChild.textContent = ''; a.insertAdjacentHTML('afterbegin', ic('alert', 'al'));

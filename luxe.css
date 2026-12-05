@@ -192,3 +192,51 @@ body.lux.shut #op{display:none!important}
 .pi.emi .ic.em,.pi .ic.em{width:.85em;height:.85em;vertical-align:middle;stroke-width:1.5}
 .fth .ic.em{margin-inline-end:4px}
 #ts .ic.em{color:currentColor;margin-inline-end:4px}
+
+/* ---------- 6. Carte en accordéon : catégories fermées, on touche pour ouvrir ---------- */
+.acctip{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 6px;color:#c9d3e6;font:500 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center}
+.acctip .ic{width:18px;height:18px;color:var(--lx-gold2)}
+#carte.accm>section.acc{padding-top:0;margin:0 0 12px;scroll-margin-top:calc(var(--cbh,0px) + 70px)}
+#carte.accm>section.acc:first-of-type{margin-top:10px}
+#carte.accm .acch{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;margin:0;padding:14px 14px 14px 16px;border-radius:22px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(110deg,#0d1d42 0%,#0a1633 55%,#071026 100%);border:1px solid var(--lx-line);box-shadow:0 14px 30px -16px #000d;
+  font-size:inherit;text-shadow:none;-webkit-tap-highlight-color:transparent;transition:border-color .3s,box-shadow .3s,transform .2s;user-select:none}
+#carte.accm .acch::after{display:none}
+#carte.accm .acch:active{transform:scale(.985)}
+#carte.accm .acch:focus-visible{outline:2px solid var(--lx-gold2);outline-offset:2px}
+.acp{position:absolute;top:0;bottom:0;right:0;width:64%;background:#071026 center/cover no-repeat;opacity:.95;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .3s}
+[dir=rtl] .acp{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent 0,#000a 30%,#000 62%);mask-image:linear-gradient(270deg,transparent 0,#000a 30%,#000 62%)}
+#carte.accm .acch::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a1633 0%,#0a1633cc 34%,#0a163300 70%)}
+[dir=rtl] #carte.accm .acch::before{background:linear-gradient(270deg,#0a1633 0%,#0a1633cc 34%,#0a163300 70%)}
+#carte.accm .acch>span{position:relative;z-index:1}
+#carte.accm .acch .ci{width:46px;height:46px}
+.acn{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.acn b{font:800 23px/1.1 'Cinzel',Georgia,serif;letter-spacing:.03em;color:var(--lx-gold3);text-shadow:0 2px 12px #000c}
+.acn small{font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#dfe6f2;text-shadow:0 1px 8px #000}
+.acv{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:#040914b3;border:1px solid var(--lx-line2);color:var(--lx-gold2);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.acv .ic{width:20px;height:20px;stroke-width:2.2}
+section.acc.on .acch{border-color:var(--lx-line2);box-shadow:0 0 0 1px #d4af3740,0 18px 36px -16px #d4af3755}
+section.acc.on .acp{transform:scale(1.06)}
+section.acc.on .acv{transform:rotate(180deg);background:var(--lx-btn);color:var(--lx-ink);border-color:transparent}
+.accb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.acci{min-height:0;overflow:hidden}
+section.acc.on .accb{grid-template-rows:1fr}
+section.acc .acci>*:first-child{margin-top:12px}
+section.acc.on .acci .it{animation:lxin .45s cubic-bezier(.2,.8,.2,1) backwards}
+section.acc.on .acci .it:nth-child(2){animation-delay:40ms}section.acc.on .acci .it:nth-child(3){animation-delay:80ms}section.acc.on .acci .it:nth-child(4){animation-delay:120ms}
+section.acc.on .acci .it:nth-child(5){animation-delay:160ms}section.acc.on .acci .it:nth-child(n+6){animation-delay:200ms}
+#carte.noanim .accb{transition:none}#carte.noanim .acci .it{animation:none}
+.accx{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:12px 0 4px;border-radius:999px;border:1px solid var(--lx-line);background:#0a1530b3;
+  color:var(--lx-gold2);font:600 14px/1.2 'Plus Jakarta Sans',system-ui,sans-serif}
+.accx .ic{width:18px;height:18px}
+.accx:active{background:#d4af371a}
+/* recherche : tous les résultats visibles */
+body.qon section.acc .accb{grid-template-rows:1fr}
+body.qon section.acc .acch{min-height:64px;cursor:default}
+body.qon section.acc .acv,body.qon .accx,body.qon .acctip{display:none}
+html[lang=ar] .acn b{font-family:'Cinzel','Cairo',Georgia,serif}
+html[lang=ar] .acn small,html[lang=ar] .accx,html[lang=ar] .acctip{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
+@media(min-width:900px){#carte.accm .acch{min-height:120px}.acn b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.accb,.acv,.acp{transition:none}section.acc.on .acci .it{animation:none}}
