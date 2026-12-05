@@ -385,3 +385,42 @@ body.lux #ct-bar .lxa span{white-space:nowrap;max-width:100%}
 body.lux #ct-bar .lxa[data-x=re]{flex-direction:row;min-height:48px;font-size:13.5px}
 @media(max-width:350px){body.lux #ct-bar .lxa{font-size:11px}body.lux #ct-bar .lxa .ic{width:32px;height:32px;padding:7px}}
 @media(min-width:900px){body.lux #ct-bar{width:min(100%,560px)}}
+
+/* =====================================================================
+   Boutons de contact plus élégants : verre sombre, contour or dégradé,
+   pastille or pleine, nom en petites capitales
+   ===================================================================== */
+body.lux #ct-bar{gap:10px;margin-top:14px!important}
+body.lux #ct-bar .lxa{position:relative;gap:8px;min-height:84px;padding:12px 4px 10px;border:0;border-radius:20px;overflow:hidden;
+  background:linear-gradient(170deg,#ffffff14,#ffffff05 40%,#0000 60%),linear-gradient(165deg,#13285a 0%,#0a1633 70%);
+  box-shadow:0 12px 24px -14px #000,0 0 22px -12px #d4af3780;
+  font:700 10.5px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6e7b8;transition:transform .2s,box-shadow .3s}
+body.lux #ct-bar .lxa::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:linear-gradient(160deg,#fff3c4,#d4af37 35%,#7a5714 70%,#e9c968);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+body.lux #ct-bar .lxa .ic{width:38px;height:38px;padding:9px;border:0;border-radius:50%;background:var(--lx-btn);color:#1d1500;stroke-width:2;
+  box-shadow:0 6px 14px -4px #d4af3799,0 0 0 1px #fff3c466 inset,0 -2px 0 #0003 inset}
+body.lux #ct-bar .lxa:active{transform:scale(.95)}
+body.lux #ct-bar .lxa:hover{box-shadow:0 14px 28px -14px #000,0 0 26px -8px #d4af37aa}
+/* WhatsApp : même élégance, nuance verte */
+body.lux #ct-bar .lxa.wab{background:linear-gradient(170deg,#ffffff14,#ffffff05 40%,#0000 60%),linear-gradient(165deg,#147a46 0%,#0a3f26 75%);color:#fbe7a6}
+body.lux #ct-bar .lxa.wab .ic{background:linear-gradient(135deg,#5ef08f,#25d366 50%,#128c4a);color:#fff;box-shadow:0 6px 14px -4px #25d36699,0 0 0 1px #ffffff55 inset}
+html[lang=ar] body.lux #ct-bar .lxa{letter-spacing:0;font-size:12.5px;text-transform:none}
+@media(max-width:350px){body.lux #ct-bar .lxa{font-size:9.5px;letter-spacing:.06em}}
+
+/* ---------- Bouton WhatsApp flottant ---------- */
+#waf{position:fixed;z-index:29;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px + var(--wfb,0px));display:flex;align-items:center;gap:0;height:50px;min-width:50px;padding:0 13px;
+  border-radius:999px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3fe07c,#25d366 45%,#128c4a);
+  box-shadow:0 12px 26px -8px #000d,0 0 0 2px #f3d77a,0 0 0 4px #04091499;
+  transition:bottom .35s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);animation:wafin .5s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] #waf{right:auto;left:10px}
+#waf.scr{opacity:.4;transform:scale(.9)}
+#waf .ic{width:24px;height:24px;stroke-width:2;flex:none}
+#waf .wft{max-width:0;overflow:hidden;white-space:nowrap;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;transition:max-width .4s,margin .4s}
+#waf:hover .wft{max-width:120px;margin-inline-start:8px}
+#waf.hid{opacity:0;transform:translateY(18px) scale(.85);pointer-events:none}
+#waf::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #25d36699;animation:wafp 9s ease-out 4s infinite;pointer-events:none}
+@keyframes wafin{from{opacity:0;transform:translateY(18px) scale(.85)}}
+@keyframes wafp{0%,88%{opacity:0;transform:scale(1)}90%{opacity:1}100%{opacity:0;transform:scale(1.45)}}
+body.k #waf,body.f #waf{display:none}
+@media(prefers-reduced-motion:reduce){#waf,#waf::after{animation:none}}

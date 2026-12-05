@@ -29,6 +29,7 @@
     sWa: { fr: 'WhatsApp', nl: 'WhatsApp', en: 'WhatsApp', es: 'WhatsApp', ar: 'واتساب' },
     sMap: { fr: 'Itinéraire', nl: 'Route', en: 'Directions', es: 'Cómo llegar', ar: 'الطريق' },
     sRev: { fr: 'Avis', nl: 'Review', en: 'Review', es: 'Opinar', ar: 'تقييم' },
+    waf: { fr: 'Nous écrire sur WhatsApp', nl: 'Stuur ons een WhatsApp', en: 'Message us on WhatsApp', es: 'Escríbenos por WhatsApp', ar: 'راسلنا على واتساب' },
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
@@ -183,7 +184,7 @@
   function heroFix() {
     if (!$('.hero')) return;
     document.body.classList.add('lux');
-    langBox(); statusFix(); rating(); actions(); heroCta();
+    langBox(); statusFix(); rating(); actions(); heroCta(); waFloat();
     var dv = $('#delv .dvi'); if (dv && !dv.dataset.lx) { dv.dataset.lx = 1; dv.innerHTML = ic('truck'); }
     /* ordre : héros → incontournables → bannière → livraison → carte */
     var gal = $('.gal'), hero = $('.hero');
@@ -538,6 +539,43 @@
   if (typeof upd === 'function') {
     var _u = upd;
     upd = function () { var r = _u.apply(this, arguments); try { barFix(); } catch (e) {} return r; };
+  }
+
+  /* ---------- Bouton WhatsApp flottant (toujours accessible, jamais gênant) ----------
+     - apparaît seulement quand les boutons du haut ne sont plus visibles
+     - se place au-dessus de la barre « Voir ma commande »
+     - se cache quand une fenêtre est ouverte (plat, panier…) ou quand on écrit au clavier */
+  function waFloat() {
+    var wn = String(cfg('WA') || '').replace(/\D/g, '');
+    var f = $('#waf');
+    if (!wn) { if (f) f.remove(); return; }
+    if (!f) {
+      f = document.createElement('a'); f.id = 'waf'; f.target = '_blank'; f.rel = 'noopener';
+      f.innerHTML = ic('wa') + '<span class="wft"></span>';
+      document.body.appendChild(f);
+      var ct = $('#ct-bar');
+      if (ct && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { document.body.classList.toggle('ctvis', e.isIntersecting); }); }).observe(ct);
+      }
+      var place = function () {
+        var bar = $('#bar'), on = bar && bar.classList.contains('on');
+        f.style.setProperty('--wfb', on ? (bar.offsetHeight + 22) + 'px' : '0px');
+        var ov = $$('.ov.on, #dr.on, #sh.on, #pv.on').length > 0;
+        var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+        f.classList.toggle('hid', ov || typing || document.body.classList.contains('ctvis') || document.body.classList.contains('k') || document.body.classList.contains('f'));
+      };
+      new MutationObserver(function () { requestAnimationFrame(place); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      document.addEventListener('focusin', place); document.addEventListener('focusout', function () { setTimeout(place, 50); });
+      var st0 = 0;
+      addEventListener('scroll', function () {
+        requestAnimationFrame(place);
+        f.classList.add('scr'); clearTimeout(st0); st0 = setTimeout(function () { f.classList.remove('scr'); }, 650);   /* discret pendant le défilement */
+      }, { passive: true });
+      setTimeout(place, 300);
+    }
+    f.href = 'https://wa.me/' + wn + '?text=' + encodeURIComponent(tx('wamsg'));
+    f.setAttribute('aria-label', tx('waf')); f.title = tx('waf');
+    $('.wft', f).textContent = 'WhatsApp';
   }
 
   /* toute la carte d'un plat s'ouvre (pas seulement la photo ou le nom) */
