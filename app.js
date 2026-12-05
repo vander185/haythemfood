@@ -587,6 +587,9 @@ const DEFAULT_CFG = {
   tel: '+32493393983',
   maps: 'https://maps.google.com/?q=25A+Chaussee+d+Anvers+1000+Bruxelles',
   review: 'https://search.google.com/local/writereview?placeid=ChIJ9VtNqZzDw0cR3xVjoXyanQw&source=g.page.m._&laa=merchant-review-solicitation',
+  gNote: '',
+  gNb: '',
+  gUrl: '',
   footer: '25A Chaussée d’Anvers, 1000 Bruxelles · Cuisine halal · Faite minute',
   galTitle: '✨ Nos incontournables',
   accNote: 'Accompagnement : salade composée, frites, sauces',
@@ -2845,6 +2848,13 @@ window.showAdmTab = (tab, btn) => {
       <label>Lien Avis Google (bouton « Donner un avis »)</label>
       <input id="c_review" value="${esc(getCfg('review'))}" placeholder="https://g.page/r/…/review">
       <p class="nt">${getCfg('review') ? '✅ Le bouton « ⭐ Donner un avis » apparaît au client dès que sa commande est prête.' : '⚠️ Vide : le bouton « ⭐ Donner un avis » n’apparaît jamais, vous perdez des avis. Pour le lien : ouvrez votre fiche Google Business sur votre téléphone → « Demander des avis » → copiez le lien et collez-le ici.'}</p>
+      <label>Note Google affichée en haut du site (ex : 4,8) — vide = pas de note</label>
+      <input id="c_gNote" value="${esc(getCfg('gNote'))}" placeholder="4,8" inputmode="decimal">
+      <label>Nombre d’avis Google (ex : 500+)</label>
+      <input id="c_gNb" value="${esc(getCfg('gNb'))}" placeholder="500+">
+      <label>Lien quand on touche la note (vide = lien Google Maps)</label>
+      <input id="c_gUrl" value="${esc(getCfg('gUrl'))}" placeholder="https://maps.app.goo.gl/…">
+      <p class="nt">Recopiez exactement la note et le nombre d’avis de votre fiche Google, et mettez-les à jour de temps en temps.</p>
       <label>Texte du pied de page (Adresse, horaires…)</label>
       <input id="c_footer" value="${esc(getCfg('footer'))}">
       <button class="btn" style="width:100%;margin-top:12px" onclick="saveGenCfg()">💾 Enregistrer tous les réglages</button>
@@ -3313,7 +3323,7 @@ window.uploadBanImg = (idx, input) => {
 
 window.saveGenCfg = () => {
   CF.cfg = CF.cfg || {};
-  ['title', 'sub', 'badges', 'promo', 'openText', 'closedText', 'WA', 'tel', 'maps', 'review', 'footer', 'delvTitle', 'delvBadge', 'delvText', 'delvApps'].forEach(k => {
+  ['title', 'sub', 'badges', 'promo', 'openText', 'closedText', 'WA', 'tel', 'maps', 'review', 'gNote', 'gNb', 'gUrl', 'footer', 'delvTitle', 'delvBadge', 'delvText', 'delvApps'].forEach(k => {
     const el = $('#c_' + k);
     if (el) CF.cfg[k] = el.value.trim();
   });

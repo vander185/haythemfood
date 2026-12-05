@@ -1,0 +1,316 @@
+/* =====================================================================
+   Haythem Food — finition « luxe » (chargé en dernier, après fx.js)
+   1. Icônes dorées (SVG) à la place des emojis de l'interface
+   2. Haut de page : sélecteur de langue compact, statut avec point lumineux,
+      note Google, bouton principal « Commander maintenant »
+   3. « Nos incontournables » = carrousel des vrais plats les plus vendus
+   4. Cartes produits : toute la carte s'ouvre, ruban doré « Le plus commandé »
+   5. Barre panier : « Voir ma commande (2) · 17,00 € »
+   Pour revenir à l'ancien design : retirer luxe.css et luxe.js de index.html.
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (window.HF_SCREEN) return; /* écrans cuisine / file : rien ne change */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LG = function () { return (typeof lang !== 'undefined' && lang) || 'fr'; };
+  var E = function (s) { return typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var NOEMO = function (s) { return String(s || '').replace(/[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\u2B50\u2B06\u2194-\u21FF]/gu, '').replace(/\s{2,}/g, ' ').trim(); };
+  var cfg = function (k) { try { return typeof getCfg === 'function' ? getCfg(k) : ''; } catch (e) { return ''; } };
+
+  /* ---------- Textes ---------- */
+  var TX = {
+    order: { fr: 'Commander maintenant', nl: 'Nu bestellen', en: 'Order now', es: 'Pedir ahora', ar: 'اطلب الآن' },
+    cart: { fr: 'Voir ma commande', nl: 'Mijn bestelling', en: 'View my order', es: 'Ver mi pedido', ar: 'عرض طلبي' },
+    search: { fr: 'Dürüm, tacos, sauce…', nl: 'Dürüm, taco’s, saus…', en: 'Dürüm, tacos, sauce…', es: 'Dürüm, tacos, salsa…', ar: 'دُرُم، تاكوس، صلصة…' },
+    reviews: { fr: 'avis Google', nl: 'Google-reviews', en: 'Google reviews', es: 'reseñas en Google', ar: 'تقييم على Google' },
+    lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
+    top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
+    nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
+    add: { fr: 'Ajouter', nl: 'Toevoegen', en: 'Add', es: 'Añadir', ar: 'أضف' }
+  };
+  var tx = function (k) { return (TX[k] && (TX[k][LG()] || TX[k].fr)) || k; };
+  var LNAME = { fr: 'Français', nl: 'Nederlands', en: 'English', es: 'Español', ar: 'العربية' };
+
+  /* ---------- Icônes (traits fins, couleur = couleur du texte) ---------- */
+  var P = {
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    pin: '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    again: '<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+    bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    truck: '<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+    hand: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5V4a1.5 1.5 0 0 1 3 0v6"/><path d="M15 9a1.5 1.5 0 0 1 3 0v4.5a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.8-2.4L3 14.5a1.6 1.6 0 0 1 2.5-2l2 2V8a1.5 1.5 0 0 1 3 0"/>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    fries: '<path d="M6 11h12l-1.6 10H7.6z"/><path d="M8 11V5M11 11V3M14 11V4M16.5 11V6.5"/>',
+    /* catégories */
+    wrap: '<path d="M6.5 21 3 17.5 14.2 6.3a4.6 4.6 0 0 1 6.5 6.5z"/><path d="m12.5 8 3.5 3.5M9.5 11l3.5 3.5"/>',
+    baguette: '<g transform="rotate(-35 12 12)"><rect x="1" y="8" width="22" height="8" rx="4"/><path d="m6.5 10 1.6 4M11 10l1.6 4M15.5 10l1.6 4"/></g>',
+    panini: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m6 9 4 6M10.5 9l4 6M15 9l3 4.5"/>',
+    taco: '<path d="M2 19a10 10 0 0 1 20 0z"/><path d="M5 13.5c1.1-1 2.2-1 3.3 0s2.2 1 3.3 0 2.2-1 3.3 0 2.2 1 3.3 0"/>',
+    box: '<path d="M3 10h18l-2 10H5z"/><path d="M7 10c0-2.6 2.2-4.5 5-4.5s5 1.9 5 4.5"/><path d="M9.5 14h5"/>',
+    menu: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M17 21V3c-2.2 1.6-3 4.5-3 9h3"/>',
+    burger: '<path d="M4 11a8 6.5 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M5 17.5h14a0 0 0 0 1 0 0 2 2 0 0 1-2 2.5H7a2 2 0 0 1-2-2.5z"/>',
+    plate: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+    grill: '<path d="M3.5 20.5 20.5 3.5"/><circle cx="8.5" cy="15.5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="15.5" cy="8.5" r="2.2"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    tajine: '<path d="M12 3.5 18.5 14h-13z"/><path d="M3 14h18"/><path d="M5 14a7 4 0 0 0 14 0"/><circle cx="12" cy="3" r=".6"/>',
+    pot: '<path d="M6 10h12l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><rect x="5" y="6.5" width="14" height="3.5" rx="1"/>',
+    plusc: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    cup: '<path d="M6.5 8h11l-1.3 13H7.8z"/><path d="M5.5 8h13"/><path d="m12 8 2-6h3"/>',
+    ice: '<path d="m7.5 11 4.5 10.5L16.5 11"/><path d="M7 11a5 5 0 0 1 10 0z"/>'
+  };
+  var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.menu) + '</svg>'; };
+  var nk = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var catIc = function (n) {
+    var k = nk(n);
+    var M = [[/durum|wrap|pita/, 'wrap'], [/sandw/, 'baguette'], [/panini/, 'panini'], [/taco/, 'taco'], [/kapsalon/, 'box'], [/^menu/, 'menu'], [/bicky|burger/, 'burger'],
+      [/assiet/, 'plate'], [/grill|brochet/, 'grill'], [/salad|bowl/, 'leaf'], [/special|tajine/, 'tajine'], [/frite/, 'fries'], [/sauce/, 'pot'], [/suppl|extra/, 'plusc'],
+      [/boisson|drink/, 'cup'], [/dessert/, 'ice']];
+    for (var i = 0; i < M.length; i++) if (M[i][0].test(k)) return M[i][1];
+    return 'menu';
+  };
+  window.HF_ICON = ic;
+
+  /* ---------- Polices : Cairo pour l'arabe ---------- */
+  try {
+    if (!$('link[data-cairo]')) {
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.setAttribute('data-cairo', '1');
+      lk.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap';
+      document.head.appendChild(lk);
+    }
+  } catch (e) {}
+
+  /* ---------- 2. Haut de page ---------- */
+  function langBox() {
+    var hero = $('.hero'); if (!hero) return;
+    var box = $('#lgx');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'lgx';
+      hero.appendChild(box);
+      document.addEventListener('click', function (e) { if (!e.target.closest('#lgx')) box.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+    }
+    var cur = LG();
+    box.innerHTML = '<button type="button" class="lgb" aria-haspopup="true" aria-label="' + E(tx('lang')) + '">' + ic('globe') + '<b>' + (cur === 'ar' ? 'ع' : cur.toUpperCase()) + '</b>' + ic('down', 'dn') + '</button>' +
+      '<div class="lgm" role="menu">' + ['fr', 'nl', 'en', 'es', 'ar'].map(function (l) {
+        return '<button type="button" role="menuitem" lang="' + l + '" class="' + (l === cur ? 'on' : '') + '" data-lg="' + l + '"><span>' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</span>' + LNAME[l] + '</button>';
+      }).join('') + '</div>';
+    box.querySelector('.lgb').onclick = function (e) { e.stopPropagation(); box.classList.toggle('open'); };
+    $$('[data-lg]', box).forEach(function (b) { b.onclick = function () { box.classList.remove('open'); if (typeof setLang === 'function') setLang(b.dataset.lg); }; });
+  }
+
+  function statusFix() {
+    var o; try { o = openNow(); } catch (e) { return; }
+    var op = $('#op');
+    if (op) {
+      var t = NOEMO(o.open ? T(cfg('openText')) : closedTxt(o));
+      op.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' + E(t) + '</span>';
+    }
+    var cb = $('#cbar');
+    if (cb && !o.open) {
+      var nx = o.next ? T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : T('Réouverture bientôt');
+      cb.innerHTML = '<i class="dot" aria-hidden="true"></i><b>' + E(T('Nous sommes fermés')) + '</b><span>' + E(nx) + '</span>';
+      document.documentElement.style.setProperty('--cbh', cb.offsetHeight + 'px');
+    }
+  }
+
+  function rating() {
+    var hero = $('.hero'), h1 = $('.hero h1'); if (!hero || !h1) return;
+    var el = $('#grate');
+    var note = String(cfg('gNote') || '').replace(',', '.').trim(), nb = String(cfg('gNb') || '').trim();
+    if (!note || isNaN(+note)) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('a'); el.id = 'grate'; el.target = '_blank'; el.rel = 'noopener'; h1.insertAdjacentElement('afterend', el); }
+    el.href = cfg('gUrl') || cfg('maps') || '#';
+    var n = Math.max(0, Math.min(5, +note)), full = Math.round(n * 2) / 2, stars = '';
+    for (var i = 1; i <= 5; i++) stars += '<i class="' + (full >= i ? 'f' : full >= i - .5 ? 'h' : '') + '">' + ic('star') + '</i>';
+    var nf = n.toLocaleString(LG() === 'en' ? 'en-GB' : LG() === 'ar' ? 'ar-u-nu-latn' : LG(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    el.innerHTML = '<span class="st">' + stars + '</span><b>' + nf + '</b>' + (nb ? '<span>· ' + E(nb) + ' ' + E(tx('reviews')) + '</span>' : '<span>· ' + E(tx('reviews')) + '</span>');
+  }
+
+  function actions() {
+    var ct = $('#ct-bar'); if (!ct) return;
+    var map = [[/^tel:/, 'phone'], [/maps|goo\.gl\/maps|q=/, 'pin'], [/review|g\.page/, 'star']];
+    $$('a.btn, button.btn', ct).forEach(function (b) {
+      if (b.dataset.lx) return; b.dataset.lx = 1;
+      var h = b.getAttribute('href') || '', n = b.dataset.x === 're' ? 'again' : '';
+      for (var i = 0; !n && i < map.length; i++) if (map[i][0].test(h)) n = map[i][1];
+      b.innerHTML = ic(n || 'star') + '<span>' + E(NOEMO(b.textContent)) + '</span>';
+      b.classList.add('lxa');
+    });
+  }
+
+  function heroCta() {
+    var hb = $('.hero p .btn'); if (!hb) return;
+    var full = (typeof L !== 'undefined' && L.length);
+    hb.innerHTML = ic('bag') + '<span>' + E(full ? NOEMO(T('Voir mon panier')) : tx('order')) + '</span>';
+    hb.classList.add('cta');
+  }
+
+  function heroFix() {
+    if (!$('.hero')) return;
+    document.body.classList.add('lux');
+    langBox(); statusFix(); rating(); actions(); heroCta();
+    var dv = $('#delv .dvi'); if (dv && !dv.dataset.lx) { dv.dataset.lx = 1; dv.innerHTML = ic('truck'); }
+    /* ordre : héros → incontournables → bannière → livraison → carte */
+    var gal = $('.gal'), hero = $('.hero');
+    if (gal && hero && hero.nextElementSibling !== gal) hero.insertAdjacentElement('afterend', gal);
+    var q = $('#q'); if (q) q.placeholder = tx('search');
+    /* photo d'ambiance derrière le logo (si aucune photo n'est choisie dans les réglages) */
+    if (!cfg('heroBg') && !hero.style.getPropertyValue('--herop')) {
+      var g = $('.gs .gc[data-go="c8"]') || $('.gs .gc');
+      var u = g && (g.dataset.bg || (g.style.backgroundImage || '').replace(/^url\(["']?/, '').replace(/["']?\)$/, ''));
+      if (u) hero.style.setProperty('--herop', "url('" + u.replace(/'/g, '%27') + "')");
+    }
+  }
+
+  /* ---------- 3. Incontournables : les vrais plats les plus vendus ---------- */
+  var BEST = ['Dürüm Chawarma', 'Tacos Poulet', 'Kapsalon Poulet', 'Assiette Mixte', 'Grillade maison', 'Tajine kefta', 'Dürüm Poulet', 'Menu Poulet', 'Sandwich Chawarma'];
+  function bestItems() {
+    if (typeof I === 'undefined') return [];
+    var all = Object.keys(I).map(function (k) { return I[k]; }).filter(function (it) { return it && !it.out && !it.isOpt; });
+    var out = [], seen = {};
+    var push = function (it) { if (it && !seen[it.id] && out.length < 6 && IMG(it)) { seen[it.id] = 1; out.push(it); } };
+    /* 1) ceux que plus.js marque « Le plus commandé » (vraies commandes) */
+    $$('.it .rib.top, .it .hfb.top').forEach(function (b) { var m = b.closest('.it'); var pv = m && m.querySelector('[data-pv]'); if (pv) push(I[pv.dataset.pv]); });
+    /* 2) puis la sélection de la maison */
+    BEST.forEach(function (n) {
+      var k = nk(n);
+      push(all.filter(function (it) { return nk(full(it)) === k; })[0] || all.filter(function (it) { return nk(full(it)).indexOf(k) === 0; })[0]);
+    });
+    return out;
+  }
+  function bestRow() {
+    var gal = $('.gal'); if (!gal) return;
+    var h2 = $('h2', gal); if (h2) h2.textContent = NOEMO(h2.textContent);
+    var row = $('.bsx', gal);
+    if (!row) { row = document.createElement('div'); row.className = 'bsx'; gal.appendChild(row); }
+    var its = bestItems();
+    gal.classList.toggle('hasbs', its.length > 2);
+    if (its.length <= 2) { row.innerHTML = ''; return; }
+    row.innerHTML = its.map(function (it, i) {
+      var u = IMG(it);
+      return '<article class="bc" style="--i:' + i + '" data-pv="' + E(it.id) + '" role="button" tabindex="0">' +
+        '<i class="bci"' + (typeof bg === 'function' ? bg(u, i < 2) : ' style="background-image:url(\'' + E(u) + '\')"') + '></i>' +
+        (i < 3 ? '<em class="rib">' + ic('star') + E(tx('top')) + '</em>' : '') +
+        '<div class="bcx"><b>' + E(TN(full(it))) + '</b><span><small>' + eur(it.p) + '</small>' +
+        '<span class="bca" aria-label="' + E(tx('add')) + '">' + ic('plus') + '</span></span></div></article>';
+    }).join('');
+    try { $$('.bci[data-bg]', row).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {}
+  }
+
+  /* ---------- 1 & 4. Carte : icônes, badges en ruban, pas de bouton « i » ---------- */
+  function menuFix() {
+    if (typeof cats === 'undefined') return;
+    var byId = {}; cats.forEach(function (c) { byId['c' + c.i] = c; });
+    $$('#chips .chip[data-k]').forEach(function (ch) {
+      var c = byId[ch.dataset.k]; if (!c) return;
+      ch.innerHTML = ic(catIc(c.n)) + '<span>' + E(T(c.l)) + '</span>';
+    });
+    $$('#carte > section').forEach(function (s) {
+      var c = byId[s.id], h = $('h2', s); if (!c || !h || h.dataset.lx) return;
+      h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + ic(catIc(c.n)) + '</span><span>' + E(T(c.l)) + '</span>';
+      $$('.nt', s).forEach(function (n) { var t = NOEMO(n.textContent); if (t !== n.textContent.trim()) { n.innerHTML = ic(/frite|friet|fries|patat|بطاط/i.test(t) ? 'fries' : 'menu') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); } });
+    });
+    $$('#carte .pvb').forEach(function (b) { b.remove(); });
+    ribFix();
+    var tip = $('#pvtip'); if (tip && !tip.dataset.lx) { tip.dataset.lx = 1; tip.innerHTML = ic('hand') + '<span>' + E(tip.textContent) + '</span>'; }
+    bestRow();
+  }
+  function ribFix() {
+    var hf = $$('#carte .hfb'); if (!hf.length) return;
+    $$('#carte .rib').forEach(function (r) { r.remove(); });
+    hf.forEach(function (b) {
+      var it = b.closest('.it'); if (!it) return;
+      var top = b.classList.contains('top');
+      var r = document.createElement('em'); r.className = 'rib ' + (top ? 'top' : 'new');
+      r.innerHTML = ic(top ? 'star' : 'plus') + '<span>' + E(tx(top ? 'top' : 'nw')) + '</span>';
+      b.remove(); var old = $('.rib', it); if (old) old.remove(); it.appendChild(r);
+    });
+  }
+
+  /* ---------- Fiche produit en tiroir depuis le bas ---------- */
+  function pvFix() {
+    var el = $('#pv'); if (!el) return;
+    el.classList.add('lxs');
+    var c = $('.pvc', el); if (!c) return;
+    if (!$('.pvh', c)) { var h = document.createElement('i'); h.className = 'pvh'; h.setAttribute('aria-hidden', 'true'); c.insertBefore(h, c.firstChild); }
+    var sm = $('.pvi small', c);
+    if (sm && typeof cats !== 'undefined') {
+      var t = NOEMO(sm.textContent), cc = cats.filter(function (k) { return NOEMO(T(k.l)) === t || k.l === t; })[0];
+      sm.innerHTML = ic(cc ? catIc(cc.n) : 'menu') + '<span>' + E(t) + '</span>';
+    }
+    $$('.pvb .nt', c).forEach(function (n) { var t = NOEMO(n.textContent); n.innerHTML = ic('fries') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); });
+    var a = $('.pvb .alg', c);
+    if (a && a.firstChild && a.firstChild.nodeType === 3 && NOEMO(a.firstChild.textContent) !== a.firstChild.textContent.trim()) {
+      a.firstChild.textContent = ''; a.insertAdjacentHTML('afterbegin', ic('alert', 'al'));
+    }
+    if (!c.dataset.sw) {
+      c.dataset.sw = 1;
+      var y0 = null, dy = 0;
+      c.addEventListener('touchstart', function (e) { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      c.addEventListener('touchmove', function (e) {
+        if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0);
+        if (dy > 0) { c.style.transition = 'none'; c.style.transform = 'translateY(' + dy + 'px)'; }
+      }, { passive: true });
+      c.addEventListener('touchend', function () {
+        if (y0 === null) return; c.style.transition = ''; c.style.transform = '';
+        if (dy > 110 && typeof closePV === 'function') closePV(); y0 = null;
+      }, { passive: true });
+    }
+  }
+
+  /* ---------- 5. Barre panier ---------- */
+  function barFix() {
+    var bc = $('#bc'); if (!bc || typeof cnt !== 'function') return;
+    var n = cnt();
+    bc.innerHTML = ic('bag') + '<span>' + E(tx('cart')) + ' <b>(' + n + ')</b></span>';
+  }
+
+  /* ---------- Branchements ---------- */
+  if (typeof applySiteSettings === 'function') {
+    var _as = applySiteSettings;
+    applySiteSettings = function () { var r = _as.apply(this, arguments); try { heroFix(); } catch (e) { console.warn(e); } return r; };
+  }
+  if (typeof build === 'function') {
+    var _b = build;
+    build = function () { var r = _b.apply(this, arguments); try { menuFix(); heroFix(); } catch (e) { console.warn(e); } return r; };
+  }
+  if (typeof heroBtn === 'function') {
+    var _hb = heroBtn;
+    heroBtn = function () { var r = _hb.apply(this, arguments); try { heroCta(); } catch (e) {} return r; };
+  }
+  if (typeof openPV === 'function') {
+    var _pv = openPV;
+    openPV = function () { var r = _pv.apply(this, arguments); try { pvFix(); } catch (e) {} return r; };
+  }
+  if (typeof upd === 'function') {
+    var _u = upd;
+    upd = function () { var r = _u.apply(this, arguments); try { barFix(); } catch (e) {} return r; };
+  }
+
+  /* toute la carte d'un plat s'ouvre (pas seulement la photo ou le nom) */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest || t.closest('.ctl,[data-x],[data-pv],a,button,input,textarea,select')) return;
+    var it = t.closest('#carte .it'); if (!it || it.classList.contains('out')) return;
+    var m = it.querySelector('[data-pv]'); if (m && typeof openPV === 'function') openPV(m.dataset.pv);
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bc')) { e.preventDefault(); e.target.click(); }
+  });
+
+  try { if ($('#carte') && $('#carte').children.length) { menuFix(); heroFix(); barFix(); } } catch (e) { console.warn(e); }
+  /* les badges de plus.js (vraies commandes) arrivent parfois après : ruban + carrousel mis à jour */
+  try {
+    var rt = 0, ca = $('#carte');
+    if (ca && 'MutationObserver' in window) new MutationObserver(function (ms) {
+      if (!ms.some(function (m) { return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1 && n.classList.contains('hfb'); }); })) return;
+      clearTimeout(rt); rt = setTimeout(function () { try { ribFix(); bestRow(); } catch (e) {} }, 60);
+    }).observe(ca, { childList: true, subtree: true });
+  } catch (e) {}
+})();

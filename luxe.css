@@ -1,0 +1,187 @@
+/* =====================================================================
+   Haythem Food — finition « luxe » (chargé après style.css)
+   Pour revenir à l'ancien design : retirer luxe.css et luxe.js de index.html.
+   ===================================================================== */
+:root{--lx-gold:#d4af37;--lx-gold2:#f3d77a;--lx-gold3:#fff3c4;--lx-ink:#1d1500;--lx-card:#0b1733;--lx-card2:#0e1f45;--lx-line:rgba(212,175,55,.25);--lx-line2:rgba(212,175,55,.5);--lx-amber:#f5b544;--lx-green:#34d27b;
+  --lx-btn:linear-gradient(135deg,#fff0b3 0%,#f3d77a 22%,#d4af37 58%,#aa7c1c 100%)}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
+
+/* ---------- Bandeau « fermé » : une seule ligne, ambre discret ---------- */
+body.lux #cbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:8px 14px!important;text-align:center;
+  background:linear-gradient(180deg,#2a1d06f2,#1c1404f2);color:#fde7b0;border-bottom:1px solid #f5b54455;box-shadow:0 6px 18px #0007;animation:none;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.lux #cbar[hidden]{display:none}
+body.lux #cbar b{display:inline!important;font-size:13.5px!important;font-weight:700;letter-spacing:.01em}
+body.lux #cbar b::before{content:none}
+body.lux #cbar span{display:inline!important;font-size:13px!important;opacity:.85;margin:0!important}
+body.lux #cbar span::before{content:"· ";opacity:.7}
+
+/* point lumineux : vert qui pulse si ouvert, ambre doux si fermé */
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block;background:var(--lx-amber);box-shadow:0 0 0 3px #f5b54426,0 0 10px #f5b544aa}
+#op.on .dot{background:var(--lx-green);box-shadow:0 0 0 0 #34d27b99;animation:lxpulse 1.8s ease-out infinite}
+@keyframes lxpulse{0%{box-shadow:0 0 0 0 #34d27b99}70%{box-shadow:0 0 0 9px #34d27b00}100%{box-shadow:0 0 0 0 #34d27b00}}
+
+/* ---------- Haut de page ---------- */
+body.lux .hero{padding:58px 18px 30px;gap:10px;border-radius:0 0 32px 32px}
+body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#04091466,#040914b3 70%),linear-gradient(180deg,#0409148c 0%,#06102dbf 55%,#040914f2 88%,#040914 100%),var(--herop,none) center 45%/cover}
+body.lux .hero>.fl{display:none}
+body.lux .hero .logo{height:clamp(150px,42vw,210px);margin-bottom:0}
+body.lux .hero h1{font-size:clamp(30px,8.4vw,62px)!important;margin-top:2px}
+body.lux .hero>p:not(:has(.btn)){font-size:15.5px;line-height:1.5;color:#e7ecf5;max-width:34ch;margin:2px auto 0}
+
+/* langue : petit menu déroulant */
+body.lux #lg{display:none!important}
+#lgx{position:absolute;top:12px;right:12px;z-index:5;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+[dir=rtl] #lgx{right:auto;left:12px}
+#lgx .lgb{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 11px;border-radius:999px;border:1px solid var(--lx-line2);background:#06102dcc;color:var(--lx-gold2);font:700 13px/1 inherit;letter-spacing:.04em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lgx .lgb .ic{width:16px;height:16px}#lgx .lgb .dn{width:14px;height:14px;transition:transform .25s;opacity:.8}
+#lgx.open .lgb .dn{transform:rotate(180deg)}
+#lgx .lgm{position:absolute;top:44px;right:0;min-width:178px;padding:6px;border-radius:16px;background:#0a1530f7;border:1px solid var(--lx-line2);box-shadow:0 18px 40px #000b;
+  opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s}
+[dir=rtl] #lgx .lgm{right:auto;left:0;transform-origin:top left}
+#lgx.open .lgm{opacity:1;transform:none;pointer-events:auto}
+#lgx .lgm button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:0;border-radius:11px;background:none;color:#e7ecf5;font:600 15px/1.2 inherit;text-align:start}
+#lgx .lgm button span{display:grid;place-items:center;width:30px;height:24px;border-radius:7px;border:1px solid var(--lx-line);font-size:11.5px;font-weight:800;color:var(--lx-gold2)}
+#lgx .lgm button.on{background:#d4af371f;color:var(--lx-gold3)}#lgx .lgm button.on span{background:var(--lx-btn);color:var(--lx-ink);border-color:transparent}
+#lgx .lgm button:active{background:#ffffff12}
+#lgx .lgm [lang=ar]{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
+
+/* note Google */
+#grate{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--lx-line);color:#e7ecf5;text-decoration:none;font:600 13.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;animation:rise 1s .3s backwards}
+#grate .st{display:inline-flex;gap:1px}#grate .st i{display:inline-flex;color:#ffffff40}#grate .st .ic{width:14px;height:14px}
+#grate .st i.f{color:var(--lx-gold2)}#grate .st i.f .ic{fill:currentColor}
+#grate .st i.h{color:var(--lx-gold2)}#grate .st i.h .ic{fill:#f3d77a66}
+#grate b{color:var(--lx-gold3);font-weight:800}#grate>span:last-child{color:#c9d3e6;font-weight:500}
+
+/* statut ouvert / fermé */
+body.lux #op,body.lux.shut #op{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff22;color:#eef2f8;
+  font:600 13.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:none;animation:rise 1s .35s backwards;text-align:start;max-width:100%}
+body.lux #op.on{border-color:#34d27b55;background:#34d27b14}
+body.lux.shut #op{border-color:#f5b54455;background:#f5b54412;color:#fde7b0}
+
+/* petits arguments : texte simple séparé par des points dorés */
+body.lux .pr{gap:4px 0}
+body.lux .pr span{border:0;background:none;padding:0 9px;font-size:11px;letter-spacing:.07em;color:var(--lx-gold2);position:relative}
+body.lux .pr span+span::before{content:"";position:absolute;left:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--lx-gold)}
+[dir=rtl] body.lux .pr span+span::before{left:auto;right:-2px}
+
+/* bouton principal doré */
+body.lux .hero p:has(.btn){margin:6px 0 0!important;width:100%}
+body.lux .hero .btn.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(100%,340px);min-height:56px;padding:0 26px;border-radius:999px;border:0;
+  background:var(--lx-btn);color:var(--lx-ink);font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;
+  box-shadow:0 10px 26px -6px #d4af37aa,0 0 0 1px #fff3c455 inset,0 -2px 0 #0002 inset;position:relative;overflow:hidden}
+body.lux .hero .btn.cta .ic{width:20px;height:20px;stroke-width:2}
+body.lux .hero .btn.cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:lxshine 4.5s ease-in-out 1.5s infinite}
+@keyframes lxshine{0%,70%{left:-60%}100%{left:130%}}
+body.lux .hero .btn.cta:active{transform:scale(.97)}
+
+/* actions secondaires : 3 petites tuiles */
+body.lux #ct-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;width:min(100%,380px);margin:6px auto 0!important}
+body.lux #ct-bar .lxa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:9px 6px;border-radius:16px;
+  background:#0a1530b3;border:1px solid var(--lx-line);color:#e7ecf5;font:600 12.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:none;text-align:center}
+body.lux #ct-bar .lxa .ic{width:20px;height:20px;color:var(--lx-gold2)}
+body.lux #ct-bar .lxa:active{background:#d4af371a;border-color:var(--lx-line2)}
+body.lux #ct-bar .lxa[data-x=re]{grid-column:1/-1;flex-direction:row;min-height:46px;gap:8px}
+
+/* ---------- Incontournables : carrousel de plats ---------- */
+body.lux .gal{padding:26px 0 6px}
+body.lux .gal h2{padding:0 16px;font-size:26px}
+body.lux .gal h2::after{left:16px}
+[dir=rtl] body.lux .gal h2::after{left:auto;right:16px}
+body.lux .gal.hasbs .gs{display:none}
+.bsx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bsx::-webkit-scrollbar{display:none}
+.bc{position:relative;flex:none;width:min(62vw,230px);scroll-snap-align:start;border-radius:20px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(170deg,var(--lx-card2),var(--lx-card));border:1px solid var(--lx-line);box-shadow:0 14px 30px -12px #000c;
+  animation:lxin .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms);transition:transform .25s,border-color .25s}
+@keyframes lxin{from{opacity:0;transform:translateY(14px)}}
+.bc:active{transform:scale(.98)}.bc:hover{border-color:var(--lx-line2)}
+.bci{display:block;aspect-ratio:1/1;background:#071026 center/cover;transition:transform .5s}
+.bc:hover .bci{transform:scale(1.04)}
+.bcx{padding:11px 13px 13px}
+.bcx b{display:block;font:700 15.5px/1.25 'Plus Jakarta Sans',system-ui,sans-serif;color:#f4f6fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcx>span{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.bcx small{font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--lx-gold2)}
+.bca{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lx-btn);color:var(--lx-ink);box-shadow:0 6px 14px -4px #d4af37aa}
+.bca .ic{width:18px;height:18px;stroke-width:2.4}
+
+/* ruban doré (incontournables + carte) */
+.rib{position:absolute;top:0;left:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 5px;border-radius:0 0 9px 9px;
+  background:var(--lx-btn);color:var(--lx-ink);font:800 10px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;font-style:normal;
+  box-shadow:0 6px 14px -6px #000c}
+.rib .ic{width:11px;height:11px;fill:currentColor;stroke-width:1.5}
+.rib.new{background:linear-gradient(135deg,#e9f1ff,#b8cdf5);color:#0a1530}
+.rib.new .ic{fill:none;stroke-width:3}
+[dir=rtl] .rib{left:auto;right:14px}
+.bc .rib{top:10px;left:10px;border-radius:999px;padding:5px 9px}
+[dir=rtl] .bc .rib{left:auto;right:10px}
+
+/* ---------- Barre des catégories ---------- */
+body.lux .chip[data-k]{display:inline-flex;align-items:center;gap:7px}
+body.lux .chip[data-k] .ic{width:17px;height:17px;opacity:.95}
+
+/* ---------- Titres de catégories ---------- */
+body.lux #carte section h2{display:flex;align-items:center;gap:12px}
+body.lux #carte section h2 .ci{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--lx-line2);
+  background:radial-gradient(circle at 30% 25%,#d4af3733,#0a1530 70%);color:var(--lx-gold2);box-shadow:0 0 18px #d4af3722}
+body.lux #carte section h2 .ci .ic{width:23px;height:23px}
+body.lux .nt.lxn{display:flex;align-items:center;gap:8px}
+body.lux .nt.lxn .ic{color:var(--lx-gold2);width:18px;height:18px}
+body.lux .tip::before{content:none}
+body.lux .tip{display:flex;align-items:center;gap:10px}
+body.lux .tip .ic{width:20px;height:20px;color:var(--lx-gold2)}
+
+/* ---------- Cartes produits ---------- */
+body.lux #carte .it{position:relative;cursor:pointer;border-radius:18px;border:1px solid var(--lx-line);
+  background:linear-gradient(160deg,var(--lx-card2),var(--lx-card));box-shadow:0 10px 24px -14px #000c;padding:12px 12px 12px 12px}
+body.lux #carte .it:has(.rib){padding-top:24px}
+body.lux #carte .it.v:hover{border-color:var(--lx-line2)}
+body.lux #carte .it:active{transform:scale(.99)}
+body.lux #carte .it .ph{width:84px;height:84px;border-radius:14px;background-color:#071026;box-shadow:0 0 0 1px #d4af3766,0 8px 16px -6px #000c}
+body.lux #carte .it .ph::after{display:none}
+body.lux #carte .it b{font-size:16px;font-weight:700;line-height:1.25;color:#f4f6fb}
+body.lux #carte .it small{padding:0;background:none;font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--lx-gold2);margin-top:7px}
+body.lux #carte .prow{display:block}
+body.lux #carte .hfb{display:none}
+@media(min-width:900px){body.lux #carte .it .ph{width:96px;height:96px}}
+
+/* ---------- Barre panier ---------- */
+body.lux #bar #bc{display:inline-flex;align-items:center;gap:9px;font:800 15.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif}
+body.lux #bar #bc .ic{width:20px;height:20px;stroke-width:2}
+body.lux #bar #bc span,body.lux #bar #bc b{color:var(--lx-ink)}body.lux #bar #bc b{font-weight:800;opacity:.75}
+
+/* ---------- Livraison : bloc plus discret ---------- */
+body.lux #delv .dvi{display:grid;place-items:center;font-size:0;color:var(--lx-gold2)}
+body.lux #delv .dvi .ic{width:30px;height:30px}
+
+/* ---------- Arabe : police moderne et lisible ---------- */
+html[lang=ar] body,html[lang=ar] input,html[lang=ar] textarea,html[lang=ar] button,html[lang=ar] .chip,html[lang=ar] #op,html[lang=ar] #grate,html[lang=ar] .bcx b,html[lang=ar] .rib,
+html[lang=ar] body.lux #carte .it b,html[lang=ar] body.lux #ct-bar .lxa,html[lang=ar] body.lux .hero .btn.cta,html[lang=ar] body.lux #bar #bc{font-family:'Cairo','Plus Jakarta Sans',system-ui,sans-serif}
+html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .gc b{font-family:'Cinzel','Cairo',Georgia,serif}
+html[lang=ar] .rib{letter-spacing:0}
+html[lang=ar] body.lux .pr span{letter-spacing:0;font-size:13px}
+
+@media(prefers-reduced-motion:reduce){#op.on .dot,body.lux .hero .btn.cta::after,.bc{animation:none}}
+
+/* ---------- Recherche avec loupe ---------- */
+body.lux #q{padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3d77a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%;background-size:19px}
+[dir=rtl] body.lux #q{padding-left:16px;padding-right:44px;background-position:calc(100% - 16px) 50%}
+
+/* ---------- Fiche produit : tiroir depuis le bas (téléphone) ---------- */
+#pv .pvh{display:none}
+@media(max-width:700px){
+  #pv.lxs{align-items:flex-end;padding:0}
+  #pv.lxs .pvc{max-width:none;max-height:92vh;max-height:92dvh;border-radius:26px 26px 0 0;border-bottom:0;transform:translateY(100%);opacity:1;
+    transition:transform .42s cubic-bezier(.2,.85,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+  #pv.lxs.on .pvc{transform:none}
+  #pv.lxs .pvh{display:block;position:absolute;z-index:7;top:8px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:#ffffffaa;box-shadow:0 1px 4px #0008}
+  #pv.lxs .pvb>.btn:last-child,#pv.lxs .pvb>.so:last-child{position:sticky;bottom:10px;z-index:4;box-shadow:0 -10px 24px 6px #040914}
+}
+#pv .pvi small{display:inline-flex;align-items:center;gap:6px}
+#pv .pvi small .ic{width:15px;height:15px}
+#pv .nt.lxn{display:flex;align-items:center;gap:8px}#pv .nt.lxn .ic{color:var(--lx-gold2);width:18px;height:18px}
+#pv .alg .ic.al{width:17px;height:17px;color:var(--lx-amber);margin-inline-end:6px;vertical-align:-.25em}
+#pv .pvb .btn:last-child{min-height:54px;font-size:17px}
+
+body.lux.shut #op{display:none!important}
+#pv .pvi small span{font-size:inherit;animation:none}
