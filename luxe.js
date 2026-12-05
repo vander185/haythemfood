@@ -30,6 +30,11 @@
     sMap: { fr: 'Itinéraire', nl: 'Route', en: 'Directions', es: 'Cómo llegar', ar: 'الطريق' },
     sRev: { fr: 'Avis', nl: 'Review', en: 'Review', es: 'Opinar', ar: 'تقييم' },
     waf: { fr: 'Nous écrire sur WhatsApp', nl: 'Stuur ons een WhatsApp', en: 'Message us on WhatsApp', es: 'Escríbenos por WhatsApp', ar: 'راسلنا على واتساب' },
+    items: { fr: 'Vos articles', nl: 'Uw artikelen', en: 'Your items', es: 'Tus artículos', ar: 'طلباتك' },
+    pick: { fr: 'Retrait', nl: 'Afhalen', en: 'Pick-up', es: 'Recogida', ar: 'الاستلام' },
+    empty: { fr: 'Votre panier est vide', nl: 'Uw mandje is leeg', en: 'Your basket is empty', es: 'Tu cesta está vacía', ar: 'سلتك فارغة' },
+    emptyS: { fr: 'Choisissez vos plats dans la carte, ils apparaîtront ici.', nl: 'Kies uw gerechten op de kaart, ze verschijnen hier.', en: 'Pick your dishes from the menu, they will appear here.', es: 'Elige tus platos en la carta, aparecerán aquí.', ar: 'اختر أطباقك من القائمة وستظهر هنا.' },
+    seeMenu: { fr: 'Voir la carte', nl: 'Bekijk de kaart', en: 'See the menu', es: 'Ver la carta', ar: 'عرض القائمة' },
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
@@ -442,7 +447,7 @@
     '\u{1F5D1}': 'trash', '\u{1F370}': 'ice', '\u{1F368}': 'ice', '\u{1F366}': 'ice', '\u{1F964}': 'cup', '\u{1F35F}': 'fries', '\u{1F32F}': 'wrap', '\u{1F956}': 'baguette', '\u{1F6AB}': 'ban',
     '⚠': 'alert', '\u{1F4F2}': 'phone', '\u{1F4DE}': 'phone', '✅': 'check', '✔': 'check', '\u{1F501}': 'again', '\u{1F6CD}': 'bag', '\u{1F6D2}': 'bag', '\u{1F4CD}': 'pin',
     '⭐': 'star', '\u{1F31F}': 'star', '\u{1F4B3}': 'card', '\u{1F4DD}': 'note', '\u{1F9FE}': 'note', '\u{1F96B}': 'pot', '\u{1F957}': 'leaf', '➕': 'plusc', '\u{1F525}': 'star',
-    '\u{1F37D}': 'menu', '\u{1F468}': 'menu', '\u{1F6F5}': 'truck', '\u{1F4E6}': 'bag', '\u{1F514}': 'phone', '\u{1F44B}': 'hand', '\u{1F446}': 'hand', '\u{1F449}': 'hand', '\u{1F447}': 'hand', '\u261D': 'hand', '\u{1F389}': 'star', '\u{1F381}': 'star', '\u{1F60A}': 'star', '\u{1F64F}': 'star' };
+    '\u{1F37D}': 'menu', '\u{1F468}': 'menu', '\u{1F6F5}': 'truck', '\u{1F4E6}': 'bag', '\u{1F514}': 'phone', '\u{1F44B}': 'hand', '\u270D': 'note', '\u{1F4CB}': 'note', '\u{1F381}': 'star', '\u{1F446}': 'hand', '\u{1F449}': 'hand', '\u{1F447}': 'hand', '\u261D': 'hand', '\u{1F389}': 'star', '\u{1F381}': 'star', '\u{1F60A}': 'star', '\u{1F64F}': 'star' };
   var LEAD = /^(\s*)([\p{Extended_Pictographic}☀-➿](?:[️‍]|[\p{Extended_Pictographic}])*)\s*/u;
   function deEmoji() {
     $$('.ov:not(#adm), .ft, #trk, #ts').forEach(function (root) {
@@ -576,6 +581,44 @@
     f.href = 'https://wa.me/' + wn + '?text=' + encodeURIComponent(tx('wamsg'));
     f.setAttribute('aria-label', tx('waf')); f.title = tx('waf');
     $('.wft', f).textContent = 'WhatsApp';
+  }
+
+  /* ---------- Panier : articles en premier (avec photo), puis retrait, puis paiement ; panier vide soigné ---------- */
+  function cartFix() {
+    var tk = $('#tk'); if (!tk) return;
+    var th = $('.th', tk); if (!th) return;
+    var empty = typeof L !== 'undefined' && !L.length;
+    tk.classList.toggle('tke', empty);
+    if (empty) {
+      var e = document.createElement('div'); e.className = 'tkem';
+      e.innerHTML = '<span class="tkei">' + ic('bag') + '</span><b>' + E(tx('empty')) + '</b><p>' + E(tx('emptyS')) + '</p>' +
+        '<button type="button" class="btn">' + ic('menu') + '<span>' + E(tx('seeMenu')) + '</span></button>';
+      $('button', e).onclick = function () {
+        if (typeof closeD === 'function') closeD();
+        setTimeout(function () { var c = $('#acctip') || $('#carte'); if (c) window.scrollTo({ top: c.getBoundingClientRect().top + pageYOffset - 140, behavior: 'smooth' }); }, 250);
+      };
+      th.insertAdjacentElement('afterend', e);
+      return;
+    }
+    /* articles + suggestions + total juste sous le titre */
+    var lines = $$('.ln', tk), after = th;
+    var h = document.createElement('h4'); h.className = 'tkh'; h.innerHTML = ic('bag') + '<span>' + E(tx('items')) + '</span>';
+    after.insertAdjacentElement('afterend', h); after = h;
+    lines.forEach(function (ln) {
+      var rm = $('[data-x^="crm|"]', ln), i = rm ? +rm.dataset.x.split('|')[1] : -1, it = i > -1 && L[i] && I[L[i].id], u = it && IMG(it);
+      if (u && !$('.lnp', ln)) { var ph = document.createElement('i'); ph.className = 'lnp'; ph.style.backgroundImage = "url('" + u.replace(/'/g, '%27') + "')"; ln.insertBefore(ph, ln.firstChild); }
+      after.insertAdjacentElement('afterend', ln); after = ln;
+    });
+    ['.ups2', '.loy', '.tot'].forEach(function (sel) { var el = $(sel, tk); if (el) { after.insertAdjacentElement('afterend', el); after = el; } });
+    var seg = $('.seg', tk);
+    if (seg && !$('.tkh2', tk)) { var h2 = document.createElement('h4'); h2.className = 'tkh tkh2'; h2.innerHTML = ic('clock') + '<span>' + E(tx('pick')) + '</span>'; seg.insertAdjacentElement('beforebegin', h2); }
+    var pb = $('[data-x^="pay|"]', tk), ph4 = pb && pb.parentElement.previousElementSibling;
+    if (ph4 && ph4.tagName === 'H4' && !ph4.classList.contains('tkh')) { var t4 = ph4.textContent; ph4.className = 'tkh tkh2'; ph4.innerHTML = ic('card') + '<span>' + E(t4) + '</span>'; }
+    var gn = $('#gn', tk), nm = $('#nm', tk); if (gn && nm) (($('#wt', tk)) || nm).insertAdjacentElement('afterend', gn);
+  }
+  if (typeof draw === 'function') {
+    var _dr = draw;
+    draw = function () { var r = _dr.apply(this, arguments); try { cartFix(); } catch (e) { console.warn(e); } return r; };
   }
 
   /* toute la carte d'un plat s'ouvre (pas seulement la photo ou le nom) */
