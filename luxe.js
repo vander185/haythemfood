@@ -25,6 +25,10 @@
     search: { fr: 'Dürüm, tacos, sauce…', nl: 'Dürüm, taco’s, saus…', en: 'Dürüm, tacos, sauce…', es: 'Dürüm, tacos, salsa…', ar: 'دُرُم، تاكوس، صلصة…' },
     reviews: { fr: 'avis Google', nl: 'Google-reviews', en: 'Google reviews', es: 'reseñas en Google', ar: 'تقييم على Google' },
     wamsg: { fr: 'Bonjour Haythem Food, ', nl: 'Hallo Haythem Food, ', en: 'Hello Haythem Food, ', es: 'Hola Haythem Food, ', ar: 'مرحباً Haythem Food، ' },
+    sCall: { fr: 'Appeler', nl: 'Bellen', en: 'Call', es: 'Llamar', ar: 'اتصل' },
+    sWa: { fr: 'WhatsApp', nl: 'WhatsApp', en: 'WhatsApp', es: 'WhatsApp', ar: 'واتساب' },
+    sMap: { fr: 'Itinéraire', nl: 'Route', en: 'Directions', es: 'Cómo llegar', ar: 'الطريق' },
+    sRev: { fr: 'Avis', nl: 'Review', en: 'Review', es: 'Opinar', ar: 'تقييم' },
     lang: { fr: 'Langue', nl: 'Taal', en: 'Language', es: 'Idioma', ar: 'اللغة' },
     top: { fr: 'Le plus commandé', nl: 'Meest besteld', en: 'Most ordered', es: 'El más pedido', ar: 'الأكثر طلباً' },
     nw: { fr: 'Nouveau', nl: 'Nieuw', en: 'New', es: 'Nuevo', ar: 'جديد' },
@@ -162,7 +166,9 @@
       if (b.dataset.lx) return; b.dataset.lx = 1;
       var h = b.getAttribute('href') || '', n = b.dataset.x === 're' ? 'again' : '';
       for (var i = 0; !n && i < map.length; i++) if (map[i][0].test(h)) n = map[i][1];
-      b.innerHTML = ic(n || 'star') + '<span>' + E(NOEMO(b.textContent)) + '</span>';
+      var full0 = NOEMO(b.textContent), short = { phone: 'sCall', wa: 'sWa', pin: 'sMap', star: 'sRev' }[n];
+      if (short && b.dataset.x !== 're') { b.setAttribute('aria-label', full0); b.title = full0; }
+      b.innerHTML = ic(n || 'star') + '<span>' + E(short && b.dataset.x !== 're' ? tx(short) : full0) + '</span>';
       b.classList.add('lxa');
     });
   }

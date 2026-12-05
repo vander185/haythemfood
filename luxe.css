@@ -375,3 +375,13 @@ body.lux #ct-bar .lxa.wab .ic{background:#ffffff1f;border-color:#f3d77acc;color:
 body.lux #ct-bar .lxa[data-x=re]{grid-column:1/-1;justify-content:center}
 html[lang=ar] body.lux #ct-bar .lxa{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
 @media(min-width:900px){body.lux #ct-bar{grid-template-columns:repeat(4,1fr);width:min(100%,720px)}}
+
+/* Boutons de contact : les 4 sur une seule ligne */
+body.lux #ct-bar{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,420px)}
+body.lux #ct-bar .lxa{flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:76px;padding:9px 4px 8px;border-radius:18px;
+  font:700 12.5px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center;letter-spacing:.01em}
+body.lux #ct-bar .lxa .ic{width:36px;height:36px;padding:8px}
+body.lux #ct-bar .lxa span{white-space:nowrap;max-width:100%}
+body.lux #ct-bar .lxa[data-x=re]{flex-direction:row;min-height:48px;font-size:13.5px}
+@media(max-width:350px){body.lux #ct-bar .lxa{font-size:11px}body.lux #ct-bar .lxa .ic{width:32px;height:32px;padding:7px}}
+@media(min-width:900px){body.lux #ct-bar{width:min(100%,560px)}}
