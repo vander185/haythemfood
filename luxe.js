@@ -48,6 +48,8 @@
     tapc: { fr: 'Touchez une catégorie pour voir ses plats', nl: 'Tik op een categorie om de gerechten te zien', en: 'Tap a category to see its dishes', es: 'Toca una categoría para ver sus platos', ar: 'اضغط على فئة لرؤية أطباقها' }
   };
   var tx = function (k) { return (TX[k] && (TX[k][LG()] || TX[k].fr)) || k; };
+  /* nom de catégorie affiché (pluriel cohérent : « Paninis » comme « Dürüms », « Sandwichs »…) */
+  var CL = function (c) { var t = T(c.l); return LG() === 'fr' && t === 'Panini' ? 'Paninis' : t; };
   var LNAME = { fr: 'Français', nl: 'Nederlands', en: 'English', es: 'Español', ar: 'العربية' };
 
   /* ---------- Icônes (traits fins, couleur = couleur du texte) ---------- */
@@ -139,7 +141,8 @@
   function statusFix() {
     var o; try { o = openNow(); } catch (e) { return; }
     var op = $('#op');
-    if (op) {
+    if (op && !o.open) { op.innerHTML = ''; }
+    else if (op) {
       var t = NOEMO(o.open ? T(cfg('openText')) : closedTxt(o));
       op.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' + E(t) + '</span>';
     }
@@ -250,11 +253,11 @@
     var byId = {}; cats.forEach(function (c) { byId['c' + c.i] = c; });
     $$('#chips .chip[data-k]').forEach(function (ch) {
       var c = byId[ch.dataset.k]; if (!c) return;
-      ch.innerHTML = ic(catIc(c.n)) + '<span>' + E(T(c.l)) + '</span>';
+      ch.innerHTML = ic(catIc(c.n)) + '<span>' + E(CL(c)) + '</span>';
     });
     $$('#carte > section').forEach(function (s) {
       var c = byId[s.id], h = $('h2', s); if (!c || !h || h.dataset.lx) return;
-      h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + ic(catIc(c.n)) + '</span><span>' + E(T(c.l)) + '</span>';
+      h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + ic(catIc(c.n)) + '</span><span>' + E(CL(c)) + '</span>';
       $$('.nt', s).forEach(function (n) { var t = NOEMO(n.textContent); if (t !== n.textContent.trim()) { n.innerHTML = ic(/frite|friet|fries|patat|بطاط/i.test(t) ? 'check' : 'menu') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); } });
     });
     $$('#carte .pvb').forEach(function (b) { b.remove(); });
@@ -383,7 +386,7 @@
       var inner = document.createElement('div'); inner.className = 'acci';
       while (h2.nextSibling) inner.appendChild(h2.nextSibling);
       var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'accx';
-      cl.innerHTML = ic('up') + '<span>' + E(tx('close')) + ' · ' + E(T(c.l)) + '</span>';
+      cl.innerHTML = ic('up') + '<span>' + E(tx('close')) + ' · ' + E(CL(c)) + '</span>';
       cl.onclick = function () { closeSec(sec, true); };
       inner.appendChild(cl);
       body.appendChild(inner); sec.appendChild(body);
@@ -396,7 +399,7 @@
       h2.setAttribute('aria-expanded', 'false'); h2.setAttribute('aria-controls', body.id);
       h2.innerHTML = '<i class="acp"' + (u ? ' data-lbg="' + E(u) + '"' : '') + '></i>' +
         '<span class="ci">' + ic(catIc(c.n)) + '</span>' +
-        '<span class="acn"><b>' + E(T(c.l)) + '</b><small>' + n + ' ' + E(tx(n > 1 ? 'plats' : 'plat')) + (min ? ' · ' + E(tx('from')) + ' ' + eur(min) : '') + '</small></span>' +
+        '<span class="acn"><b>' + E(CL(c)) + '</b><small>' + n + ' ' + E(tx(n > 1 ? 'plats' : 'plat')) + (min ? ' · ' + E(tx('from')) + ' ' + eur(min) : '') + '</small></span>' +
         '<span class="acv">' + ic('down') + '</span>';
       var ph = $('.acp', h2);
       if (u) { if (lzo) lzo.observe(ph); else ph.style.backgroundImage = "url('" + u + "')"; }
@@ -603,6 +606,11 @@
   if (typeof build === 'function') {
     var _b = build;
     build = function () { var r = _b.apply(this, arguments); try { menuFix(); heroFix(); } catch (e) { console.warn(e); } return r; };
+  }
+  /* l'ancienne bannière (cachée) répétait les catégories et « Nos incontournables » : on la retire complètement de la page */
+  if (typeof renderBan === 'function') {
+    renderBan = function () { var b = $('#ban'); if (b) b.remove(); };
+    try { var b0 = $('#ban'); if (b0) b0.remove(); } catch (e) {}
   }
   if (typeof heroBtn === 'function') {
     var _hb = heroBtn;
