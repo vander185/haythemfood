@@ -90,6 +90,7 @@
     ice: '<path d="m7.5 11 4.5 10.5L16.5 11"/><path d="M7 11a5 5 0 0 1 10 0z"/>'
   };
   P.up = '<path d="m18 15-6-6-6 6"/>';
+  P.x = '<path d="M18 6 6 18M6 6l12 12"/>';
   var ic = function (n, c) { return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.menu) + '</svg>'; };
   var nk = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var catIc = function (n) {
@@ -450,6 +451,10 @@
     '\u{1F37D}': 'menu', '\u{1F468}': 'menu', '\u{1F6F5}': 'truck', '\u{1F4E6}': 'bag', '\u{1F514}': 'phone', '\u{1F44B}': 'hand', '\u270D': 'note', '\u{1F4CB}': 'note', '\u{1F381}': 'star', '\u{1F446}': 'hand', '\u{1F449}': 'hand', '\u{1F447}': 'hand', '\u261D': 'hand', '\u{1F389}': 'star', '\u{1F381}': 'star', '\u{1F60A}': 'star', '\u{1F64F}': 'star' };
   var LEAD = /^(\s*)([\p{Extended_Pictographic}☀-➿](?:[️‍]|[\p{Extended_Pictographic}])*)\s*/u;
   function deEmoji() {
+    /* boutons « ✕ » (fermer) → icône vectorielle */
+    $$('.ov:not(#adm) button, .ov:not(#adm) .chip').forEach(function (b) {
+      if (b.childElementCount === 0 && /^\s*[\u2715\u2716\u00D7]\s*$/.test(b.textContent)) { b.innerHTML = ic('x', 'xi'); if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Fermer'); }
+    });
     $$('.ov:not(#adm), .ft, #trk, #ts').forEach(function (root) {
       if (root.closest('#adm')) return;
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, todo = [];

@@ -467,3 +467,39 @@ html[lang=ar] #ts{font-family:'Cairo',sans-serif}
 #grate{min-height:36px}
 /* tablette : 3 tuiles par ligne */
 @media(min-width:600px) and (max-width:899px){#carte.accm{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+
+/* =====================================================================
+   Affinage : plats plus lumineux et appétissants, moins d'or, meilleur contraste
+   ===================================================================== */
+/* 1. photos des plats : lumière plus chaude et franche (le fond sombre les fait ressortir) */
+body.lux #carte .it .ph,body.lux .bci,body.lux .acp,body.lux #pv .pvi i,body.lux #tk .lnp,body.lux .uprow i,body.lux #shk .pi,body.lux .gc{
+  filter:brightness(1.08) saturate(1.12) contrast(1.04)}
+/* tuiles : dégradé sombre plus bas, la photo respire davantage */
+#carte.accm>section.acc:not(.on) .acch::before{background:linear-gradient(180deg,#04091400 0%,#04091400 52%,#04091499 66%,#040914e6 82%,#040914 100%)}
+#carte.accm>section.acc:not(.on) .acch{aspect-ratio:1/1.16}
+
+/* 3. moins d'or : réservé aux boutons d'action, au prix et aux repères fins */
+/* cartes des plats : contour discret, pas de halo doré */
+body.lux #carte .it,.bc{border:1px solid #ffffff1f;box-shadow:0 10px 24px -16px #000}
+body.lux #carte .it:hover,.bc:hover{border-color:#d4af3766}
+/* tuiles : contour doré plus fin et plus doux */
+#carte.accm>section.acc .acch::after{padding:1px;opacity:.7}
+#carte.accm>section.acc .acch{box-shadow:0 14px 30px -14px #000e}
+#carte.accm>section.acc.on .acch::after{opacity:1;padding:1.4px}
+/* icône de catégorie : cercle neutre (le doré reste sur la flèche d'action) */
+#carte.accm>section.acc .acch .ci{border:1px solid #ffffff3d;background:#040914b3;color:#fff}
+/* barre des catégories : seule la catégorie active est dorée */
+body.lux .chip[data-k]:not(.on){border-color:#ffffff26;color:#e7ecf5}
+body.lux .chip[data-k]:not(.on) .ic{color:var(--lx-gold2)}
+/* titre « Nos incontournables » et petits arguments : plus clairs */
+body.lux .pr span{color:#f6e9c2;font-size:11.5px}
+/* boutons de contact : contour fin neutre, pastille dorée conservée */
+body.lux #ct-bar .lxa::before{opacity:.55}
+
+/* 4. contraste des petits textes sur téléphone (lecture en extérieur) */
+body.lux #carte .it .ds{color:#c9d2e4;font-size:13px}
+body.lux #carte .it small,.bcx small{color:#ffd978}
+.acn small{color:#fff}
+#tk .ln em{color:#c3cde0}
+body.lux .acctip{color:#dde3ee}
+.xi{width:18px;height:18px;stroke-width:2.2}
