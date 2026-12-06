@@ -330,7 +330,7 @@
     var h = $('.acch', sec); if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
     var b = $('.accb', sec); if (b) b.inert = !on;
     if (on) { OPEN = sec.id; try { $$('.ph[data-bg], .ph.lz', sec).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {} }
-    else if (OPEN === sec.id) OPEN = '';
+    else { if (OPEN === sec.id) OPEN = ''; sec.classList.remove('vtd'); }
     $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
     document.body.classList.toggle('catopen', !!OPEN);
     if (on) setTimeout(centerChip, 60);
@@ -361,12 +361,47 @@
       a.innerHTML = ic('back') + '<span>' + E(tx('allc')) + '</span>';
     });
   }
+  /* ---------- Transition fluide entre les catégories ----------
+     La vignette touchée « s'agrandit » jusqu'à la catégorie ouverte, les autres glissent à leur nouvelle place
+     (View Transitions, Chrome / Samsung Internet / Safari récents). Ailleurs : l'ancienne animation. */
+  var MORPH = false;
+  function jump(y) { var h = document.documentElement, o = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, Math.max(0, y)); h.style.scrollBehavior = o; }
+  /* seule la catégorie touchée « s'agrandit » ; le reste de la page passe en fondu.
+     Les barres du haut et le panier restent au-dessus pendant l'animation. */
+  var BARS = [['#cbar', 'hf-cbar'], ['.nav', 'hf-nav'], ['#bar', 'hf-bar']];
+  function morph(fn, sec) {
+    var car = $('#carte'), h = sec && $('.acch', sec);
+    if (MORPH || !car || !h || !document.startViewTransition || document.body.classList.contains('qon') ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
+    var named = [];
+    var nm = function (el, n) { if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === 'fixed')) { el.style.viewTransitionName = n; named.push(el); } };
+    nm(h, 'hf-cat');
+    BARS.forEach(function (b) { nm($(b[0]), b[1]); });
+    MORPH = true; car.classList.add('vt');
+    /* pendant et après la transition, les plats sont affichés directement (pas de page vide qui assombrit l'écran) */
+    sec.classList.add('vtd');
+    var end = function () {
+      MORPH = false;
+      car.classList.remove('vt'); named.forEach(function (el) { el.style.viewTransitionName = ''; });
+    };
+    try {
+      var vt = document.startViewTransition(fn);
+      vt.finished.then(end, end);
+    } catch (e) { end(); return false; }
+    return true;
+  }
   /* referme la catégorie ouverte et remonte à la grille des catégories */
   function toGrid(fromHistory) {
     var sec = OPEN && document.getElementById(OPEN), car = $('#carte');
-    if (sec && car) { car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight; requestAnimationFrame(function () { car.classList.remove('noanim'); }); }
     var t = $('#acctip') || car;
-    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - navH() - 6, behavior: 'smooth' });
+    var done = sec && car && morph(function () {
+      setOpen(sec, false);
+      if (t) jump(t.getBoundingClientRect().top + window.pageYOffset - navH() - 6);
+    }, sec);
+    if (!done) {
+      if (sec && car) { car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight; requestAnimationFrame(function () { car.classList.remove('noanim'); }); }
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - navH() - 6, behavior: 'smooth' });
+    }
     if (pushed && !fromHistory) { pushed = false; try { history.back(); } catch (e) {} }
     if (fromHistory) pushed = false;
   }
@@ -382,6 +417,17 @@
     var car = $('#carte'); if (!sec || !car) return;
     pushCat();
     var hd = $('.acch', sec), y0 = hd ? hd.getBoundingClientRect().top : 0;
+    if (morph(function () {
+      $$('#carte > section.acc.on').forEach(function (o) { if (o !== sec) setOpen(o, false); });
+      setOpen(sec, true);
+      if (scroll === 'top' || !hd) jump(sec.getBoundingClientRect().top + window.pageYOffset - navH() - 8);
+      else {
+        var t = hd.getBoundingClientRect().top, keep = window.pageYOffset + (t - y0);
+        /* si le titre arrive trop bas, on le remonte pour voir les plats */
+        if (y0 > window.innerHeight * 0.45 || y0 < navH()) keep = window.pageYOffset + t - navH() - 8;
+        jump(keep);
+      }
+    }, sec)) return;
     car.classList.add('noanim');
     $$('#carte > section.acc.on').forEach(function (o) { if (o !== sec) setOpen(o, false); });
     void car.offsetHeight;
@@ -398,6 +444,10 @@
   function closeSec(sec, fromBottom) {
     if (pushed) { pushed = false; try { history.back(); } catch (e) {} }
     var hd = $('.acch', sec);
+    if (morph(function () {
+      setOpen(sec, false);
+      if (fromBottom && hd) jump(sec.getBoundingClientRect().top + window.pageYOffset - navH() - 8);
+    }, sec)) return;
     if (fromBottom && hd) {
       var car = $('#carte'); car.classList.add('noanim'); setOpen(sec, false); void car.offsetHeight;
       window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - navH() - 8 });

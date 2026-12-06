@@ -295,10 +295,11 @@ body.k{background:var(--r950)}
    FOND ANIMÉ · SPLASH · MINI-LOGO · CONFORT CLIENT  (utilise fx.js)
    ===================================================================== */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+body::before{content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;
  background:radial-gradient(40% 35% at 25% 30%,#d4af3726,transparent 70%),radial-gradient(35% 40% at 78% 65%,#2f5fd035,transparent 70%),radial-gradient(30% 30% at 55% 10%,#f9e29c16,transparent 70%);
  animation:aurora 30s ease-in-out infinite alternate}
-@keyframes aurora{0%{transform:translate3d(-3%,-2%,0) rotate(0)}100%{transform:translate3d(4%,3%,0) rotate(6deg)}}
+/* sans rotation et sur une couche moins grande : la rotation d'un très grand calque fixe provoquait des bandes dorées « cassées » sur certains téléphones Android */
+@keyframes aurora{0%{transform:translate3d(-3%,-2%,0)}100%{transform:translate3d(4%,3%,0)}}
 body.k::before,body.f::before,body.k #fx,body.f #fx,body.k #totop,body.f #totop,body.k #splash,body.f #splash{display:none!important}
 
 /* écran d'accueil */
@@ -309,6 +310,12 @@ body.k::before,body.f::before,body.k #fx,body.f #fx,body.k #totop,body.f #totop,
 #splash::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#132a5e,#040914 72%);opacity:0;transition:opacity .9s ease-out}
 #splash.go::before{opacity:1}
 #splash.out{opacity:0;visibility:hidden}
+/* sortie : le fond s'efface et le grand logo se pose à la place du logo du haut du site */
+#splash.fly{pointer-events:none;background:#04091400;transition:background .6s ease .1s}
+#splash.fly::before{opacity:0;transition:opacity .55s ease .05s}
+#splash.fly i{opacity:0;transition:opacity .25s}
+#splash.fly img{transition:transform .8s cubic-bezier(.65,0,.25,1),filter .8s;filter:drop-shadow(0 0 18px #d4af3788)}
+body.spfly .hero .logo{visibility:hidden}
 #splash img{position:relative;height:min(62vh,430px);max-width:86vw;object-fit:contain;transform:scale(var(--s0,.5));filter:drop-shadow(0 0 0 #d4af3700);transition:transform .9s cubic-bezier(.3,.7,.2,1),filter .9s}
 #splash.go img{transform:none;filter:drop-shadow(0 0 30px #d4af3799)}
 #splash i{position:absolute;z-index:1;left:50%;bottom:11vh;width:130px;height:3px;margin-left:-65px;border-radius:3px;background:linear-gradient(90deg,transparent,#f9e29c,transparent) 0 0/200% 100%;animation:gsh 1.4s linear infinite}

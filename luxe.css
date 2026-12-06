@@ -657,3 +657,23 @@ body.lux .ft{padding-bottom:84px}
 
 /* barre des catégories : la catégorie qui passe à l'écran est entourée d'or (l'ouverte reste en or plein) */
 body.lux .chip.vu:not(.on){box-shadow:inset 0 0 0 1.5px #f9e29c,0 0 12px #d4af3755;color:#f9e29c}
+
+/* livraison : le petit camion reste immobile (l'animation « flotte » faisait trembler l'icône fine) */
+body.lux #delv .dvi{animation:none}
+
+/* ---------- Transition entre les catégories (la vignette s'agrandit / se referme en douceur) ---------- */
+#carte.vt .accb{transition:none}
+#carte.vt section.acc.on .acch,#carte.accm>section.acc.vtd .acch,#carte.accm>section.acc.vtd .acci .it{animation:none}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.9,.24,1)}
+::view-transition-group(hf-cbar),::view-transition-group(hf-nav),::view-transition-group(hf-bar){z-index:5;animation:none}
+::view-transition-old(hf-cbar),::view-transition-old(hf-nav),::view-transition-old(hf-bar){display:none}
+::view-transition-new(hf-cbar),::view-transition-new(hf-nav),::view-transition-new(hf-bar){animation:none}
+/* pas de « flash » : l'ancienne page reste affichée dessous pendant que la nouvelle apparaît par-dessus */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:.34s cubic-bezier(.2,.8,.2,1) both vtIn;mix-blend-mode:normal}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+/* la vignette touchée garde ses proportions en s'agrandissant (pas d'image écrasée) */
+::view-transition-old(hf-cat),::view-transition-new(hf-cat){height:100%;width:100%;object-fit:cover;object-position:50% 35%}
+::view-transition-old(hf-cat){animation:none}
+::view-transition-new(hf-cat){animation:.3s ease-out both vtFadeIn;mix-blend-mode:normal}
+@keyframes vtFadeIn{from{opacity:0}}

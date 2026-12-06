@@ -11,19 +11,35 @@
   };
   var L=function(k){var l=(typeof lang!=='undefined'&&lang)||'fr';return TX[k][l]||TX[k].fr};
 
-  /* 1. Écran d'accueil avec le logo (1 fois par session, jamais sur cuisine / écran clients) */
+  /* 1. Écran d'accueil avec le logo (1 fois par session, jamais sur cuisine / écran clients)
+     Il est posé dès le début de la page (index.html) ; à la fin, le grand logo « s'envole » jusqu'au logo du haut du site. */
   try{
-    if(!special()&&!sessionStorage.getItem('hfsp')){
-      sessionStorage.setItem('hfsp','1');
-      var sp=document.createElement('div');sp.id='splash';
+    var sp=document.getElementById('splash');
+    if(special()){if(sp)sp.remove();sp=null}
+    else if(!sp&&!sessionStorage.getItem('hfsp')){
+      sp=document.createElement('div');sp.id='splash';
       sp.innerHTML='<img src="'+LOGO+'" alt=""><i></i>';
-      /* taille de départ = celle du petit logo d'Android (~200 px), pour enchaîner sans coupure */
-      try{sp.style.setProperty('--s0',Math.min(1,200/Math.min(innerHeight*.62,430,innerWidth*.86*1.15)).toFixed(3))}catch(e){}
+      try{sp.style.setProperty('--s0',Math.min(1,200/Math.min(innerHeight*.62,430,innerWidth*.86*1.157)).toFixed(3))}catch(e){}
       document.body.appendChild(sp);
-      var rm=function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
+    }
+    if(sp){
+      sessionStorage.setItem('hfsp','1');
+      var im=sp.querySelector('img');
+      var fade=function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
+      var rm=function(){
+        if(sp._out)return;sp._out=1;
+        var hl=document.querySelector('.hero .logo'),t=hl&&hl.getBoundingClientRect();
+        if(RM||!t||t.height<20||t.bottom<0||t.top>innerHeight||!im.naturalWidth)return fade();
+        /* taille réellement dessinée du logo dans l'écran d'accueil (image « contain ») */
+        var r=im.getBoundingClientRect(),dh=Math.min(r.height,r.width*im.naturalHeight/im.naturalWidth);
+        var dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.top+t.height/2)-(r.top+r.height/2),k=t.height/dh;
+        document.body.classList.add('spfly');sp.classList.add('fly');
+        im.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')';
+        setTimeout(function(){document.body.classList.remove('spfly');sp.remove()},820);
+      };
       /* le logo grandit seulement quand l'image est prête (sinon l'animation se perd pendant le chargement) */
-      var gone=0,go=function(){if(gone)return;gone=1;requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go')})});setTimeout(rm,RM?300:1700)};
-      var im=sp.querySelector('img');if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',go);setTimeout(go,700)}
+      var gone=0,go=function(){if(gone)return;gone=1;requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go')})});setTimeout(rm,RM?300:1550)};
+      if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',go);setTimeout(go,700)}
       sp.addEventListener('click',rm);
     }
   }catch(e){}
@@ -32,7 +48,9 @@
   if(!RM){
     var cv=document.createElement('canvas');cv.id='fx';cv.setAttribute('aria-hidden','true');
     document.body.insertBefore(cv,document.body.firstChild);
-    var cx=cv.getContext('2d'),W=0,H=0,P=[],run=true,dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var cx=cv.getContext('2d'),W=0,H=0,P=[],run=true,dpr=1,scr=0;
+    /* pendant le défilement, la poussière d'or est mise en pause (le téléphone n'a plus à redessiner tout l'écran en même temps) */
+    addEventListener('scroll',function(){scr=Date.now()+180},{passive:true});
     var size=function(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
       var n=Math.max(18,Math.min(48,Math.round(W/22)));
       while(P.length<n)P.push(mk(true));P.length=n};
@@ -40,7 +58,7 @@
       r:big?2.4+Math.random()*3.2:.7+Math.random()*1.5,vy:-(.12+Math.random()*.38),vx:(Math.random()-.5)*.18,
       a:big?.10+Math.random()*.12:.25+Math.random()*.45,t:Math.random()*6.28,big:big}};
     var frame=function(){
-      if(!run)return;cx.clearRect(0,0,W,H);
+      if(!run)return;if(Date.now()<scr){requestAnimationFrame(frame);return}cx.clearRect(0,0,W,H);
       for(var i=0;i<P.length;i++){var p=P[i];p.t+=.012;p.x+=p.vx+Math.sin(p.t)*.15;p.y+=p.vy;
         if(p.y<-20||p.x<-20||p.x>W+20){P[i]=mk(false);continue}
         var tw=.6+.4*Math.sin(p.t*2.2),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*(p.big?5:3));

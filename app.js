@@ -1525,12 +1525,16 @@ function renderDelv() {
     after.insertAdjacentElement('afterend', el);
   }
   const badge = getCfg('delvBadge');
-  el.innerHTML = `<div class="dv"><i class="dvi">🛵</i><div class="dvb"><b>${esc(T(getCfg('delvTitle')))}${badge ? ` <em>${esc(T(badge))}</em>` : ''}</b>
+  const html = `<div class="dv"><i class="dvi">🛵</i><div class="dvb"><b>${esc(T(getCfg('delvTitle')))}${badge ? ` <em>${esc(T(badge))}</em>` : ''}</b>
  <span>${esc(T(getCfg('delvText')))}</span>
  <div class="dva">${apps.map(a => {
     const [n, u] = a.split('|').map(x => (x || '').trim());
     return /^https?:\/\//i.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span>${esc(n)}</span>`;
   }).join('')}</div></div></div>`;
+  /* rien n'a changé : on ne redessine pas (sinon le bandeau clignote quand la config en ligne arrive) */
+  if (el._h === html) return;
+  el._h = html;
+  el.innerHTML = html;
 }
 
 /* ---- Fiche produit : grande photo animée + informations ---- */
