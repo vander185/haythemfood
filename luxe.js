@@ -606,12 +606,13 @@
   var bsT = 0;
   function bsAuto() {
     var row = $('.bsx'); if (!row || row.dataset.auto) return; row.dataset.auto = 1;
-    var hold = 0, rtl = document.documentElement.dir === 'rtl';
-    var stop = function () { hold = Date.now() + 6000; };
+    var hold = 0;
+    var stop = function () { hold = Date.now() + 4000; };
     ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, stop, { passive: true }); });
     clearInterval(bsT);
     bsT = setInterval(function () {
       var r = $('.bsx'); if (!r || Date.now() < hold || document.hidden) return;
+      var rtl = getComputedStyle(r).direction === 'rtl'; /* relu à chaque fois : la langue (arabe) peut changer sans recharger la page */
       var bx = r.getBoundingClientRect(); if (bx.bottom < 0 || bx.top > innerHeight) return;
       var card = $('.bc', r); if (!card) return;
       var step = card.offsetWidth + 12, max = r.scrollWidth - r.clientWidth, cur = Math.abs(r.scrollLeft);
