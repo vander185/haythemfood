@@ -556,7 +556,7 @@ html[lang=ar] body.lux .chip[data-k]{font-family:'Cairo','Plus Jakarta Sans',san
 /* dans la barre du haut : bouton « ‹ Catégories », visible seulement quand une catégorie est ouverte, toujours collé à gauche */
 body.lux .chip.cback{display:none;position:sticky;left:0;z-index:2;align-items:center;gap:5px;min-height:42px;padding:9px 14px 9px 9px;border-radius:999px;
   background:#f6efe0;color:#0a1633;border:1px solid #fff;font:800 14.5px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:6px 0 14px -4px #0a1838,0 4px 12px -6px #000c}
-body.lux.catopen .chip.cback{display:inline-flex}
+body.lux .nav.catopen .chip.cback{display:inline-flex}
 body.lux .chip.cback .ic{width:17px;height:17px;stroke-width:2.4}
 body.lux .chip.cback .ic+.ic{width:15px;height:15px;stroke-width:2;margin-inline-end:2px}
 [dir=rtl] body.lux .chip.cback{left:auto;right:0;box-shadow:-6px 0 14px -4px #0a1838,0 4px 12px -6px #000c}
@@ -593,14 +593,14 @@ body.lux .chip.cback{display:none!important}
   animation:cbkin .35s cubic-bezier(.2,.8,.2,1)}
 .cbk .ic{width:18px;height:18px;stroke-width:2.6;color:var(--lx-gold2)}
 .cbk:active{transform:scale(.95);background:#d4af3726}
-body.lux.catopen .cbk{display:inline-flex}
+body.lux .nav.catopen .cbk{display:inline-flex}
 body.qon .cbk{display:none!important}
 [dir=rtl] .cbk{padding:0 8px 0 13px}
 [dir=rtl] .cbk .ic{transform:scaleX(-1)}
 html[lang=ar] .cbk{font-family:'Cairo',sans-serif}
 @keyframes cbkin{from{opacity:0;transform:translateX(-8px)}}
 /* petit séparateur entre le bouton et les catégories */
-body.lux.catopen .chiprow>#chips{border-inline-start:1px solid #ffffff26;padding-inline-start:8px}
+body.lux .nav.catopen .chiprow>#chips{border-inline-start:1px solid #ffffff26;padding-inline-start:8px}
 @media(max-width:360px){.cbk span{display:none}.cbk{padding:0 10px}}
 /* les catégories se centrent correctement à côté du bouton */
 body.lux #chips{position:relative}
@@ -677,3 +677,27 @@ body.lux #delv .dvi{animation:none}
 ::view-transition-old(hf-cat){animation:none}
 ::view-transition-new(hf-cat){animation:.3s ease-out both vtFadeIn;mix-blend-mode:normal}
 @keyframes vtFadeIn{from{opacity:0}}
+
+/* =====================================================================
+   FLUIDITÉ (téléphones) : les effets décoratifs ne sollicitent plus le processeur en continu
+   ===================================================================== */
+/* flou d'arrière-plan inutile : ces barres sont déjà opaques (le flou recalculé à chaque image faisait saccader le défilement) */
+body.lux .nav,body.lux #cbar,.nav,.acv,#carte.accm>section.acc .acch .acv{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* reflets dorés : ils glissent avec « transform » (géré par la carte graphique) au lieu de « left » (recalcul de la page) */
+@keyframes shT{0%,55%{transform:translateX(-105%) skewX(-20deg)}100%{transform:translateX(105%) skewX(-20deg)}}
+@keyframes shT70{0%,70%{transform:translateX(-105%) skewX(-20deg)}100%{transform:translateX(105%) skewX(-20deg)}}
+.chip.on::after{left:0!important;width:100%!important;background:linear-gradient(100deg,transparent 32%,#fffa 50%,transparent 68%)!important;animation-name:shT!important;will-change:transform}
+.pvi::before{left:0!important;width:100%!important;background:linear-gradient(100deg,transparent 32%,#fff5 50%,transparent 68%)!important;animation-name:shT!important;will-change:transform}
+.dv::after{left:0!important;width:100%!important;background:linear-gradient(100deg,transparent 32%,#d4af3726 50%,transparent 68%)!important;animation-name:shT!important;will-change:transform}
+body.lux .hero .btn.cta::after{left:0!important;width:100%!important;background:linear-gradient(100deg,transparent 34%,#ffffff8c 50%,transparent 66%)!important;animation-name:shT70!important;will-change:transform}
+/* petit trait doré sous les titres : fixe (son reflet redessinait la page en permanence) */
+section h2::after{animation:none!important;background-position:30% 0!important}
+/* grand logo du haut : il flotte toujours, mais sa lueur ne « pulse » plus (très coûteux sur une grande image) */
+.hero .logo{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards,float 4s ease-in-out 1s infinite!important;will-change:transform}
+/* reflet du titre « Haythem Food » : un passage rapide puis une pause (au lieu d'un mouvement continu) */
+@keyframes h1shP{0%,62%{background-position:170% 0,0 0,0 0}100%{background-position:-170% 0,0 0,0 0}}
+.hero h1::before{animation:h1shP 7s ease-in-out 1.2s infinite!important}
+/* quand le haut du site n'est plus à l'écran, ses animations se mettent en pause */
+body.hoff .hero .logo,body.hoff .hero h1::before,body.hoff .hero .btn.cta::after{animation-play-state:paused!important}
+/* les grands calques de fond animés restent sur la carte graphique */
+body::before,body::after{will-change:transform}

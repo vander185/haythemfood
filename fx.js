@@ -70,6 +70,9 @@
     requestAnimationFrame(frame);
   }
 
+  /* 2b. Le haut du site hors de l'écran : ses animations décoratives se mettent en pause (fluidité) */
+  try{var hero=document.querySelector('.hero');if(hero&&'IntersectionObserver' in window)new IntersectionObserver(function(es){document.body.classList.toggle('hoff',!es[0].isIntersecting)}).observe(hero)}catch(e){}
+
   /* 3. Mini-logo dans la barre collante (apparaît quand le héros sort de l'écran) */
   var nav=$('.nav'),q=$('#q'),hero=$('.hero');
   if(nav&&q&&hero){
@@ -89,7 +92,8 @@
   /* 5. Catégorie active qui suit le défilement + puces qui se centrent */
   var tick=false,lastK='';
   var spy=function(){
-    tick=false;var secs=document.querySelectorAll('main section:not([hidden])');if(!secs.length)return;
+    tick=false;if(document.querySelector('#carte.accm'))return;/* carte en vignettes : c'est luxe.js qui gère la barre (évite un 2e calcul de la page à chaque image) */
+    var secs=document.querySelectorAll('main section:not([hidden])');if(!secs.length)return;
     var y=(nav?nav.getBoundingClientRect().bottom:90)+30,cur=secs[0];
     for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=y+4)cur=secs[i]}
     if(cur.id===lastK)return;lastK=cur.id;

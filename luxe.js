@@ -332,7 +332,8 @@
     if (on) { OPEN = sec.id; try { $$('.ph[data-bg], .ph.lz', sec).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {} }
     else { if (OPEN === sec.id) OPEN = ''; sec.classList.remove('vtd'); }
     $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
-    document.body.classList.toggle('catopen', !!OPEN);
+    /* classe posée sur la barre du haut seulement (sur <body>, elle faisait recalculer toute la page) */
+    var nv = $('.nav'); if (nv) nv.classList.toggle('catopen', !!OPEN);
     if (on) setTimeout(centerChip, 60);
   }
   /* la catégorie ouverte est toujours bien visible au milieu de la barre */
@@ -382,7 +383,8 @@
     sec.classList.add('vtd');
     var end = function () {
       MORPH = false;
-      car.classList.remove('vt'); named.forEach(function (el) { el.style.viewTransitionName = ''; });
+      car.classList.remove('vt');
+      requestAnimationFrame(barSpy); named.forEach(function (el) { el.style.viewTransitionName = ''; });
     };
     try {
       var vt = document.startViewTransition(fn);
@@ -522,7 +524,7 @@
   var barCur = '', barTick = false;
   function barSpy() {
     barTick = false;
-    if (!$('#carte.accm')) return;
+    if (MORPH || !$('#carte.accm')) return;   /* pendant une transition : rien (elle est rejouée à la fin) */
     $$('.chip[data-k]').forEach(function (c) { var a = c.dataset.k === OPEN; if (c.classList.contains('on') !== a) c.classList.toggle('on', a); });
     if (document.body.classList.contains('qon')) return;
     var n = $('.nav'), line = (n ? n.getBoundingClientRect().bottom : 120) + 40, cur = '';
@@ -735,22 +737,24 @@
       if (ct && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { es.forEach(function (e) { document.body.classList.toggle('ctvis', e.isIntersecting); }); }).observe(ct);
       }
+      var plQ = false;
+      var placeQ = function () { if (!plQ) { plQ = true; requestAnimationFrame(function () { plQ = false; place(); }); } };   /* une seule fois par image */
       var place = function () {
         var bar = $('#bar'), on = bar && bar.classList.contains('on');
-        f.style.setProperty('--wfb', '0px');
+        if (f.style.getPropertyValue('--wfb') !== '0px') f.style.setProperty('--wfb', '0px');
         var ov = $$('.ov.on, #dr.on, #sh.on, #pv.on').length > 0;
         var ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
         var hide = ov || typing || document.body.classList.contains('ctvis') || document.body.classList.contains('k') || document.body.classList.contains('f');
-        f.classList.toggle('hid', hide);
+        if (f.classList.contains('hid') !== hide) f.classList.toggle('hid', hide);
         /* panier visible : le bouton WhatsApp se range à côté de la barre « Voir ma commande », sur la même ligne */
-        document.body.classList.toggle('wabar', !!on && !hide);
+        var wb = !!on && !hide; if (document.body.classList.contains('wabar') !== wb) document.body.classList.toggle('wabar', wb);
       };
-      new MutationObserver(function () { requestAnimationFrame(place); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(placeQ).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
       document.addEventListener('focusin', place); document.addEventListener('focusout', function () { setTimeout(place, 50); });
       var st0 = 0;
       addEventListener('scroll', function () {
-        requestAnimationFrame(place);
-        f.classList.add('scr'); clearTimeout(st0); st0 = setTimeout(function () { f.classList.remove('scr'); }, 650);   /* discret pendant le défilement */
+        placeQ();
+        if (!f.classList.contains('scr')) f.classList.add('scr'); clearTimeout(st0); st0 = setTimeout(function () { f.classList.remove('scr'); }, 650);   /* discret pendant le défilement */
       }, { passive: true });
       setTimeout(place, 300);
     }
