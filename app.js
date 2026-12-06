@@ -1393,10 +1393,35 @@ const hoursTxt = () => {
 };
 
 /* ---- Horaires : statut « Auto » calculé à l'heure de Bruxelles ---- */
+/* Mode réel : « Ouvert » forcé ne dure que jusqu'à la prochaine fermeture prévue, puis le site repasse tout seul en « Auto ».
+   Valeurs enregistrées : 'auto', 'closed' ou 'open@<heure de fin>'. L'ancien 'open' sans heure de fin compte comme « Auto ». */
+function opnMode() {
+  const m = String(getCfg('openStatus') || 'auto');
+  if (m === 'closed') return 'closed';
+  const t = m.match(/^open@(\d+)$/);
+  return t && Date.now() < +t[1] ? 'open' : 'auto';
+}
+const opnUntil = () => { const t = String(getCfg('openStatus') || '').match(/^open@(\d+)$/); return t ? +t[1] : 0; };
+const hhmm = ms => { try { return new Date(ms).toLocaleTimeString('fr-BE', { timeZone: 'Europe/Brussels', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+/* Fin de l'ouverture forcée : la fermeture prévue de la plage en cours ou de la prochaine plage d'aujourd'hui, sinon minuit */
+function opnEnd() {
+  let d;
+  try { d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { d = new Date(); }
+  const now = d.getHours() * 60 + d.getMinutes();
+  const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
+    const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
+    if (!t) return null;
+    const a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4];
+    return [a, b <= a ? b + 1440 : b];
+  }).filter(Boolean);
+  const r = rg.find(x => now < x[1]);
+  const end = r ? r[1] : 1440;
+  return Date.now() + (end - now) * 6e4 - d.getSeconds() * 1000;
+}
 function openNow() {
-  const m = getCfg('openStatus');
+  const m = opnMode();
   if (m === 'closed') return { open: false };
-  if (m !== 'auto') return { open: true };
+  if (m === 'open') return { open: true };
   let d;
   try { d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
@@ -1761,7 +1786,7 @@ function closeMin() {
 }
 /* Heures de retrait proposées : jamais après la fermeture */
 const WL = () => {
-  const a = [T('Dès que possible')], c = getCfg('openStatus') === 'auto' ? closeMin() : null;
+  const a = [T('Dès que possible')], c = opnMode() === 'auto' ? closeMin() : null;
   /* fermé : pas d'heures avant l'ouverture, la commande partira dès l'ouverture */
   if (!openNow().open) return a;
   [15, 30, 45, 60].forEach(m => {
@@ -2065,7 +2090,7 @@ window.molTest = async () => {
 /* ---- Ouvert / Fermé en un geste ----
    Boutons sur l'écran cuisine (protégé par le code PIN) et dans les réglages.
    Les clients n'y ont pas accès ; leur page se met à jour toute seule. */
-const opnCur = () => { const m = getCfg('openStatus'); return m === 'auto' || m === 'closed' ? m : 'open'; };
+const opnCur = () => opnMode();
 const opnSeg = () => `<div class="seg opq" style="grid-template-columns:1fr 1fr 1fr">${[['auto', '🕒 Auto'], ['open', '🟢 Ouvert'], ['closed', '🔴 Fermé']].map(([v, t]) => `<button type="button" class="${opnCur() === v ? 'on' : ''}" onclick="setOpen('${v}')">${t}</button>`).join('')}</div>`;
 function opnDraw() {
   const bar = document.querySelector('#kt .kbar');
@@ -2073,26 +2098,30 @@ function opnDraw() {
     let k = $('#kopn');
     if (!k) { k = document.createElement('div'); k.id = 'kopn'; bar.insertBefore(k, bar.querySelector('h2').nextSibling); }
     const o = openNow();
-    k.innerHTML = `<span class="kos ${o.open ? 'on' : ''}">${o.open ? '🟢 Site ouvert' : '🔴 Site fermé'}</span>${opnSeg()}`;
+    const fu = opnMode() === 'open' ? ' jusqu’à ' + hhmm(opnUntil()) : '';
+    k.innerHTML = `<span class="kos ${o.open ? 'on' : ''}">${o.open ? '🟢 Site ouvert' + fu : '🔴 Site fermé'}</span>${opnSeg()}`;
   }
   const a = $('#adm-opn');
   if (a) a.innerHTML = opnSeg();
 }
 window.setOpen = v => {
-  setCfg('openStatus', v);
+  setCfg('openStatus', v === 'open' ? 'open@' + opnEnd() : v);
   Store.saveConfig(CF);
   applySiteSettings();
   if ($('#dr') && $('#dr').classList.contains('on')) draw();
   opnDraw();
-  toast(v === 'closed' ? '🔴 Site fermé : commandes bloquées' : v === 'open' ? '🟢 Site ouvert' : '🕒 Automatique selon les horaires');
+  toast(v === 'closed' ? '🔴 Site fermé : commandes bloquées' : v === 'open' ? '🟢 Site ouvert jusqu’à ' + hhmm(opnUntil()) + ', puis retour automatique aux horaires' : '🕒 Automatique selon les horaires');
 };
 /* Ouvert / Fermé côté clients : branché en direct sur Firebase (changement visible en moins d'une seconde),
    avec une vérification de secours toutes les 10 s si la connexion directe est coupée. */
 function opnSet(v) {
-  const before = openNow().open;
+  /* on garde le dernier état affiché : ainsi le passage à l'heure de fermeture (ou la fin d'un « Ouvert » forcé) met aussi la page à jour */
+  const before = opnSet.last === undefined ? openNow().open : opnSet.last;
   if (typeof v === 'string' && v !== getCfg('openStatus')) { CF.cfg = CF.cfg || {}; CF.cfg.openStatus = v; st('hfc', CF); }
+  const now = openNow().open;
+  opnSet.last = now;
   if (document.body.classList.contains('k')) { opnDraw(); return; }
-  if (openNow().open !== before) { applySiteSettings(); if ($('#dr') && $('#dr').classList.contains('on')) draw(); }
+  if (now !== before) { applySiteSettings(); if ($('#dr') && $('#dr').classList.contains('on')) draw(); }
 }
 async function opnTick(force) {
   if (document.hidden) return;
@@ -2824,7 +2853,7 @@ window.showAdmTab = (tab, btn) => {
       <h4>🟢 Ouverture & Horaires</h4>
       <label>État du restaurant</label>
       <div id="adm-opn">${opnSeg()}</div>
-      <p class="nt">Enregistré tout de suite, sur tous les téléphones des clients en moins d'une minute. « Auto » suit les horaires ci-dessous ; « Ouvert » / « Fermé » forcent l'état (fermé = commandes bloquées). Aussi disponible sur l'écran cuisine.</p>
+      <p class="nt">Enregistré tout de suite, sur tous les téléphones des clients en moins d'une minute. « Auto » suit les horaires ci-dessous. « Ouvert » force l'ouverture jusqu'à la prochaine fermeture prévue (ou minuit), puis le site repasse tout seul en « Auto ». « Fermé » bloque les commandes jusqu'à ce que vous changiez. Aussi disponible sur l'écran cuisine.</p>
       <div class="hrs">${DAYS.map((d, i) => `<span>${d}</span><input id="c_h${i}" value="${esc(hs[i] || '')}" placeholder="Fermé (ex. 11:30-22:30)" style="margin:0">`).join('')}</div>
       <label>Texte affiché quand Ouvert</label>
       <input id="c_openText" value="${esc(getCfg('openText'))}">
