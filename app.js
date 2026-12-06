@@ -1791,24 +1791,21 @@ function closeMin() {
   const cur = rg.find(r => now >= r[0] && now < r[1]);
   return cur ? { now, end: cur[1] } : null;
 }
-/* Heures de retrait proposées : jamais après la fermeture */
+/* Heures de retrait proposées : toutes les 15 minutes, de « dans 15 min » jusqu'à 10 min avant la fermeture (20 au maximum) */
 const WL = () => {
-  const a = [T('Dès que possible')], c = opnMode() === 'auto' ? closeMin() : null;
+  const a = [T('Dès que possible')];
   /* fermé : pas d'heures avant l'ouverture, la commande partira dès l'ouverture */
   if (!openNow().open) return a;
-  [15, 30, 45, 60].forEach(m => {
-    const d = new Date(Date.now() + m * 6e4);
-    d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5);
-    if (c) {
-      let bx;
-      try { bx = new Date(d.toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { bx = d; }
-      let mm = bx.getHours() * 60 + bx.getMinutes();
-      if (mm < c.now) mm += 1440;
-      if (mm > c.end - 5) return;
-    }
+  const c = opnMode() === 'auto' ? closeMin() : null;
+  let bx;
+  try { bx = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { bx = new Date(); }
+  const now = bx.getHours() * 60 + bx.getMinutes();
+  const end = c ? c.end - 10 : now + 180;           /* ouverture forcée sans heure de fin : 3 h de créneaux */
+  for (let t = Math.ceil((now + 15) / 15) * 15; t <= end && a.length < 21; t += 15) {
+    const d = new Date(Date.now() + (t - now) * 6e4 - bx.getSeconds() * 1e3);
     const v = d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
     if (!a.includes(v)) a.push(v);
-  });
+  }
   return a;
 };
 const whenL = () => when || T('Dès que possible');
@@ -1873,13 +1870,15 @@ function toOrder(n, off) {
 }
 function draw() {
   $('#tk').innerHTML = `<div class="th"><h3>${T('Ma commande')}</h3><div style="display:flex;gap:8px">${L.length ? `<button class="chip clr" data-x="clr">🗑 ${esc(T('Vider'))}</button>` : ''}<button class="chip" data-x="cld">✕</button></div></div>
-<div class="seg"><button class="${mode === 'Sur place' ? 'on' : ''}" data-x="mode|Sur place">${T('Sur place')}</button><button class="${mode === 'À emporter' ? 'on' : ''}" data-x="mode|À emporter">${T('À emporter')}</button></div><h4>${T('Heure de retrait')}</h4><div class="opts">${WL().map(w => `<button class="${whenL() === w ? 'on' : ''}" data-x="wh|${w}">${w}</button>`).join('')}</div>
+<div class="seg"><button class="${mode === 'Sur place' ? 'on' : ''}" data-x="mode|Sur place">${T('Sur place')}</button><button class="${mode === 'À emporter' ? 'on' : ''}" data-x="mode|À emporter">${T('À emporter')}</button></div><h4>${T('Heure de retrait')}</h4><div class="opts whs">${WL().map((w, j) => `<button class="${whenL() === w ? 'on' : ''}${j ? '' : ' asap'}" data-x="wh|${w}">${j ? '<i class="whc"></i>' : '⚡ '}${w}</button>`).join('')}</div>
 <input id="nm" required autocomplete="given-name" placeholder="${T('Votre prénom (pour vous appeler)')} *" value="${esc(nom)}" oninput="nom=this.value;if(this.value.trim())this.classList.remove('err')">${WAON ? `<input id="wt" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(T('WA_PH'))}" value="${esc(wtel)}" oninput="wtel=this.value">` : ''}
 ${L.length ? L.map((l, i) => `<div class="ln"><span>${esc(lineNT(l))}<em>${esc(dscT(l).join(' · '))}</em><b>${eur(unit(l) * l.q)}</b></span><div class="ctl">${(opt(I[l.id]) || vrs(I[l.id]).length) ? `<button class="lnx" data-x="ced|${i}" title="${esc(T('Modifier'))}" aria-label="${esc(T('Modifier'))}">✏️</button>` : ''}<button class="lnx" data-x="crm|${i}" title="${esc(T('Retirer'))}" aria-label="${esc(T('Retirer'))}">🗑</button><button data-x="ln|${i}|-1">−</button><b>${l.q}</b><button data-x="ln|${i}|1">+</button></div></div>`).join('') : `<p class="nt">${T('Votre panier est vide.')}</p>${(st('hflast') || []).some(l => I[l.id] && !I[l.id].out) ? `<button class="btn g" style="width:100%;margin-bottom:10px" data-x="re">🔁 ${esc(T('Recommander ma dernière commande'))}</button>` : ''}`}
 ${upsell()}${loyLine()}<textarea id="gn" rows="2" placeholder="${T('Remarque pour la commande')}" oninput="gnote=this.value">${esc(gnote)}</textarea><div class="tot"><span>${T('Total')}</span><span>${eur(tot())}</span></div>
 ${(() => { const o = openNow(); return o.open ? '' : `<p class="shutn">🔴 <b>${esc(T('Nous sommes fermés'))}</b> · ${esc(o.next ? T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : T('Réouverture bientôt'))}<em>${esc(T('Votre panier est gardé : revenez à l’ouverture pour l’envoyer.'))}</em></p>`; })()}
 <h4>${esc(T(getCfg('payTitle')))}</h4><div class="opts">${PAYS().map(p => `<button class="${payOf() === p[1] ? 'on' : ''}" data-x="pay|${esc(p[1])}">${esc(p[0])} ${esc(T(p[1]))}</button>`).join('')}</div>${payBox()}
 <button class="btn" style="width:100%;margin-top:12px" data-x="send" ${L.length && openNow().open ? '' : 'disabled'}>${openNow().open ? (isMol() && L.length ? '⚡ ' + T('Payer') + ' ' + eur(tot()) + ' ' + T('et commander') : T('Valider ma commande')) : T('Fermé · commande impossible')}</button>`;
+  /* l'heure choisie reste visible dans la rangée (qui défile de gauche à droite) */
+  const ws = $('#tk .whs .on'); if (ws) ws.parentNode.scrollLeft = ws.offsetLeft - (ws.parentNode.clientWidth - ws.offsetWidth) / 2;
 }
 /* Détails du mode de paiement choisi (message, lien, compte bancaire) */
 function payBox() {

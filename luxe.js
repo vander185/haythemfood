@@ -876,3 +876,29 @@
     }, true);
   } catch (e) {}
 })();
+
+/* =====================================================================
+   Fenêtres (Composer, panier, fiche produit…) : ouverture et fermeture fluides.
+   - body.ovon   : une fenêtre est ouverte → la page derrière met ses animations en pause
+   - body.ovfull : la fenêtre a fini de s'ouvrir → la page derrière est cachée (le téléphone a moins à dessiner)
+     (avant, la page était cachée d'un coup dès le toucher : on voyait un « trou » noir pendant l'ouverture)
+   ===================================================================== */
+(function () {
+  try {
+    var t = 0;
+    var sync = function () {
+      var on = !!document.querySelector('.ov.on'), b = document.body;
+      if (b.classList.contains('ovon') !== on) b.classList.toggle('ovon', on);
+      clearTimeout(t);
+      if (!on) { b.classList.remove('ovfull'); return; }
+      if (!b.classList.contains('ovfull')) t = setTimeout(function () { if (document.querySelector('.ov.on')) b.classList.add('ovfull'); }, 460);
+    };
+    var watch = function () {
+      var mo = new MutationObserver(sync);
+      document.querySelectorAll('.ov').forEach(function (o) { if (!o._ovw) { o._ovw = 1; mo.observe(o, { attributes: true, attributeFilter: ['class'] }); } });
+    };
+    watch(); sync();
+    /* fenêtres ajoutées plus tard par le site */
+    new MutationObserver(function (ms) { if (ms.some(function (m) { return m.addedNodes.length; })) watch(); }).observe(document.body, { childList: true });
+  } catch (e) {}
+})();
