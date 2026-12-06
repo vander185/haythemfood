@@ -109,6 +109,9 @@
     return 'menu';
   };
   window.HF_ICON = ic;
+  /* icône illustrée de catégorie (cat-icons.js), dans un médaillon doré ; repli sur l'icône au trait */
+  var cart = function (n) { return window.HF_CAT ? '<span class="cmed">' + window.HF_CAT(n) + '</span>' : ic(catIc(n)); };
+  var cartIn = function (n) { return window.HF_CAT ? window.HF_CAT(n) : ic(catIc(n)); };
 
   /* ---------- Polices : Cairo pour l'arabe ---------- */
   try {
@@ -253,11 +256,11 @@
     var byId = {}; cats.forEach(function (c) { byId['c' + c.i] = c; });
     $$('#chips .chip[data-k]').forEach(function (ch) {
       var c = byId[ch.dataset.k]; if (!c) return;
-      ch.innerHTML = ic(catIc(c.n)) + '<span>' + E(CL(c)) + '</span>';
+      ch.innerHTML = cart(c.n) + '<span>' + E(CL(c)) + '</span>';
     });
     $$('#carte > section').forEach(function (s) {
       var c = byId[s.id], h = $('h2', s); if (!c || !h || h.dataset.lx) return;
-      h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + ic(catIc(c.n)) + '</span><span>' + E(CL(c)) + '</span>';
+      h.dataset.lx = 1; h.innerHTML = '<span class="ci">' + cartIn(c.n) + '</span><span>' + E(CL(c)) + '</span>';
       $$('.nt', s).forEach(function (n) { var t = NOEMO(n.textContent); if (t !== n.textContent.trim()) { n.innerHTML = ic(/frite|friet|fries|patat|بطاط/i.test(t) ? 'check' : 'menu') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); } });
     });
     $$('#carte .pvb').forEach(function (b) { b.remove(); });
@@ -398,7 +401,7 @@
       h2.className = 'acch'; h2.setAttribute('role', 'button'); h2.tabIndex = 0;
       h2.setAttribute('aria-expanded', 'false'); h2.setAttribute('aria-controls', body.id);
       h2.innerHTML = '<i class="acp"' + (u ? ' data-lbg="' + E(u) + '"' : '') + '></i>' +
-        '<span class="ci">' + ic(catIc(c.n)) + '</span>' +
+        '<span class="ci">' + cartIn(c.n) + '</span>' +
         '<span class="acn"><b>' + E(CL(c)) + '</b><small>' + n + ' ' + E(tx(n > 1 ? 'plats' : 'plat')) + (min ? ' · ' + E(tx('from')) + ' ' + eur(min) : '') + '</small></span>' +
         '<span class="acv">' + ic('down') + '</span>';
       var ph = $('.acp', h2);
@@ -475,7 +478,7 @@
     var sm = $('.pvi small', c);
     if (sm && typeof cats !== 'undefined') {
       var t = NOEMO(sm.textContent), cc = cats.filter(function (k) { return NOEMO(T(k.l)) === t || k.l === t; })[0];
-      sm.innerHTML = ic(cc ? catIc(cc.n) : 'menu') + '<span>' + E(t) + '</span>';
+      sm.innerHTML = (cc ? cart(cc.n) : ic('menu')) + '<span>' + E(t) + '</span>';
     }
     $$('.pvb .nt', c).forEach(function (n) { var t = NOEMO(n.textContent); n.innerHTML = ic('check') + '<span>' + E(t) + '</span>'; n.classList.add('lxn'); });
     var a = $('.pvb .alg', c);

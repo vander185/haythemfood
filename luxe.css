@@ -604,3 +604,22 @@ body.lux.catopen .chiprow>#chips{border-inline-start:1px solid #ffffff26;padding
 @media(max-width:360px){.cbk span{display:none}.cbk{padding:0 10px}}
 /* les catégories se centrent correctement à côté du bouton */
 body.lux #chips{position:relative}
+
+/* ---------- Icônes de catégories : médaillons dorés illustrés (cat-icons.js) ---------- */
+body.lux .cart{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.5px 1.2px #0000009e)}
+body.lux #carte .ci,body.lux .cmed{
+  background:radial-gradient(circle at 34% 26%,#6a4818 0%,#2e1d09 52%,#150d04 100%)!important;
+  border:0!important;color:inherit!important;
+  box-shadow:0 0 0 1.6px #e9c46a,0 0 0 3px #5c3d10,0 6px 14px -4px #000d,0 0 18px -5px #f3c85ecc!important;
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+body.lux #carte .ci{padding:6px;box-sizing:border-box}
+body.lux #carte.accm>section.acc:not(.on) .acch .ci{width:46px;height:46px;top:10px;left:10px;-webkit-backdrop-filter:none;backdrop-filter:none}
+[dir=rtl] body.lux #carte.accm>section.acc:not(.on) .acch .ci{left:auto;right:10px}
+body.lux #carte.accm .acch .ci,body.lux #carte section h2 .ci{width:52px;height:52px}
+body.lux #carte .acch:hover .ci,body.lux #carte section.acc.on .acch .ci{transform:scale(1.07) rotate(-4deg);box-shadow:0 0 0 1.8px #ffe08a,0 0 0 3.2px #6b4a14,0 8px 18px -4px #000d,0 0 26px -4px #f3c85e!important}
+body.lux #carte .acch:active .ci{transform:scale(.96)}
+body.lux .cmed{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;padding:3px;box-sizing:border-box;margin-inline-start:-5px}
+body.lux .chip[data-k]{gap:8px}
+body.lux .chip[data-k].on .cmed{box-shadow:0 0 0 1.6px #fff3c4,0 0 0 3px #5c3d10,0 0 14px -2px #fff0b3!important;transform:scale(1.06)}
+body.lux .pvi small .cmed{width:24px;height:24px;padding:2px;margin-inline-start:0;margin-inline-end:4px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){body.lux #carte .ci,body.lux .cmed{transition:none}}
