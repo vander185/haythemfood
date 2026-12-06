@@ -17,9 +17,14 @@
       sessionStorage.setItem('hfsp','1');
       var sp=document.createElement('div');sp.id='splash';
       sp.innerHTML='<img src="'+LOGO+'" alt=""><i></i>';
+      /* taille de départ = celle du petit logo d'Android (~200 px), pour enchaîner sans coupure */
+      try{sp.style.setProperty('--s0',Math.min(1,200/Math.min(innerHeight*.62,430,innerWidth*.86*1.15)).toFixed(3))}catch(e){}
       document.body.appendChild(sp);
       var rm=function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
-      sp.addEventListener('click',rm);setTimeout(rm,RM?300:1900);
+      /* le logo grandit seulement quand l'image est prête (sinon l'animation se perd pendant le chargement) */
+      var gone=0,go=function(){if(gone)return;gone=1;requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go')})});setTimeout(rm,RM?300:1700)};
+      var im=sp.querySelector('img');if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',go);setTimeout(go,700)}
+      sp.addEventListener('click',rm);
     }
   }catch(e){}
 

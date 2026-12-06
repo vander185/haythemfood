@@ -654,3 +654,6 @@ body.lux:not(.wabar) #waf{display:none!important}
 body.lux .ft .fml,body.lux .ft .fml span{color:#c9d3e6!important;font-size:13.5px}
 body.lux .ft .ftx,body.lux .ft .fth{color:#eef2f9!important}
 body.lux .ft{padding-bottom:84px}
+
+/* barre des catégories : la catégorie qui passe à l'écran est entourée d'or (l'ouverte reste en or plein) */
+body.lux .chip.vu:not(.on){box-shadow:inset 0 0 0 1.5px #f9e29c,0 0 12px #d4af3755;color:#f9e29c}

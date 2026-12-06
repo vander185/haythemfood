@@ -336,8 +336,9 @@
     if (on) setTimeout(centerChip, 60);
   }
   /* la catégorie ouverte est toujours bien visible au milieu de la barre */
-  function centerChip() {
-    var cs = $('#chips'), t = OPEN && $('.chip[data-k="' + OPEN + '"]', cs); if (!cs || !t) return;
+  function centerChip(id) {
+    id = typeof id === 'string' ? id : OPEN;
+    var cs = $('#chips'), t = id && $('.chip[data-k="' + id + '"]', cs); if (!cs || !t) return;
     var d = t.getBoundingClientRect().left - cs.getBoundingClientRect().left - (cs.clientWidth - t.offsetWidth) / 2;
     cs._lx = 1; try { cs.scrollTo({ left: cs.scrollLeft + d, behavior: 'smooth' }); } catch (e) { cs.scrollLeft += d; } cs._lx = 0;
   }
@@ -466,13 +467,25 @@
     openSec(sec, 'top');
 
   }, true);
-  /* la barre des catégories met en avant seulement la catégorie ouverte (pas celle qui passe à l'écran) */
-  addEventListener('scroll', function () {
-    requestAnimationFrame(function () {
-      if (!$('#carte.accm')) return;
-      $$('.chip[data-k]').forEach(function (c) { var a = c.dataset.k === OPEN; if (c.classList.contains('on') !== a) c.classList.toggle('on', a); });
-    });
-  }, { passive: true });
+  /* la barre des catégories suit le défilement : la catégorie qui passe en haut de l'écran est entourée d'or
+     et centrée dans la barre ; la catégorie ouverte reste en or plein */
+  var barCur = '', barTick = false;
+  function barSpy() {
+    barTick = false;
+    if (!$('#carte.accm')) return;
+    $$('.chip[data-k]').forEach(function (c) { var a = c.dataset.k === OPEN; if (c.classList.contains('on') !== a) c.classList.toggle('on', a); });
+    if (document.body.classList.contains('qon')) return;
+    var n = $('.nav'), line = (n ? n.getBoundingClientRect().bottom : 120) + 40, cur = '';
+    var secs = $$('#carte > section.acc');
+    for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); if (r.top <= line && r.bottom > line) { cur = secs[i].id; break; } }
+    if (!cur && secs.length && secs[0].getBoundingClientRect().top > line) cur = '';   /* au-dessus de la carte */
+    else if (!cur) return;                                                               /* entre deux rangées : on ne bouge pas */
+    if (cur === barCur) return;
+    barCur = cur;
+    $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('vu', !!cur && c.dataset.k === cur); });
+    if (cur) centerChip(cur); else { var cs = $('#chips'); if (cs) { cs._lx = 1; try { cs.scrollTo({ left: 0, behavior: 'smooth' }); } catch (e) { cs.scrollLeft = 0; } cs._lx = 0; } }
+  }
+  addEventListener('scroll', function () { if (!barTick) { barTick = true; requestAnimationFrame(barSpy); } }, { passive: true });
   /* recherche : tous les résultats visibles, catégories ouvertes */
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'q') qSync(); });
   function ribFix() {
