@@ -664,7 +664,7 @@ body.lux #delv .dvi{animation:none}
 /* ---------- Transition entre les catégories (la vignette s'agrandit / se referme en douceur) ---------- */
 #carte.vt .accb{transition:none}
 #carte.vt section.acc.on .acch,#carte.accm>section.acc.vtd .acch,#carte.accm>section.acc.vtd .acci .it{animation:none}
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.9,.24,1)}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.25,.85,.25,1)}
 ::view-transition-group(hf-cbar),::view-transition-group(hf-nav),::view-transition-group(hf-bar){z-index:5;animation:none}
 ::view-transition-old(hf-cbar),::view-transition-old(hf-nav),::view-transition-old(hf-bar){display:none}
 ::view-transition-new(hf-cbar),::view-transition-new(hf-nav),::view-transition-new(hf-bar){animation:none}
@@ -674,8 +674,10 @@ body.lux #delv .dvi{animation:none}
 @keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
 /* la vignette touchée garde ses proportions en s'agrandissant (pas d'image écrasée) */
 ::view-transition-old(hf-cat),::view-transition-new(hf-cat){height:100%;width:100%;object-fit:cover;object-position:50% 35%}
-::view-transition-old(hf-cat){animation:none}
-::view-transition-new(hf-cat){animation:.3s ease-out both vtFadeIn;mix-blend-mode:normal}
+/* l'ancienne vignette s'efface tout de suite (elle ne reste plus « agrandie » derrière le titre) */
+::view-transition-old(hf-cat){animation:.16s ease-out both vtFadeOut}
+::view-transition-new(hf-cat){animation:.24s ease-out both vtFadeIn;mix-blend-mode:normal}
+@keyframes vtFadeOut{to{opacity:0}}
 @keyframes vtFadeIn{from{opacity:0}}
 
 /* =====================================================================
@@ -701,3 +703,6 @@ section h2::after{animation:none!important;background-position:30% 0!important}
 body.hoff .hero .logo,body.hoff .hero h1::before,body.hoff .hero .btn.cta::after{animation-play-state:paused!important}
 /* les grands calques de fond animés restent sur la carte graphique */
 body::before,body::after{will-change:transform}
+/* catégories fermées : leurs plats ne sont ni calculés ni dessinés (la page reste légère, l'ouverture est plus rapide) */
+#carte.accm>section.acc:not(.on) .acci{content-visibility:hidden}
+body.qon #carte.accm>section.acc .acci{content-visibility:visible}

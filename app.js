@@ -1033,8 +1033,10 @@ const IMG = it => {
   if (PH.c && typeof PH.c[it.cat] === 'string' && PH.c[it.cat]) return PH.c[it.cat];
   return '';
 };
+/* petite version (480 px) d'une photo pour les vignettes : 3 fois plus légère, le téléphone garde tout en mémoire sans « trous » */
+const SMU = u => /^photos\/[^/]+\.webp$/.test(u || '') ? 'photos/sm/' + u.slice(7) : u;
 const th = (it, extra) => {
-  const u = IMG(it), x = extra || '';
+  const u = SMU(IMG(it)), x = extra || '';
   return u ? `<i class="ph"${bg(u)}>${x}</i>` : `<i class="ph">${it.e}${x}</i>`;
 };
 /* ---- Chargement paresseux des photos ----

@@ -329,6 +329,11 @@
     sec.classList.toggle('on', on);
     var h = $('.acch', sec); if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
     var b = $('.accb', sec); if (b) b.inert = !on;
+    if (on) {
+      /* grand bandeau de la catégorie ouverte : la photo en pleine taille (la vignette utilisait la petite version) */
+      var ap = $('.acp', sec), bgu = ap && ap.style.backgroundImage;
+      if (bgu && bgu.indexOf('/sm/') > -1) { var full = bgu.replace('/sm/', '/'), pre = new Image(); pre.onload = function () { if (sec.classList.contains('on')) ap.style.backgroundImage = full; }; pre.src = full.replace(/^url\(["']?|["']?\)$/g, ''); }
+    }
     if (on) { OPEN = sec.id; try { $$('.ph[data-bg], .ph.lz', sec).forEach(function (el) { if (typeof bgOn === 'function') bgOn(el); }); } catch (e) {} }
     else { if (OPEN === sec.id) OPEN = ''; sec.classList.remove('vtd'); }
     $$('.chip[data-k]').forEach(function (c) { c.classList.toggle('on', c.dataset.k === OPEN); });
@@ -480,6 +485,7 @@
       var u = catPhoto(sec);
       h2.className = 'acch'; h2.setAttribute('role', 'button'); h2.tabIndex = 0;
       h2.setAttribute('aria-expanded', 'false'); h2.setAttribute('aria-controls', body.id);
+      if (u && typeof SMU === 'function') u = SMU(u);   /* vignette : petite version de la photo */
       h2.innerHTML = '<i class="acp"' + (u ? ' data-lbg="' + E(u) + '"' : '') + '></i>' +
         '<span class="ci">' + cartIn(c.n) + '</span>' +
         '<span class="acn"><b>' + E(CL(c)) + '</b><small>' + n + ' ' + E(tx(n > 1 ? 'plats' : 'plat')) + (min ? ' · ' + E(tx('from')) + ' ' + eur(min) : '') + '</small></span>' +
