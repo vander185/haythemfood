@@ -658,25 +658,33 @@ body.lux .ft{padding-bottom:84px}
 /* barre des catégories : la catégorie qui passe à l'écran est entourée d'or (l'ouverte reste en or plein) */
 body.lux .chip.vu:not(.on){box-shadow:inset 0 0 0 1.5px #f9e29c,0 0 12px #d4af3755;color:#f9e29c}
 
-/* livraison : le petit camion reste immobile (l'animation « flotte » faisait trembler l'icône fine) */
-body.lux #delv .dvi{animation:none}
+/* livraison : le petit camion fait des petits sauts (posé sur sa propre couche graphique : il saute net, sans trembler) */
+@keyframes dvHop{0%,52%,100%{transform:translate3d(0,0,0) scale(1,1)}
+ 58%{transform:translate3d(0,1px,0) scale(1.08,.9)}
+ 68%{transform:translate3d(0,-9px,0) scale(.96,1.05)}
+ 78%{transform:translate3d(0,0,0) scale(1.06,.92)}
+ 84%{transform:translate3d(0,-3px,0) scale(1,1)}
+ 90%{transform:translate3d(0,0,0) scale(1,1)}}
+body.lux #delv .dvi{animation:dvHop 2.6s cubic-bezier(.3,.6,.3,1) infinite;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){body.lux #delv .dvi{animation:none}}
 
 /* ---------- Transition entre les catégories (la vignette s'agrandit / se referme en douceur) ---------- */
 #carte.vt .accb{transition:none}
 #carte.vt section.acc.on .acch,#carte.accm>section.acc.vtd .acch,#carte.accm>section.acc.vtd .acci .it{animation:none}
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.25,.85,.25,1)}
+/* passage d'une catégorie à l'autre : plus lent, pour bien voir la vignette s'agrandir */
+::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.33,.9,.25,1)}
 ::view-transition-group(hf-cbar),::view-transition-group(hf-nav),::view-transition-group(hf-bar){z-index:5;animation:none}
 ::view-transition-old(hf-cbar),::view-transition-old(hf-nav),::view-transition-old(hf-bar){display:none}
 ::view-transition-new(hf-cbar),::view-transition-new(hf-nav),::view-transition-new(hf-bar){animation:none}
 /* pas de « flash » : l'ancienne page reste affichée dessous pendant que la nouvelle apparaît par-dessus */
 ::view-transition-old(root){animation:none}
-::view-transition-new(root){animation:.34s cubic-bezier(.2,.8,.2,1) both vtIn;mix-blend-mode:normal}
-@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+::view-transition-new(root){animation:.6s cubic-bezier(.2,.8,.2,1) .05s both vtIn;mix-blend-mode:normal}
+@keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
 /* la vignette touchée garde ses proportions en s'agrandissant (pas d'image écrasée) */
 ::view-transition-old(hf-cat),::view-transition-new(hf-cat){height:100%;width:100%;object-fit:cover;object-position:50% 35%}
 /* l'ancienne vignette s'efface tout de suite (elle ne reste plus « agrandie » derrière le titre) */
-::view-transition-old(hf-cat){animation:.16s ease-out both vtFadeOut}
-::view-transition-new(hf-cat){animation:.24s ease-out both vtFadeIn;mix-blend-mode:normal}
+::view-transition-old(hf-cat){animation:.28s ease-out both vtFadeOut}
+::view-transition-new(hf-cat){animation:.42s ease-out .04s both vtFadeIn;mix-blend-mode:normal}
 @keyframes vtFadeOut{to{opacity:0}}
 @keyframes vtFadeIn{from{opacity:0}}
 
