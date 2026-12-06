@@ -714,3 +714,27 @@ body::before,body::after{will-change:transform}
 /* catégories fermées : leurs plats ne sont ni calculés ni dessinés (la page reste légère, l'ouverture est plus rapide) */
 #carte.accm>section.acc:not(.on) .acci{content-visibility:hidden}
 body.qon #carte.accm>section.acc .acci{content-visibility:visible}
+
+/* ---------- Animations de sélection (catégories, crudités, sauces, suppléments, boissons, paiement…) ---------- */
+.og button,.opts button,.seg button,.chip,.ctl .add{transition:transform .16s cubic-bezier(.3,.7,.3,1)}
+.og button:active,.opts button:active,.seg button:active,.chip:active,.ctl .add:active{transform:scale(.93)}
+@keyframes fxOn{0%{transform:scale(.9)}45%{transform:scale(1.07)}72%{transform:scale(.985)}100%{transform:scale(1)}}
+@keyframes fxTap{0%{transform:scale(.93)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes fxRing{0%{box-shadow:0 0 0 0 #f3cf63b3,0 0 18px #d4af3780}100%{box-shadow:0 0 0 16px #f3cf6300,0 0 18px #d4af3780}}
+.fxon{animation:fxOn .5s cubic-bezier(.3,.7,.3,1),fxRing .65s ease-out!important}
+.fxtap{animation:fxTap .38s cubic-bezier(.3,.7,.3,1)!important}
+/* le ✓ doré « tombe » en tournant, la photo du choix fait un petit bond */
+.og .fxon::after{animation:ckPop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes fxImg{0%{transform:scale(.92)}45%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1.04)}}
+.og .fxon .pi{animation:fxImg .55s cubic-bezier(.3,.7,.3,1)}
+/* étincelles dorées */
+.fxsp{position:fixed;z-index:200;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#fffbe6 0 30%,#f3cf63 55%,#d4af3700 72%);box-shadow:0 0 8px #f3cf63cc;
+ animation:fxSp .62s cubic-bezier(.2,.7,.3,1) both;will-change:transform,opacity}
+@keyframes fxSp{0%{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* catégories : la vignette s'enfonce légèrement sous le doigt, la photo s'approche */
+#carte.accm>section.acc .acch{transition:transform .18s cubic-bezier(.3,.7,.3,1)}
+#carte.accm>section.acc:not(.on) .acch:active{transform:scale(.965)}
+#carte.accm>section.acc:not(.on) .acch:active .acp{transform:scale(1.08)}
+/* la puce de catégorie choisie s'illumine */
+.chip[data-k].fxon{animation:fxOn .5s cubic-bezier(.3,.7,.3,1),fxRing .65s ease-out!important}

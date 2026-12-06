@@ -340,6 +340,8 @@
     /* classe posée sur la barre du haut seulement (sur <body>, elle faisait recalculer toute la page) */
     var nv = $('.nav'); if (nv) nv.classList.toggle('catopen', !!OPEN);
     if (on) setTimeout(centerChip, 60);
+    /* la puce de la catégorie choisie s'illumine dans la barre */
+    if (on) setTimeout(function () { var c = $('.chip[data-k="' + sec.id + '"]'); if (!c) return; c.classList.remove('fxon'); void c.offsetWidth; c.classList.add('fxon'); setTimeout(function () { c.classList.remove('fxon'); }, 700); }, 160);
   }
   /* la catégorie ouverte est toujours bien visible au milieu de la barre */
   function centerChip(id) {
@@ -826,5 +828,51 @@
       if (!ms.some(function (m) { return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1 && n.classList.contains('hfb'); }); })) return;
       clearTimeout(rt); rt = setTimeout(function () { try { ribFix(); bestRow(); } catch (e) {} }, 60);
     }).observe(ca, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+
+/* =====================================================================
+   Animations de sélection : catégories, crudités, sauces, suppléments, boissons, modes, paiement…
+   Les choix sont redessinés à chaque toucher : on retrouve le bouton touché après le redessin
+   et on lui donne son petit effet (rebond doré + étincelles quand il est choisi, petit rebond quand il est retiré).
+   ===================================================================== */
+(function () {
+  try {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SEL = '.og button[data-x], .opts button[data-x], .seg button[data-x], #shk .chips .chip[data-x], .ctl .add, [data-x^="add|"]';
+    var sparks = function (el) {
+      var r = el.getBoundingClientRect(); if (!r.width) return;
+      var n = 8, i, s;
+      for (i = 0; i < n; i++) {
+        s = document.createElement('i'); s.className = 'fxsp';
+        var a = (Math.PI * 2 * i / n) + Math.random() * .5, d = 26 + Math.random() * 22;
+        s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+        s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+        s.style.animationDelay = (Math.random() * 60).toFixed(0) + 'ms';
+        document.body.appendChild(s);
+        (function (x) { setTimeout(function () { x.remove(); }, 800); })(s);
+      }
+    };
+    var play = function (el, wasOn) {
+      if (!el || !el.isConnected) return;
+      var on = el.classList.contains('on'), cls = on && !wasOn ? 'fxon' : 'fxtap';
+      el.classList.remove('fxon', 'fxtap'); void el.offsetWidth; el.classList.add(cls);
+      clearTimeout(el._fxT); el._fxT = setTimeout(function () { el.classList.remove('fxon', 'fxtap'); }, 700);
+      if (cls === 'fxon' && el.closest('.og, .opts, .seg')) sparks(el);
+    };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest(SEL); if (!b) return;
+      var dx = b.getAttribute('data-x'), dk = b.getAttribute('data-k'), wasOn = b.classList.contains('on');
+      /* deux images plus tard : le redessin est fait, on retrouve le bouton (même data-x) */
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var el = b.isConnected ? b : null;
+        try {
+          if (!el && dx) el = document.querySelector('[data-x="' + (window.CSS && CSS.escape ? CSS.escape(dx) : dx) + '"]');
+          if (!el && dk) el = document.querySelector('.chip[data-k="' + dk + '"]');
+        } catch (x) {}
+        play(el, wasOn);
+      }); });
+    }, true);
   } catch (e) {}
 })();
