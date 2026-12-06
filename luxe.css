@@ -623,3 +623,34 @@ body.lux .chip[data-k]{gap:8px}
 body.lux .chip[data-k].on .cmed{box-shadow:0 0 0 1.6px #fff3c4,0 0 0 3px #5c3d10,0 0 14px -2px #fff0b3!important;transform:scale(1.06)}
 body.lux .pvi small .cmed{width:24px;height:24px;padding:2px;margin-inline-start:0;margin-inline-end:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){body.lux #carte .ci,body.lux .cmed{transition:none}}
+
+/* ---------- Retouches design (6 décembre) ---------- */
+/* en-tête plus court : la carte arrive plus vite */
+body.lux .hero{padding-top:52px;padding-bottom:24px;gap:8px}
+body.lux .hero .logo{height:clamp(118px,32vw,168px)}
+body.lux .hero .pr span:nth-child(n+3){display:none}
+/* « Nos incontournables » plus compact */
+body.lux .gal.hasbs .bc{width:min(60vw,230px)}
+.bci{aspect-ratio:4/3}
+/* vignettes des dürüms, sandwichs et paninis : zoom sur la garniture (sinon toutes se ressemblent) */
+body.lux #carte .it .ph[style*="photos/d-"]{background-size:300% auto!important;background-position:64% 69%!important}
+body.lux #carte .it .ph[style*="photos/s-"]{background-size:260% auto!important;background-position:53% 82%!important}
+body.lux #carte .it .ph[style*="photos/p-"]{background-size:260% auto!important;background-position:39% 82%!important}
+/* un seul bouton retour : celui de la barre du haut */
+body.lux section.acc.on .accback{display:none!important}
+/* WhatsApp : dans la barre du haut ; le bouton flottant ne sort plus qu'à côté de la barre « Voir ma commande » */
+.navwa{flex:none;display:grid;place-items:center;width:42px;height:42px;margin-inline-start:8px;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#3ee07f,#169c4b);box-shadow:0 0 0 1.5px #e9c46a,0 6px 14px -6px #000c;text-decoration:none}
+.navwa .ic{width:21px;height:21px;stroke-width:2}
+.navwa:active{transform:scale(.94)}
+body.lux:not(.wabar) #waf{display:none!important}
+/* bas de page : plan, texte plus lisible */
+.ftmap{width:100%;max-width:520px;margin:14px auto 18px}
+.ftmap h3{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-family:'Cinzel',Georgia,serif;font-size:20px;color:var(--lx-gold2,#f3d77a)}
+.ftmap h3 .ic{width:20px;height:20px}
+.ftmap iframe{display:block;width:100%;height:200px;border:0;border-radius:18px;box-shadow:0 0 0 1.5px #d4af3799,0 14px 30px -14px #000;background:#0c1b3e}
+.ftgo{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
+.ftgo .ic{width:18px;height:18px}
+body.lux .ft .fml,body.lux .ft .fml span{color:#c9d3e6!important;font-size:13.5px}
+body.lux .ft .ftx,body.lux .ft .fth{color:#eef2f9!important}
+body.lux .ft{padding-bottom:84px}

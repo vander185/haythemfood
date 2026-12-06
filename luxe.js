@@ -45,6 +45,7 @@
     plats: { fr: 'plats', nl: 'gerechten', en: 'items', es: 'platos', ar: 'أطباق' },
     from: { fr: 'dès', nl: 'vanaf', en: 'from', es: 'desde', ar: 'ابتداءً من' },
     close: { fr: 'Refermer', nl: 'Sluiten', en: 'Close', es: 'Cerrar', ar: 'إغلاق' },
+    findus: { fr: 'Nous trouver', nl: 'Vind ons', en: 'Find us', es: 'Encuéntranos', ar: 'موقعنا' },
     tapc: { fr: 'Touchez une catégorie pour voir ses plats', nl: 'Tik op een categorie om de gerechten te zien', en: 'Tap a category to see its dishes', es: 'Toca una categoría para ver sus platos', ar: 'اضغط على فئة لرؤية أطباقها' }
   };
   var tx = function (k) { return (TX[k] && (TX[k][LG()] || TX[k].fr)) || k; };
@@ -198,6 +199,32 @@
     hb.classList.add('cta');
   }
 
+  /* ---------- Mise en page : carte plus haut, WhatsApp dans la barre, plan dans le bas de page ---------- */
+  function designFix() {
+    /* le bandeau « livraison prochainement » passe sous la carte : les catégories arrivent plus tôt */
+    var dv = $('#delv'), ft = $('.ft');
+    if (dv && ft && dv.nextElementSibling !== ft) ft.parentElement.insertBefore(dv, ft);
+    /* WhatsApp dans la barre du haut (toujours visible, ne cache plus la carte) */
+    var wn = String(cfg('WA') || '').replace(/\D/g, ''), row = $('.navrow');
+    var nw = $('.navwa');
+    if (!wn) { if (nw) nw.remove(); }
+    else if (row) {
+      if (!nw) { nw = document.createElement('a'); nw.className = 'navwa'; nw.target = '_blank'; nw.rel = 'noopener'; nw.innerHTML = ic('wa'); row.appendChild(nw); }
+      nw.href = 'https://wa.me/' + wn + '?text=' + encodeURIComponent(tx('wamsg'));
+      nw.setAttribute('aria-label', tx('waf')); nw.title = tx('waf');
+    }
+    /* bas de page : plan Google Maps + itinéraire */
+    if (ft && !$('.ftmap', ft)) {
+      var q = encodeURIComponent("Haythem, Chau. d'Anvers 25A, 1000 Bruxelles");
+      var box = document.createElement('div'); box.className = 'ftmap';
+      box.innerHTML = '<h3>' + ic('pin') + '<span></span></h3><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + q + '&output=embed" title="Google Maps"></iframe>' +
+        '<a class="btn g ftgo" target="_blank" rel="noopener" href="' + E(cfg('maps') || ('https://maps.google.com/?q=' + q)) + '">' + ic('pin') + '<span></span></a>';
+      var lg = $('.flogo', ft); if (lg && lg.nextSibling) ft.insertBefore(box, lg.nextSibling); else ft.appendChild(box);
+    }
+    var fm = $('.ftmap', ft);
+    if (fm) { $('h3 span', fm).textContent = tx('findus'); $('.ftgo span', fm).textContent = tx('sMap'); }
+  }
+
   function heroFix() {
     if (!$('.hero')) return;
     document.body.classList.add('lux');
@@ -279,7 +306,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.backgroundImage = "url('" + el.dataset.lbg.replace(/'/g, '%27') + "')"; lzo.unobserve(el); } });
   }, { rootMargin: '300px 0px' }) : null;
   /* photo choisie pour chaque catégorie (la plus belle, sans canette de marque) */
-  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-hamburger'],
+  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-bicky'],
     [/bicky/, 'bicky-hamburger'], [/assiet/, 'assiettes-mixte'], [/boisson/, 'b-the-a-la-menthe-1'], [/suppl/, 'supplements-cote-dagneau']];
   function catPhoto(sec) {
     var c0 = (typeof cats !== 'undefined') && cats.filter(function (c) { return 'c' + c.i === sec.id; })[0];
@@ -604,11 +631,11 @@
   /* ---------- Branchements ---------- */
   if (typeof applySiteSettings === 'function') {
     var _as = applySiteSettings;
-    applySiteSettings = function () { var r = _as.apply(this, arguments); try { heroFix(); } catch (e) { console.warn(e); } return r; };
+    applySiteSettings = function () { var r = _as.apply(this, arguments); try { heroFix(); designFix(); } catch (e) { console.warn(e); } return r; };
   }
   if (typeof build === 'function') {
     var _b = build;
-    build = function () { var r = _b.apply(this, arguments); try { menuFix(); heroFix(); } catch (e) { console.warn(e); } return r; };
+    build = function () { var r = _b.apply(this, arguments); try { menuFix(); heroFix(); designFix(); } catch (e) { console.warn(e); } return r; };
   }
   /* l'ancienne bannière (cachée) répétait les catégories et « Nos incontournables » : on la retire complètement de la page */
   if (typeof renderBan === 'function') {
@@ -717,7 +744,7 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bc')) { e.preventDefault(); e.target.click(); }
   });
 
-  try { if ($('#carte') && $('#carte').children.length) { menuFix(); heroFix(); barFix(); } } catch (e) { console.warn(e); }
+  try { if ($('#carte') && $('#carte').children.length) { menuFix(); heroFix(); barFix(); designFix(); } } catch (e) { console.warn(e); }
   /* les badges de plus.js (vraies commandes) arrivent parfois après : ruban + carrousel mis à jour */
   try {
     var rt = 0, ca = $('#carte');
