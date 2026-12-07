@@ -630,6 +630,8 @@ const DEFAULT_CFG = {
   delvApps: 'Uber Eats, Takeaway, Deliveroo',
   /* lien de commande Uber Eats : ajouté automatiquement au bouton « Uber Eats » s'il n'a pas déjà un lien */
   delvUber: 'https://www.order.store/store/haythem-food/hHulzpuqT96eQgrT5uRIxw',
+  /* '0' = Uber Eats en pause (boutique en cours de configuration) : le lien reste enregistré, mais le site affiche « bientôt » ; '1' pour réactiver */
+  delvUberOn: '0',
   upOn: '1',
   upTitle: 'Une boisson ou un dessert ?',
   upCats: 'Boissons, Desserts',
@@ -1531,6 +1533,7 @@ function renderDelv() {
   const parsed = apps.map(a => {
     let [n, u] = a.split('|').map(x => (x || '').trim());
     if (!/^https?:\/\//i.test(u || '') && /uber/i.test(n) && /^https?:\/\//i.test(getCfg('delvUber') || '')) u = getCfg('delvUber');
+    if (/uber/i.test(n) && String(getCfg('delvUberOn')) === '0') u = '';
     return { n, u: /^https?:\/\//i.test(u || '') ? u : '' };
   });
   const live = parsed.filter(a => a.u), soon = parsed.filter(a => !a.u);
