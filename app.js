@@ -1734,7 +1734,8 @@ function tg(g, v) {
     }
     ed.no[g] = false;
   }
-  if (g === 'f') { ed.f = v === 'Frites à part' ? 'a' : 'd'; return stepFwd(); }
+  /* frites dedans / à part : le choix s'affiche (avec son animation), le client passe à la suite avec « Suivant » */
+  if (g === 'f') { ed.f = v === 'Frites à part' ? 'a' : 'd'; return sheet(); }
   if (g === 't') ed.t = v;
   else if (g === 'x') { ed.x = ed.x || []; ed.x = ed.x.includes(v) ? ed.x.filter(a => a !== v) : [...ed.x, v]; }
   else if (g === 'b') ed.b = ed.b === v ? '' : v;
