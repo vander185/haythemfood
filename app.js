@@ -78,7 +78,7 @@ const TR = {
     'Paiement au comptoir': 'Betaling aan de toonbank', 'Heure de retrait': 'Afhaaltijd',
     'Dès que possible': 'Zo snel mogelijk', 'Remarque pour la commande': 'Opmerking bij de bestelling',
     'Remarque (ex. sans oignons)': 'Opmerking (bv. zonder ui)', 'Suivant': 'Volgende',
-    ' article': ' artikel', ' articles': ' artikels', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snackbar in Brussel · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snackbar in Brussel (Antwerpsesteenweg): dürüms, tacos, kapsalon, grillgerechten en tajines. Bestel online, hier opeten of meenemen.", "Frites": "Frietjes", "Vos frites ?": "Uw frietjes?", "Frites dedans": "Frietjes erin", "Frites à part": "Frietjes apart", "dedans": "erin", "à part": "apart", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Frietjes inbegrepen: erin of apart, naar keuze.", "Frites comprises (dedans ou à part)": "Frietjes inbegrepen (erin of apart)", 'TVA': 'btw', 'Tél.': 'Tel.', 'N°': 'Nr.', 'Voir mon panier': 'Mijn mandje',
+    ' article': ' artikel', ' articles': ' artikels', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snackbar in Brussel · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snackbar in Brussel (Antwerpsesteenweg): dürüms, tacos, kapsalon, grillgerechten en tajines. Bestel online, hier opeten of meenemen.", "Frites": "Frietjes", "Vos frites ?": "Uw frietjes?", "Frites dedans": "Frietjes erin", "Frites à part": "Frietjes apart", "dedans": "erin", "à part": "apart", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Frietjes inbegrepen: erin of apart, naar keuze.", "Frites comprises (dedans ou à part)": "Frietjes inbegrepen (erin of apart)", 'TVA': 'btw', 'Tél.': 'Tel.', 'Disponible': 'Beschikbaar', 'Commandez en livraison :': 'Bestel met levering:', 'bientôt': 'binnenkort', 'N°': 'Nr.', 'Voir mon panier': 'Mijn mandje',
     'Rechercher un plat…': 'Zoek een gerecht…', 'Cuisine halal': 'Halal keuken',
     'Faite minute': 'Vers bereid', 'Sur place ou à emporter': 'Ter plaatse of meenemen',
     'Appeler': 'Bellen', 'Itinéraire': 'Route', 'Donner un avis': 'Beoordeel ons',
@@ -177,7 +177,7 @@ const TR = {
     'Paiement au comptoir': 'Pay at the counter', 'Heure de retrait': 'Pickup time',
     'Dès que possible': 'As soon as possible', 'Remarque pour la commande': 'Note for the order',
     'Remarque (ex. sans oignons)': 'Note (e.g. no onions)', 'Suivant': 'Next',
-    ' article': ' item', ' articles': ' items', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snack bar in Brussels · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snack bar in Brussels (Chaussée d’Anvers): dürüms, tacos, kapsalon, grills and tajines. Order online — eat in or take away.", "Frites": "Fries", "Vos frites ?": "Your fries?", "Frites dedans": "Fries inside", "Frites à part": "Fries on the side", "dedans": "inside", "à part": "on the side", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Fries included: inside or on the side, your choice.", "Frites comprises (dedans ou à part)": "Fries included (inside or on the side)", 'TVA': 'VAT', 'Tél.': 'Phone', 'N°': 'No.', 'Voir mon panier': 'View my basket',
+    ' article': ' item', ' articles': ' items', "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Halal snack bar in Brussels · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, halal snack bar in Brussels (Chaussée d’Anvers): dürüms, tacos, kapsalon, grills and tajines. Order online — eat in or take away.", "Frites": "Fries", "Vos frites ?": "Your fries?", "Frites dedans": "Fries inside", "Frites à part": "Fries on the side", "dedans": "inside", "à part": "on the side", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Fries included: inside or on the side, your choice.", "Frites comprises (dedans ou à part)": "Fries included (inside or on the side)", 'TVA': 'VAT', 'Tél.': 'Phone', 'Disponible': 'Available', 'Commandez en livraison :': 'Order for delivery:', 'bientôt': 'soon', 'N°': 'No.', 'Voir mon panier': 'View my basket',
     'Rechercher un plat…': 'Search a dish…', 'Cuisine halal': 'Halal kitchen',
     'Faite minute': 'Made to order', 'Sur place ou à emporter': 'Eat in or takeaway',
     'Appeler': 'Call', 'Itinéraire': 'Directions', 'Donner un avis': 'Leave a review',
@@ -236,7 +236,7 @@ const TR = {
     "Remarque pour la commande": "Nota para el pedido",
     "Remarque (ex. sans oignons)": "Nota (p. ej. sin cebolla)",
     "Suivant": "Siguiente",
-    " article": " artículo", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Snack halal en Bruselas · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, snack halal en Bruselas (Chaussée d’Anvers): dürüms, tacos, kapsalon, parrilladas y tajines. Pide online, para comer aquí o para llevar.", "Frites": "Patatas fritas", "Vos frites ?": "¿Tus patatas?", "Frites dedans": "Patatas dentro", "Frites à part": "Patatas aparte", "dedans": "dentro", "à part": "aparte", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Patatas fritas incluidas: dentro o aparte, como prefieras.", "Frites comprises (dedans ou à part)": "Patatas incluidas (dentro o aparte)", "TVA": "IVA", "Tél.": "Tel.", "N°": "N.º",
+    " article": " artículo", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "Snack halal en Bruselas · Dürüm, tacos, kapsalon", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "Haythem Food, snack halal en Bruselas (Chaussée d’Anvers): dürüms, tacos, kapsalon, parrilladas y tajines. Pide online, para comer aquí o para llevar.", "Frites": "Patatas fritas", "Vos frites ?": "¿Tus patatas?", "Frites dedans": "Patatas dentro", "Frites à part": "Patatas aparte", "dedans": "dentro", "à part": "aparte", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 Patatas fritas incluidas: dentro o aparte, como prefieras.", "Frites comprises (dedans ou à part)": "Patatas incluidas (dentro o aparte)", "TVA": "IVA", "Tél.": "Tel.", "Disponible": "Disponible", "Commandez en livraison :": "Pide a domicilio:", "bientôt": "pronto", "N°": "N.º",
     " articles": " artículos",
     "Voir mon panier": "Ver mi cesta",
     "Rechercher un plat…": "Buscar un plato…",
@@ -410,7 +410,7 @@ const TR = {
     "Remarque pour la commande": "ملاحظة على الطلب",
     "Remarque (ex. sans oignons)": "ملاحظة (مثلاً بدون بصل)",
     "Suivant": "التالي",
-    " article": " صنف", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "مطعم حلال في بروكسل · دُروم، تاكوس، كابسالون", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "هيثم فود، مطعم حلال في بروكسل (Chaussée d’Anvers): دُروم، تاكوس، كابسالون، مشاوي وطواجن. اطلب أونلاين، للأكل في المطعم أو للأخذ.", "Frites": "البطاطا المقلية", "Vos frites ?": "البطاطا المقلية؟", "Frites dedans": "البطاطا في الداخل", "Frites à part": "البطاطا على حدة", "dedans": "في الداخل", "à part": "على حدة", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 البطاطا المقلية مشمولة: في الداخل أو على حدة، حسب اختيارك.", "Frites comprises (dedans ou à part)": "البطاطا مشمولة (في الداخل أو على حدة)", "TVA": "رقم الضريبة", "Tél.": "الهاتف", "N°": "رقم",
+    " article": " صنف", "Snack halal à Bruxelles · Dürüm, tacos, kapsalon": "مطعم حلال في بروكسل · دُروم، تاكوس، كابسالون", "Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.": "هيثم فود، مطعم حلال في بروكسل (Chaussée d’Anvers): دُروم، تاكوس، كابسالون، مشاوي وطواجن. اطلب أونلاين، للأكل في المطعم أو للأخذ.", "Frites": "البطاطا المقلية", "Vos frites ?": "البطاطا المقلية؟", "Frites dedans": "البطاطا في الداخل", "Frites à part": "البطاطا على حدة", "dedans": "في الداخل", "à part": "على حدة", "🍟 Frites comprises : dedans ou à part, au choix.": "🍟 البطاطا المقلية مشمولة: في الداخل أو على حدة، حسب اختيارك.", "Frites comprises (dedans ou à part)": "البطاطا مشمولة (في الداخل أو على حدة)", "TVA": "رقم الضريبة", "Tél.": "الهاتف", "Disponible": "متوفر", "Commandez en livraison :": "اطلب مع التوصيل:", "bientôt": "قريبًا", "N°": "رقم",
     " articles": " أصناف",
     "Voir mon panier": "عرض سلّتي",
     "Rechercher un plat…": "ابحث عن طبق…",
@@ -628,6 +628,8 @@ const DEFAULT_CFG = {
   delvBadge: 'Prochainement',
   delvText: 'Bientôt disponible sur :',
   delvApps: 'Uber Eats, Takeaway, Deliveroo',
+  /* lien de commande Uber Eats : ajouté automatiquement au bouton « Uber Eats » s'il n'a pas déjà un lien */
+  delvUber: 'https://www.order.store/store/haythem-food/hHulzpuqT96eQgrT5uRIxw',
   upOn: '1',
   upTitle: 'Une boisson ou un dessert ?',
   upCats: 'Boissons, Desserts',
@@ -1526,13 +1528,18 @@ function renderDelv() {
     el.id = 'delv';
     after.insertAdjacentElement('afterend', el);
   }
-  const badge = getCfg('delvBadge');
-  const html = `<div class="dv"><i class="dvi">🛵</i><div class="dvb"><b>${esc(T(getCfg('delvTitle')))}${badge ? ` <em>${esc(T(badge))}</em>` : ''}</b>
- <span>${esc(T(getCfg('delvText')))}</span>
- <div class="dva">${apps.map(a => {
-    const [n, u] = a.split('|').map(x => (x || '').trim());
-    return /^https?:\/\//i.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span>${esc(n)}</span>`;
-  }).join('')}</div></div></div>`;
+  const parsed = apps.map(a => {
+    let [n, u] = a.split('|').map(x => (x || '').trim());
+    if (!/^https?:\/\//i.test(u || '') && /uber/i.test(n) && /^https?:\/\//i.test(getCfg('delvUber') || '')) u = getCfg('delvUber');
+    return { n, u: /^https?:\/\//i.test(u || '') ? u : '' };
+  });
+  const live = parsed.filter(a => a.u), soon = parsed.filter(a => !a.u);
+  let badge = getCfg('delvBadge');
+  /* au moins une plateforme est active : « Prochainement » devient « Disponible » */
+  if (live.length && /^prochainement$/i.test(String(badge || '').trim())) badge = 'Disponible';
+  const html = `<div class="dv${live.length ? ' dvlive' : ''}"><i class="dvi">🛵</i><div class="dvb"><b>${esc(T(getCfg('delvTitle')))}${badge ? ` <em>${esc(T(badge))}</em>` : ''}</b>
+ <span>${esc(T(live.length ? 'Commandez en livraison :' : getCfg('delvText')))}</span>
+ <div class="dva">${live.map(a => `<a class="dvgo" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.n)} <i>→</i></a>`).join('')}${(live.length ? soon.map(a => `<span class="dvsoon">${esc(a.n)} · ${esc(T('bientôt'))}</span>`) : soon.map(a => `<span>${esc(a.n)}</span>`)).join('')}</div></div></div>`;
   /* rien n'a changé : on ne redessine pas (sinon le bandeau clignote quand la config en ligne arrive) */
   if (el._h === html) return;
   el._h = html;

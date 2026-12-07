@@ -772,3 +772,11 @@ body.qon #carte.accm>section.acc .acci{content-visibility:visible}
 #tk.justclr .tkem b{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .38s both}
 #tk.justclr .tkem p{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .48s both}
 #tk.justclr .tkem .btn{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .58s both}
+
+/* ---------- Livraison : bouton « Uber Eats → » actif, les autres plateformes en « bientôt » ---------- */
+#delv .dva a.dvgo{background:linear-gradient(180deg,#f3cf63,#c99a2e);color:#1a1205;border-color:#f3cf63;font-weight:800;box-shadow:0 4px 14px #d4af3755}
+#delv .dva a.dvgo i{font-style:normal;display:inline-block;margin-inline-start:2px;transition:transform .2s}
+#delv .dva a.dvgo:active i{transform:translateX(3px)}
+body.lux #delv .dva a.dvgo{padding:6px 14px;font-size:13.5px}
+#delv .dva .dvsoon{opacity:.62;font-weight:600}
+[dir=rtl] #delv .dva a.dvgo i{transform:scaleX(-1)}
