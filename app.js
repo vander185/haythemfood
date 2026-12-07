@@ -2277,7 +2277,11 @@ document.addEventListener('click', e => {
     else if (a === 'vo') { ed = { id: b }; vsheet(); }
     else if (a === 'vp') { const o = ed; shut(); const n = { id: b, s: [], r: [], b: '', v: c }; if (o && o.ei !== undefined) setLine(o.ei, n); else addLine(n); }
     else if (a === 'crm') { L.splice(+b, 1); upd(); }
-    else if (a === 'clr') { if (L.length && confirm(T('Vider le panier ?'))) { L = []; upd(); toast(T('Panier vidé')); } }
+    else if (a === 'clr') { if (L.length && confirm(T('Vider le panier ?'))) {
+      const go = () => { L = []; upd(); toast(T('Panier vidé')); };
+      /* animation : les articles « tombent » dans la corbeille, puis le panier vide apparaît (luxe.js) */
+      if (typeof window.HF_clearFx === 'function') window.HF_clearFx(go); else go();
+    } }
     else if (a === 'ced') {
       const l = L[+b];
       if (!l || !I[l.id]) return;
