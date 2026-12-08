@@ -846,3 +846,24 @@ html.lite body.lux .nav .chip[data-k]::after{animation:none!important;opacity:0}
 [dir=rtl] #thh .tx{right:auto;left:6px}
 html.light #thh{box-shadow:0 12px 26px -10px #7a5a0c88,0 0 0 1px #fff8 inset}
 @media (prefers-reduced-motion:reduce){#lgx.hint .thb,#lgx.hint .thb svg,#thh{animation:none!important}}
+
+/* ---------- Bandeau « Nous sommes fermés » : bien visible, attire l'œil ---------- */
+body.lux #cbar{position:sticky;overflow:hidden;gap:6px 10px;padding:10px 14px!important;
+  background:linear-gradient(90deg,#6e111c 0%,#b3202d 50%,#6e111c 100%)!important;color:#fff!important;
+  border-bottom:1px solid #f3d77a99!important;box-shadow:0 6px 18px -4px #7d142099,0 1px 0 #ffffff26 inset!important;
+  animation:hfCbIn .6s cubic-bezier(.2,.9,.3,1) both!important}
+body.lux #cbar::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,#ffffff40 48%,#ffffff80 50%,#ffffff40 52%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;
+  animation:hfCbSh 6.5s ease-in-out 1.2s infinite}
+body.lux #cbar .dot{position:relative;width:10px;height:10px;background:#fff!important;box-shadow:0 0 0 3px #ff5a66,0 0 12px #ff8a92!important;animation:hfCbDot 1.6s ease-out infinite}
+body.lux #cbar b{color:#fff!important;font-size:14.5px!important;font-weight:800!important;letter-spacing:.02em;text-shadow:0 1px 2px #0006}
+body.lux #cbar span{color:#fde7b0!important;font-size:12.5px!important;font-weight:700;opacity:1!important;padding:3px 10px;border-radius:999px;background:#00000026;border:1px solid #f3d77a80}
+body.lux #cbar span::before{content:none!important}
+html.light body.lux #cbar{background:linear-gradient(90deg,#6e111c 0%,#b3202d 50%,#6e111c 100%)!important;color:#fff!important}
+html.light body.lux #cbar b{color:#fff!important}
+html.light body.lux #cbar span{color:#fde7b0!important}
+@keyframes hfCbIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes hfCbSh{0%,60%{background-position:130% 0}90%,100%{background-position:-30% 0}}
+@keyframes hfCbDot{0%{box-shadow:0 0 0 3px #ff5a66,0 0 0 3px #ff5a6699,0 0 12px #ff8a92}100%{box-shadow:0 0 0 3px #ff5a66,0 0 0 12px #ff5a6600,0 0 12px #ff8a92}}
+html.lite body.lux #cbar::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){body.lux #cbar,body.lux #cbar::after,body.lux #cbar .dot{animation:none!important}}

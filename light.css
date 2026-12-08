@@ -132,7 +132,7 @@ html.light .fml{color:#82523a}
 html.light .alg{background:#fcfaf5;border:1px solid #c3af8255;color:#aa680d}
 html.light .alg b{color:#b86c00}
 html.light .og .on>span em{color:#b89300}
-html.light #cbar{color:#231610;border-bottom:1px solid #76582d22}
+
 html.light body.shut #op{color:#231610}
 html.light .shutn{background:#fdfbf7;color:#cc0005}
 html.light .shutn b{color:#231610}
@@ -166,7 +166,7 @@ html.light .chip.on::after{background:linear-gradient(115deg,transparent 0%,tran
 html.light .chip.on{background-image:radial-gradient(120% 140% at 50% 0%,#76582d40,transparent 60%),var(--btn-gold)}
 html.light .fvs{color:#b18706;background:#fefefd}
 html.light{--lx-gold3:#b89200;--lx-card:#fefcf9;--lx-card2:#fefefd;--lx-line:rgba(212,175,55,0.25);--lx-line2:rgba(212,175,55,0.5)}
-html.light body.lux #cbar{background:linear-gradient(180deg,#fcf9f4f2,#faf6eef2);color:#b78300}
+
 html.light body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#f9f5eb66,#f9f5ebb3 70%),linear-gradient(180deg,#f9f5eb8c 0%,#fcfaf5bf 55%,#f9f5ebf2 88%,#f9f5eb 100%),var(--heroimg,var(--herop,none)) center 45%/cover}
 html.light body.lux .hero>p:not(:has(.btn)){color:#362218}
 html.light #lgx .lgb{background:#fcfaf5cc}
@@ -262,9 +262,8 @@ html.light #grate span{color:#5a4636}
 /* gros boutons d'action : cartes blanches à liseré doré */
 html.light body.lux #ct-bar .lxa{background:linear-gradient(180deg,#fffdf8,#f8eedb)!important;border:1px solid #e2c987!important;color:#7a5a0c!important;box-shadow:0 6px 16px -6px #7a5a0c40}
 html.light body.lux #ct-bar .lxa.wab{background:linear-gradient(180deg,#f2fbf5,#dff3e6)!important;border-color:#8fd0a7!important;color:#0f6b3a!important}
-/* bandeau « fermé » en haut : texte bien contrasté */
-html.light body.lux #cbar{background:linear-gradient(180deg,#fff6df,#fbecc7)!important;border-bottom:1px solid #e9c97a;color:#6b4a05}
-html.light body.lux #cbar b{color:#7a4a00}html.light body.lux #cbar span{color:#6b5a3a}
+
+
 /* barre de recherche : champ blanc net, texte d'aide lisible */
 html.light body.lux .nav{background:#f7f0e3fa!important;border-bottom:1px solid #e6d3a6;box-shadow:0 8px 20px -10px #7a5a0c40}
 html.light #q{background-color:#fffdf8!important;border:1px solid #dfc27e!important;color:#2a1a12!important}
