@@ -284,3 +284,57 @@ html.light #carte.accm>section.acc.on .acch::before{background:linear-gradient(9
 [dir=rtl] html.light #carte.accm>section.acc.on .acch::before,html.light[dir=rtl] #carte.accm>section.acc.on .acch::before{background:linear-gradient(270deg,#1f1406 0%,#1f1406d9 38%,#1f140600 75%)!important}
 html.light #carte.accm>section.acc.on .acch small{color:#f3ead4!important}
 html.light body.lux .hero .pr span{background:#fffaf0e6!important}
+
+/* =====================================================================
+   MODE CLAIR — élégance v3 « Ivoire, or et bleu royal »
+   Même langage que le mode sombre : touches de bleu royal, anneaux dorés,
+   lueurs dorées, motif losange, poussière d'or visible.
+   ===================================================================== */
+html.light{--lx-ring:linear-gradient(160deg,#f6dd8a,#c9a23f 35%,#8a6510 70%,#e9c968)}
+/* motif losange doré plus présent + halos chauds (fond de page) */
+html.light body::after{opacity:1!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 6l24 24-24 24L6 30z' fill='none' stroke='%23b8860b' stroke-opacity='.13'/%3E%3C/svg%3E"),radial-gradient(500px 380px at 20% 30%,#e9c96826,transparent 70%),radial-gradient(520px 420px at 80% 70%,#e9c9681c,transparent 70%)!important}
+html.light body::before{background:radial-gradient(40% 35% at 25% 30%,#f3d77a2e,transparent 70%),radial-gradient(35% 40% at 78% 65%,#f0dcae40,transparent 70%)!important}
+/* poussière d'or : visible sur le crème (or ambré au lieu d'or pâle) */
+html.light #fx{mix-blend-mode:multiply;filter:sepia(.4) saturate(2.2) brightness(.78)}
+
+/* haut de page : panneau bordé d'un filet doré, ombre dorée */
+html.light body.lux .hero{box-shadow:0 22px 44px -18px #7a5a0c55,0 0 0 1px #e2c98799!important}
+/* boutons Appeler / WhatsApp / Itinéraire / Avis : bleu royal + anneau doré, comme en mode sombre */
+html.light body.lux #ct-bar .lxa{background:linear-gradient(170deg,#ffffff1f,#ffffff05 40%,#0000 60%),linear-gradient(165deg,#1d3a7c 0%,#10255a 75%)!important;border:0!important;color:#f6e7b8!important;box-shadow:0 14px 26px -14px #10255acc,0 0 22px -12px #d4af3780!important}
+html.light body.lux #ct-bar .lxa::before{background:var(--lx-ring)!important}
+html.light body.lux #ct-bar .lxa .ic{background:var(--lx-btn)!important;color:#1d1500!important}
+html.light body.lux #ct-bar .lxa.wab{background:linear-gradient(170deg,#ffffff1f,#ffffff05 40%,#0000 60%),linear-gradient(165deg,#147a46 0%,#0a4a2b 75%)!important;color:#fbe7a6!important}
+html.light body.lux #ct-bar .lxa.wab .ic{background:linear-gradient(135deg,#5ef08f,#25d366 50%,#128c4a)!important;color:#fff!important}
+
+/* titres de section : or métallique + filet */
+html.light .gal h2,html.light #carte>h2,html.light .ft h3{background:linear-gradient(100deg,#7a5a0c 0%,#b8860b 30%,#d9b350 50%,#9a7414 70%,#6b4c08 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+html.light .ft h3 .ic,html.light .ft h3 svg{color:#9a7414;-webkit-text-fill-color:initial}
+
+/* barre collante : crème nacré, filet doré, puces bleu royal (puce choisie en or) */
+html.light body.lux .nav{background:linear-gradient(180deg,#fbf6ecf7,#f4ead6f7)!important;border-bottom:1px solid #d4af37aa!important;box-shadow:0 12px 26px -14px #7a5a0c66,0 1px 0 #fff inset!important}
+html.light body.lux .chip[data-k]{background:linear-gradient(180deg,#24407e,#172e63)!important;border:1px solid #d4af3766!important;color:#fff!important;box-shadow:0 6px 14px -8px #10255acc,0 1px 0 #ffffff2e inset!important}
+html.light body.lux .chip[data-k].on{background:var(--lx-btn)!important;color:#1d1500!important;border-color:transparent!important;box-shadow:0 8px 18px -6px #b8860baa,0 0 0 1px #fff3c466 inset!important}
+html.light body.lux .nav .chip[data-k]::after{background-image:linear-gradient(105deg,transparent 40%,#ffffff40 47%,#ffffffb0 50%,#ffffff40 53%,transparent 60%)!important}
+html.light body.lux .chip.cback{background:#fffdf8!important;color:#10255a!important;border:1px solid #d4af37aa!important}
+html.light body.lux .chip.cback svg{color:#9a7414}
+/* médaillons des catégories : bronze doré comme en mode sombre */
+html.light body.lux #carte .ci,html.light body.lux .cmed{background:radial-gradient(circle at 34% 26%,#6a4818 0%,#2e1d09 52%,#150d04 100%)!important;box-shadow:0 0 0 1.6px #e9c46a,0 0 0 3px #8a6510,0 6px 14px -4px #5a3d0888,0 0 18px -5px #f3c85ecc!important}
+
+/* cartes des plats et favoris : blanc nacré + anneau doré dégradé */
+html.light body.lux .bc,html.light body.lux #carte .it{position:relative;background:linear-gradient(160deg,#ffffff,#fdf8ee)!important;border:0!important;box-shadow:0 14px 28px -16px #7a5a0c66,0 2px 6px -2px #7a5a0c1f!important}
+html.light body.lux .bc::before,html.light body.lux #carte .it::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;background:var(--lx-ring);opacity:.75;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html.light body.lux #carte .it .ph{box-shadow:0 0 0 1px #c9a23f99,0 8px 16px -8px #5a3d0888!important}
+html.light body.lux .bc .bcx b,html.light body.lux #carte .it b{color:#10255a}
+html.light body.lux .bc small,html.light body.lux #carte .it small{background:linear-gradient(100deg,#8a6510,#b8860b 45%,#7a5a0c);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+
+/* tuiles des catégories : halo doré */
+html.light #carte.accm>section.acc .acch{box-shadow:0 16px 30px -16px #5a3d0899,0 0 26px -14px #d4af37aa!important}
+
+/* bloc « livraison » et pied de page */
+html.light body.lux .ft{border-top:1px solid #d4af3755}
+/* fiche d'un plat : fondu crème (et non plus noir) sous le bouton, filet doré en haut */
+html.light #pv.lxs .pvb>.btn:last-child,html.light #pv.lxs .pvb>.so:last-child{box-shadow:0 -12px 22px 8px #fbf7ef,0 10px 22px -8px #9a741466!important}
+html.light #pv .pvc{box-shadow:0 24px 60px #3a280866,0 0 0 1px #d4af3799,0 0 40px #d4af3733!important}
+/* barre panier en bas : liseré crème au lieu du liseré bleu nuit */
+html.light #bar{box-shadow:0 14px 32px #7a5a0c55,0 0 0 3px #fbf7ef,0 0 0 5px #d4af37aa!important}
