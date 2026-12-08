@@ -137,7 +137,20 @@
     box.innerHTML = '<button type="button" class="lgb" aria-haspopup="true" aria-label="' + E(tx('lang')) + '">' + ic('globe') + '<b>' + (cur === 'ar' ? 'ع' : cur.toUpperCase()) + '</b>' + ic('down', 'dn') + '</button>' +
       '<div class="lgm" role="menu">' + ['fr', 'nl', 'en', 'es', 'ar'].map(function (l) {
         return '<button type="button" role="menuitem" lang="' + l + '" class="' + (l === cur ? 'on' : '') + '" data-lg="' + l + '"><span>' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</span>' + LNAME[l] + '</button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<button type="button" class="thb" aria-label="' + E(T('Mode clair / sombre')) + '" title="' + E(T('Mode clair / sombre')) + '">' +
+      '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' +
+      '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>';
+    box.querySelector('.thb').onclick = function (e) {
+      e.stopPropagation(); box.classList.remove('open');
+      var d = document.documentElement, go = function () {
+        var l = !d.classList.contains('light'); d.classList.toggle('light', l);
+        try { localStorage.setItem('hftheme', l ? 'light' : 'dark'); } catch (x) {}
+        $$('meta[name="theme-color"]').forEach(function (m) { m.content = l ? '#f6efe0' : '#040914'; });
+      };
+      /* passage en douceur d'un thème à l'autre (fondu) quand le navigateur le permet */
+      if (document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { d.classList.add('thmx'); var vt = document.startViewTransition(go); vt.finished.then(function () { d.classList.remove('thmx'); }, function () { d.classList.remove('thmx'); }); } else go();
+    };
     box.querySelector('.lgb').onclick = function (e) { e.stopPropagation(); box.classList.toggle('open'); };
     $$('[data-lg]', box).forEach(function (b) { b.onclick = function () { box.classList.remove('open'); if (typeof setLang === 'function') setLang(b.dataset.lg); }; });
   }

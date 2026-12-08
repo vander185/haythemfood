@@ -1,0 +1,243 @@
+/* =====================================================================
+   Haythem Food — MODE CLAIR (crème et or)
+   Activé par le bouton soleil/lune en haut (classe html.light, mémorisée sur l'appareil).
+   Le mode sombre reste celui par défaut. Partie 1 : réglages faits à la main.
+   Partie 2 : version claire de chaque couleur du site (générée à partir de style.css et luxe.css).
+   ===================================================================== */
+
+/* bouton soleil / lune, à côté de la langue */
+#lgx{display:flex;align-items:flex-start;gap:8px}
+#lgx .thb{position:relative;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--lx-line2);background:#06102dcc;color:var(--lx-gold2);cursor:pointer;transition:transform .25s,background .3s}
+#lgx .thb:active{transform:scale(.9)}
+#lgx .thb svg{position:absolute;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#lgx .thb .moon{fill:currentColor;stroke:none}
+#lgx .thb .sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+html.light #lgx .thb .sun{opacity:1;transform:none}
+html.light #lgx .thb .moon{opacity:0;transform:rotate(90deg) scale(.5)}
+html.light{color-scheme:light}
+@keyframes hfthO{to{opacity:0}}@keyframes hfthI{from{opacity:0}}
+html.thmx::view-transition-old(root){animation:hfthO .6s ease both!important}
+html.thmx::view-transition-new(root){animation:hfthI .6s ease both!important}
+
+/* couleurs de base (le site les pose aussi dans le style de la page : d'où les !important) */
+html.light{--bg:#f6efe0!important;--card:#fffaf0!important;--tx:#14213d;--mu:#4a5568;
+  --gold2:#9a7414;--g200:#8a6510;--g300:#9a7414;--lx-gold2:#9a7414;--lx-gold3:#7a5a0c;--lx-line:rgba(170,124,28,.28);--lx-line2:rgba(170,124,28,.55)}
+/* boutons du haut (langue + soleil/lune) */
+html.light #lgx .lgb,html.light #lgx .thb{background:#fffaf0e6;border-color:#c9a23f;color:#8a6510;box-shadow:0 4px 14px #7a5a0c22}
+/* logo et titre « Haythem Food » : identiques au mode sombre (ce sont des images / un écusson) */
+html.light .hero .logo{background:transparent}
+/* la photo du haut reste visible mais adoucie, avec un voile crème */
+html.light body.lux .hero::before{background:linear-gradient(180deg,#f6efe099 0%,#f6efe0cc 60%,#f6efe0f2 88%,#f6efe0 100%),var(--herop,none) center/cover}
+html.light .hero p,html.light .hero .pr{color:#3b4a6b}
+
+/* textes posés sur les photos des catégories : restent clairs */
+html.light .acch .acn small,html.light .gc small{color:#f3ead4!important}
+/* pastilles de catégories du bandeau collant */
+/* ombre plus légère sous le bouton principal de la fiche */
+html.light .btn{box-shadow:0 8px 22px #9a741440}
+
+/* ---------- partie générée ---------- */
+html.light{--bg:#f5eede;--card:#f9f5ea;--tx:#111c35;--mu:#28427f;--wine:#f9f5ea}
+html.light .btn.g{background:#19294d14}
+html.light .top{background:#faf6ee}
+html.light .hero{background:radial-gradient(circle at 20% 0,#3a6ae0,var(--wine) 45%,#faf6ee)}
+html.light .hero p{color:#aa810e}
+html.light #bar{color:#0f182f}
+html.light #bar span:last-child{color:#b08508}
+html.light .ov{background:#f9f5eb88}
+html.light .tk{background:#fefdfa}
+html.light #ts{color:#0f182f}
+html.light body.k{background:#faf7ee}
+html.light .kc{background:#fdfbf7}
+html.light .km{color:#0f182f}
+html.light .kh time{background:#19294d14}
+html.light .kli em{color:#917726}
+html.light .hero::before{background:linear-gradient(180deg,#faf6eeb8 0%,#fcfaf5e8 80%,#fcfaf5 100%),var(--herop,none) center/cover}
+html.light .pr span{color:#aa810e;background:#19294d0d}
+html.light .nav{background:#fdfcf8ee}
+html.light .sr{background:#fcfaf5}
+html.light .chip{background:linear-gradient(160deg,#19294d1c,#19294d08);color:#b08508}
+html.light .chip.on::after{background:linear-gradient(100deg,transparent,#19294daa,transparent)}
+html.light .it{background:linear-gradient(160deg,#18429e,#fefdfa)}
+html.light #bar #bt{background:#fcfaf5;color:#ae8509}
+html.light .so{color:#0f182f}
+html.light #lg button{background:#fcfaf599}
+html.light{--r950:#f5eede;--r900:#f7f1e3;--r800:#f9f5ea;--r700:#fcfaf4;--card-grad:linear-gradient(160deg,#f9f5ead9 0%,#f9f5ebf2 100%)}
+html.light body{color:#111c35;background:radial-gradient(900px 600px at 85% -5%,#fcfaf466,transparent 60%),radial-gradient(800px 700px at -10% 45%,#d4af3714,transparent 60%),radial-gradient(700px 600px at 100% 88%,#fcfaf455,transparent 60%),var(--bg)}
+html.light body::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 6l24 24-24 24L6 30z' fill='none' stroke='%23d4af37' stroke-opacity='.07'/%3E%3C/svg%3E"),radial-gradient(500px 380px at 20% 30%,#d4af3718,transparent 70%),radial-gradient(520px 420px at 80% 70%,#fcfaf466,transparent 70%)}
+html.light ::selection{color:#1d1500}
+html.light .top .on{color:#1d1500}
+html.light .hero{background:radial-gradient(circle at 20% 0,#fcfaf4,var(--r800) 45%,var(--r950))}
+html.light .hero::before{background:linear-gradient(180deg,#f9f5ebc4 0%,#f9f5ebec 80%,#f5eede 100%),var(--herop,none) center/cover}
+html.light .hero p{color:#18274b}
+html.light .btn{color:#1d1500}
+html.light .btn.g{background:#f9f5ead9}
+html.light .btn.g:not(:disabled):hover{background:#fcfaf4b3}
+html.light .nav{background:#f9f5ebe6}
+html.light .sr{background:#f9f5eacc;color:#111c35}
+html.light .sr::placeholder{color:#b187068c}
+html.light .chip{background:#f9f5eacc}
+html.light .chip.on{color:#1d1500}
+html.light .nt{color:#28427f}
+html.light .it{color:#131f3b}
+html.light .it b{color:#0f182f}
+html.light .ctl .add{color:#1d1500}
+html.light #bar{color:#1d1500}
+html.light .ov{background:#f9f5ebcc}
+html.light .tk{background:linear-gradient(160deg,#f9f5ea 0%,#f5eede 100%)}
+html.light .tk input,html.light .tk textarea{background:#f9f5ebd9;color:#111c35}
+html.light .tk label{color:#28427f}
+html.light .seg button{background:#f9f5eacc}
+html.light .seg .on{color:#1d1500}
+html.light .opts button{background:#f9f5eacc;color:#131f3b}
+html.light .ln em{color:#28427f}
+html.light #promo .pm{color:#1d1500}
+html.light .ft{color:#b18706bf}
+html.light .kc h3 b{color:#1d1500}
+html.light .kd{background:#fcfaf4}
+html.light .km{color:#0f182f}
+html.light .km.em{color:#1d1500}
+html.light .bx em{color:#1d1500}
+html.light .bx span{color:#111c35}
+html.light .bd button::before{background:#19294d77}
+html.light .pvc{background:linear-gradient(160deg,#f9f5ea,#f5eede)}
+html.light .pvp{color:#1d1500}
+html.light .pvb p{color:#18274b}
+html.light .pnc{background:linear-gradient(160deg,#f9f5ea,#f5eede)}
+html.light .pnc input{background:#f9f5ebd9;color:#111c35}
+html.light .pnc .nt{color:#cc0006}
+html.light .tk select{background:#f9f5ebd9;color:#111c35}
+html.light .del{color:#cc0006}
+html.light .bx2{background:#f9f5eacc}
+html.light .fth{color:#28427f}
+html.light #trk.rdy{color:#0f182f}
+html.light .occ{background:linear-gradient(160deg,#f9f5ea,#f5eede)}
+html.light .occ>small{color:#26a650}
+html.light .ocn.rdy{color:#26a650}
+html.light .ocs span.on{color:#1d1500}
+html.light .occ p{color:#18274b}
+html.light .vgl .ph{background-color:#ffffff}
+html.light .dv{background:linear-gradient(160deg,#f9f5eae6,#f9f5ebf2)}
+html.light .dvb b em{color:#1d1500}
+html.light .dvb>span{color:#28427f}
+html.light .og button>span{color:#131f3b}
+html.light .og .on::after{color:#1d1500}
+html.light [data-bg]{background-image:linear-gradient(100deg,#f9f5ea 30%,#fbf8f1 50%,#f9f5ea 70%)}
+html.light .fml{color:#32529e}
+html.light .alg{background:#f7f2e4;border:1px solid #c3af8255;color:#aa680d}
+html.light .alg b{color:#b86c00}
+html.light .og .on>span em{color:#b89300}
+html.light #cbar{color:#0f182f;border-bottom:1px solid #19294d2e}
+html.light body.shut #op{color:#0f182f}
+html.light .shutn{background:#f8f2e6;color:#cc0005}
+html.light .shutn b{color:#0f182f}
+html.light .grid .m .pvb{color:#b89c00;background:radial-gradient(circle at 32% 26%,#19294d14,#f9f5ea 62%)}
+html.light .tip{background:#f9f5ea99;color:#1c2f5a}
+html.light .og button>span em.h0{color:#2e9e5c}
+html.light .og button>span em.h1{color:#ae7f0a}
+html.light .og button>span em.h2{color:#b15207}
+html.light .og button>span em.h3{color:#c2170a}
+html.light .th .chip.clr{color:#cc0006}
+html.light .qrc{background:#ffffff}
+html.light [data-bg]{background-image:radial-gradient(circle at 50% 45%,#fbf8f1,#f9f5ea 70%)!important}
+html.light .og button{background:linear-gradient(180deg,#fcfaf466,#f9f5ea99)}
+html.light .og button::before{background:conic-gradient(from var(--a),#f9f5eb00 0 55%,#e6b42288 68%,#fff6c9 78%,#e6b422 86%,#f9f5eb00 94%)}
+html.light .ov{background:#f9f5ebe6!important}
+html.light .ups2 h4{color:var(--g300,#b18706)}
+html.light .upc{background:linear-gradient(180deg,#fcfaf4,#f9f5ea)}
+html.light .upi{background:#f7f1e3 center/cover no-repeat}
+html.light .upn{color:#131f3b}
+html.light .upp{color:var(--g300,#b18706)}
+html.light .upq{background:#f9f5ebe6}
+html.light .upq b{color:var(--g300,#b18706)}
+html.light .ov.on{background:#f5eede!important}
+html.light #shk .chips .chip.dn::before{color:#25a75f}
+html.light #kopn .kos{color:#0f182f}
+html.light #kun{background:#f9f5ea;color:#b18706}
+html.light .ka .btn.kx{color:#cc0005}
+@media print{html.light body.kpr{background:#ffffff!important}html.light body.kpr #kprint{color:#000000}html.light #kprint h1{color:#000000}html.light #kprint hr{border-top:1px dashed #f4ebd7}}
+html.light #shk .shf{background:linear-gradient(180deg,#f9f5eb00,#f5eede 26%)}
+html.light .chip.on::after{background:linear-gradient(115deg,transparent 0%,transparent 38%,#19294d22 44%,#19294db8 50%,#19294d22 56%,transparent 62%,transparent 100%) no-repeat}
+html.light .chip.on{background-image:radial-gradient(120% 140% at 50% 0%,#19294d55,transparent 60%),var(--btn-gold)}
+html.light .fvs{color:#b18706;background:#f9f5ea}
+html.light{--lx-gold3:#b89200;--lx-card:#f8f3e7;--lx-card2:#faf6ed;--lx-line:rgba(212,175,55,0.25);--lx-line2:rgba(212,175,55,0.5)}
+html.light body.lux #cbar{background:linear-gradient(180deg,#f7f1e4f2,#f6efe0f2);color:#b78300}
+html.light body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#f9f5eb66,#f9f5ebb3 70%),linear-gradient(180deg,#f9f5eb8c 0%,#f7f2e5bf 55%,#f9f5ebf2 88%,#f5eede 100%),var(--herop,none) center 45%/cover}
+html.light body.lux .hero>p:not(:has(.btn)){color:#162444}
+html.light #lgx .lgb{background:#f7f2e5cc}
+html.light #lgx .lgm{background:#f8f3e6f7}
+html.light #lgx .lgm button{color:#162444}
+html.light #lgx .lgm button:active{background:#19294d12}
+html.light #grate{background:#19294d0d;color:#162444}
+html.light #grate .st i{color:#0f182f40}
+html.light #grate .st i.h .ic{fill:#ac870b66}
+html.light #grate>span:last-child{color:#1f3362}
+html.light body.lux #op,html.light body.lux.shut #op{background:#19294d0d;border:1px solid #19294d22;color:#14203e}
+html.light body.lux.shut #op{color:#b78300}
+html.light body.lux .hero .btn.cta::after{background:linear-gradient(100deg,transparent,#19294d8c,transparent)}
+html.light body.lux #ct-bar .lxa{background:#f8f3e6b3;color:#162444}
+html.light .bci{background:#f7f1e3 center/cover}
+html.light .bcx b{color:#121d38}
+html.light body.lux #carte section h2 .ci{background:radial-gradient(circle at 30% 25%,#d4af3733,#f8f3e6 70%)}
+html.light body.lux #carte .it b{color:#121d38}
+@media(max-width:700px){html.light #pv.lxs .pvh{background:#19294daa}}
+html.light .acctip{color:#1f3362}
+html.light #carte.accm .acch{background:linear-gradient(110deg,#f9f5ec 0%,#f8f3e7 55%,#f7f1e3 100%)}
+html.light .acp{background:#f7f1e3 center/cover no-repeat}
+html.light .acn small{color:#18274c}
+html.light .accx{background:#f8f3e6b3}
+html.light body.lux #carte .ctl .plusb .qb{background:#f8f3e6}
+html.light body.lux #carte .it .ds{color:#294482}
+html.light #carte.accm>section.acc:not(.on) .acn small{color:#0f182f}
+html.light #carte.accm>section.acc.on .acn small{color:#0f182f}
+html.light body.lux .ft p,html.light body.lux .ft small,html.light body.lux .ft div{color:#1f3362}
+html.light body.lux .ft{color:#1c2d57}
+html.light body.lux #ct-bar .lxa{background:linear-gradient(160deg,#fcf9f3,#f8f3e8);color:#0f182f}
+html.light body.lux #ct-bar .lxa.wab .ic{background:#19294d1f}
+html.light body.lux #ct-bar .lxa{background:linear-gradient(170deg,#19294d14,#19294d05 40%,#f9f5eb00 60%),linear-gradient(165deg,#fcf9f3 0%,#f8f3e7 70%);color:#a78211}
+html.light body.lux #ct-bar .lxa.wab{background:linear-gradient(170deg,#19294d14,#19294d05 40%,#f9f5eb00 60%),linear-gradient(165deg,#147a46 0%,#f9f5ea 75%);color:#b48a04}
+html.light body.lux #ct-bar .lxa.wab .ic{color:#0f182f}
+html.light #waf{color:#0f182f}
+html.light #tk .ln .lnp{background:#f7f1e3 center/cover}
+html.light #tk .ln>span{color:#121d38}
+html.light .tkem .tkei{background:radial-gradient(circle at 30% 25%,#d4af3740,#f8f3e7 70%)}
+html.light .tkem p{color:#1f3362}
+html.light #ts{background:#f8f3e7f2;color:#b58c02}
+html.light body.lux #carte .it,html.light .bc{border:1px solid #19294d1f}
+html.light body.lux .chip[data-k]:not(.on){border-color:#19294d26;color:#162444}
+html.light body.lux .pr span{color:#a38014}
+html.light body.lux #carte .it .ds{color:#1f3363}
+html.light body.lux #carte .it small,html.light .bcx small{color:#b88400}
+html.light .acn small{color:#0f182f}
+html.light #tk .ln em{color:#213769}
+html.light body.lux .acctip{color:#19294f}
+html.light #shk .stepw>h4+.nt{color:#1f3363}
+html.light .chl{color:#cc1f00}
+html.light .chl .ic{fill:#bc2410}
+html.light .bcd{color:#1f3363}
+html.light body.lux .hero::before{background:radial-gradient(ellipse at 50% 38%,#f9f5eb22,#f9f5eba0 75%),linear-gradient(180deg,#f9f5eb6e 0%,#f7f2e58c 50%,#f9f5ebe0 86%,#f5eede 100%),var(--herop,none) center 45%/cover}
+html.light body.lux .nav{background:linear-gradient(180deg,#fbf8f0f2,#f8f4e8f2)}
+html.light body.lux .chip[data-k]{border:1px solid #19294d38;background:linear-gradient(180deg,#24407e,#fdfbf7);color:#0f182f}
+html.light body.lux .chip[data-k]:not(.on){border-color:#19294d38;color:#0f182f}
+html.light body.lux .chip.cback{border:1px solid #ffffff}
+html.light .accback{background:#19294d14;color:#0f182f}
+html.light .accback:active{background:#19294d26}
+html.light body.lux .pr span{background:#f9f5eb66;color:#a38014}
+html.light .cbk{background:linear-gradient(180deg,#f8f3e7,#f7f1e3)}
+html.light body.lux #carte .ci,html.light body.lux .cmed{background:radial-gradient(circle at 34% 26%,#6a4818 0%,#f8f2e6 52%,#f5eede 100%)!important}
+html.light .navwa{color:#0f182f}
+html.light .ftmap h3{color:var(--lx-gold2,#ac870b)}
+html.light .ftmap iframe{background:#f9f5ea}
+html.light body.lux .ft .fml,html.light body.lux .ft .fml span{color:#1f3362!important}
+html.light body.lux .ft .ftx,html.light body.lux .ft .fth{color:#13203d!important}
+html.light body.lux .chip.vu:not(.on){color:#b18706}
+html.light .chip.on::after{background:linear-gradient(100deg,transparent 32%,#19294daa 50%,transparent 68%)!important}
+html.light body.lux .hero .btn.cta::after{background:linear-gradient(100deg,transparent 34%,#19294d8c 50%,transparent 66%)!important}
+
+
+/* ---------- retouches finales (après la partie générée) ---------- */
+html.light body.lux .chip[data-k]{background:linear-gradient(180deg,#fffaf0,#f1e4c3)!important;border:1px solid #d8bd72!important;color:#14213d!important;box-shadow:0 3px 10px #7a5a0c1f}
+html.light body.lux .chip[data-k].on{background:var(--btn-gold)!important;color:#1d1500!important;border-color:#c9a23f!important}
+html.light .chip.on::after{background:linear-gradient(100deg,transparent 32%,#ffffffaa 50%,transparent 68%)!important}
+html.light body.lux .chip.cback{border:1px solid #c9a23f}
+html.light #carte .rib,html.light .bc .rib{background:var(--lx-btn);color:#1d1500}

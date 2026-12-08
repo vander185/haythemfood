@@ -9,6 +9,7 @@
   /* ---------- Textes de l'interface ---------- */
   const UI = {
     en: {
+      'Mode clair / sombre': 'Light / dark mode',
       '⚠ Service de paiement injoignable': '⚠ The payment service can’t be reached', 'Réseau faible : nouvel essai automatique': 'Weak connection — trying again automatically', '🔕 Notifications bloquées : autorisez-les pour haythemfood.com dans les réglages du navigateur': '🔕 Notifications are blocked: allow them for haythemfood.com in your browser settings', '🔔 Notifications activées : une notification test arrive': '🔔 Notifications are on: a test notification is on its way', '🔕 Notifications arrêtées sur cet appareil': '🔕 Notifications turned off on this device',
       'Remarque': 'Note', 
       // carte & accueil
@@ -92,6 +93,7 @@
     },
 
     nl: {
+      'Mode clair / sombre': 'Licht / donker thema',
       '⚠ Service de paiement injoignable': '⚠ De betaaldienst is niet bereikbaar', 'Réseau faible : nouvel essai automatique': 'Zwakke verbinding: we proberen het automatisch opnieuw', '🔕 Notifications bloquées : autorisez-les pour haythemfood.com dans les réglages du navigateur': '🔕 Meldingen staan uit: sta ze toe voor haythemfood.com in de instellingen van uw browser', '🔔 Notifications activées : une notification test arrive': '🔔 Meldingen staan aan: er komt een testmelding', '🔕 Notifications arrêtées sur cet appareil': '🔕 Meldingen uitgezet op dit toestel',
       'Remarque': 'Opmerking', 
       'Dürüms, tacos, grillades et tajines. Commandez en ligne, sur place ou à emporter.': 'Dürüms, tacos, grillgerechten en tajines. Bestel online, om hier op te eten of mee te nemen.',
@@ -168,6 +170,7 @@
     },
 
     es: {
+      'Mode clair / sombre': 'Modo claro / oscuro',
       '⚠ Service de paiement injoignable': '⚠ No se puede conectar con el servicio de pago', 'Réseau faible : nouvel essai automatique': 'Conexión débil: lo volvemos a intentar automáticamente', '🔕 Notifications bloquées : autorisez-les pour haythemfood.com dans les réglages du navigateur': '🔕 Las notificaciones están bloqueadas: actívalas para haythemfood.com en los ajustes del navegador', '🔔 Notifications activées : une notification test arrive': '🔔 Notificaciones activadas: te llega una notificación de prueba', '🔕 Notifications arrêtées sur cet appareil': '🔕 Notificaciones desactivadas en este dispositivo',
       'Remarque': 'Nota', 
       'Dürüms, tacos, grillades et tajines. Commandez en ligne, sur place ou à emporter.': 'Dürüms, tacos, parrilladas y tajines. Pide online, para comer aquí o para llevar.',
@@ -244,6 +247,7 @@
     },
 
     ar: {
+      'Mode clair / sombre': 'الوضع الفاتح / الداكن',
       '⚠ Service de paiement injoignable': '⚠ تعذّر الاتصال بخدمة الدفع', 'Réseau faible : nouvel essai automatique': 'الاتصال ضعيف: سنعيد المحاولة تلقائياً', '🔕 Notifications bloquées : autorisez-les pour haythemfood.com dans les réglages du navigateur': '🔕 الإشعارات مغلقة: فعّلها لموقع haythemfood.com من إعدادات المتصفح', '🔔 Notifications activées : une notification test arrive': '🔔 تم تفعيل الإشعارات: سيصلك إشعار تجريبي', '🔕 Notifications arrêtées sur cet appareil': '🔕 تم إيقاف الإشعارات على هذا الجهاز',
       'Remarque': 'ملاحظة', 
       'Dürüms, tacos, grillades et tajines. Commandez en ligne, sur place ou à emporter.': 'دُروم، تاكوس، مشاوي وطواجن. اطلب أونلاين، للأكل في المطعم أو للأخذ.',
