@@ -1355,7 +1355,7 @@ function applySiteSettings() {
 
   const heroBg = getCfg('heroBg');
   if (heroBg) {
-    $('.hero').style.setProperty('--herop', `url('${cssu(heroBg)}')`);
+    $('.hero').style.setProperty('--herop', `url('${cssu(heroBg)}')`); document.body.style.setProperty('--heroimg', `url('${cssu(heroBg)}')`);
   } else {
     try {
       const g = $('.gc'), u = g && g.style.backgroundImage;

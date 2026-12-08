@@ -23,7 +23,7 @@ body.lux #cbar span::before{content:"· ";opacity:.7}
 
 /* ---------- Haut de page ---------- */
 body.lux .hero{padding:58px 18px 30px;gap:10px;border-radius:0 0 32px 32px}
-body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#04091466,#040914b3 70%),linear-gradient(180deg,#0409148c 0%,#06102dbf 55%,#040914f2 88%,#040914 100%),var(--herop,none) center 45%/cover}
+body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#04091466,#040914b3 70%),linear-gradient(180deg,#0409148c 0%,#06102dbf 55%,#040914f2 88%,#040914 100%),var(--heroimg,var(--herop,none)) center 45%/cover}
 body.lux .hero>.fl{display:none}
 body.lux .hero .logo{height:clamp(150px,42vw,210px);margin-bottom:0}
 body.lux .hero h1{font-size:clamp(30px,8.4vw,62px)!important;margin-top:2px}
@@ -521,7 +521,7 @@ body.wabar #bar{left:74px}
 body.wabar #waf{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
 @media(min-width:600px){body.wabar #bar{left:12px}[dir=rtl] body.wabar #bar{right:12px}}
 /* haut de page : la photo de grillade se voit davantage (plus appétissant) */
-body.lux .hero::before{background:radial-gradient(ellipse at 50% 38%,#04091422,#040914a0 75%),linear-gradient(180deg,#0409146e 0%,#06102d8c 50%,#040914e0 86%,#040914 100%),var(--herop,none) center 45%/cover}
+body.lux .hero::before{background:radial-gradient(ellipse at 50% 38%,#04091422,#040914a0 75%),linear-gradient(180deg,#0409146e 0%,#06102d8c 50%,#040914e0 86%,#040914 100%),var(--heroimg,var(--herop,none)) center 45%/cover}
 body.lux #bar #bc,body.lux #bar #bc span,body.lux #bar #bt{white-space:nowrap}
 body.wabar #bar{padding-left:14px}
 body.wabar #bar #bc{font-size:14px;gap:7px}
@@ -824,3 +824,15 @@ body.lux .nav .chip[data-k]:nth-child(4n)::after{animation-delay:3.9s!important}
 @keyframes hfChS{0%,62%{background-position:130% 0}88%,100%{background-position:-30% 0}}
 html.lite body.lux .nav .chip[data-k]::after{animation:none!important;opacity:0}
 @media (prefers-reduced-motion:reduce){body.lux .nav .chip[data-k]::after{animation:none!important;opacity:0}}
+
+/* ---------- Grande photo de l'en-tête : image nette faite pour l'en-tête (large sur ordinateur, haute sur téléphone) ---------- */
+body.lux{--heroimg:url('photos/entete-haut.webp')}
+@media (min-aspect-ratio:1/1){body.lux{--heroimg:url('photos/entete-large.webp')}}
+html.light body.lux{--heroimg:url('photos/entete-haut-clair.webp')}
+@media (min-aspect-ratio:1/1){html.light body.lux{--heroimg:url('photos/entete-large-clair.webp')}}
+/* voile plus léger : les plats se voient, le texte garde un fond discret pour rester lisible */
+body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#04091433,#04091400 60%),linear-gradient(180deg,#04091470 0%,#04091440 34%,#04091433 52%,#04091480 74%,#040914e6 92%,#040914 100%),var(--heroimg,var(--herop,none)) center 45%/cover}
+body.lux .hero p:not(:has(a,button)){background:#040914a6;border-radius:14px;padding:6px 12px;width:fit-content;max-width:92%;margin-left:auto;margin-right:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.lux .hero .pr span{background:#040914b3}
+html.lite body.lux .hero p:not(:has(a,button)){background:#040914cc}
+body.lux #grate{background:#040914b8}
