@@ -2203,8 +2203,10 @@ async function send() {
 
 /* ---- Confirmation + suivi de la commande côté client ---- */
 const STL = () => [T('Reçue'), T('En préparation'), T('Prête')];
+const hfoBad = o => !!o && (o.no == null || o.no === '' || String(o.no) === 'undefined' || !(o.t > 0));
 function trkDraw() {
-  const o = st('hfo');
+  let o = st('hfo');
+  if (hfoBad(o)) { st('hfo', null); o = null; }
   let p = $('#trk');
   if (!o) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('button'); p.id = 'trk'; p.type = 'button'; p.dataset.x = 'oco'; document.body.appendChild(p); }
@@ -2214,7 +2216,8 @@ function trkDraw() {
   if ($('#oc') && $('#oc').classList.contains('on')) ocDraw();
 }
 function ocDraw() {
-  const o = st('hfo');
+  let o = st('hfo');
+  if (hfoBad(o)) { st('hfo', null); o = null; }
   let el = $('#oc');
   if (!o) { if (el) el.classList.remove('on'); return; }
   if (!el) {
@@ -2243,6 +2246,7 @@ const trkDrawPill = () => { const oc = $('#oc'), on = oc && oc.classList.contain
 async function trkTick() {
   const o = st('hfo');
   if (!o) return;
+  if (hfoBad(o)) { st('hfo', null); trkDraw(); return; }
   if (Date.now() - o.t > 108e5 || (o.done && Date.now() - o.done > 6e5)) { st('hfo', null); trkDraw(); return; }
   if (o.done || !o.k || document.hidden || document.body.classList.contains('k') || document.body.classList.contains('f')) return;
   let r;
