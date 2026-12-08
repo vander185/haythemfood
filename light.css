@@ -238,6 +238,6 @@ html.light body.lux .hero .btn.cta::after{background:linear-gradient(100deg,tran
 /* ---------- retouches finales (après la partie générée) ---------- */
 html.light body.lux .chip[data-k]{background:linear-gradient(180deg,#fffaf0,#f1e4c3)!important;border:1px solid #d8bd72!important;color:#14213d!important;box-shadow:0 3px 10px #7a5a0c1f}
 html.light body.lux .chip[data-k].on{background:var(--btn-gold)!important;color:#1d1500!important;border-color:#c9a23f!important}
-html.light .chip.on::after{background:linear-gradient(100deg,transparent 32%,#ffffffaa 50%,transparent 68%)!important}
+html.light body.lux .nav .chip[data-k]::after{background-image:linear-gradient(105deg,transparent 40%,#ffffff66 47%,#ffffffee 50%,#ffffff66 53%,transparent 60%)!important}
 html.light body.lux .chip.cback{border:1px solid #c9a23f}
 html.light #carte .rib,html.light .bc .rib{background:var(--lx-btn);color:#1d1500}
