@@ -270,7 +270,7 @@ Deno.serve(async (req) => {
           const c = checkLines(l, m);
           if (c.bad) return out({ error: "price", item: c.bad }, 409);
           o.pv = c.unk && c.unk.length && o.src !== "borne" ? { u: c.unk.slice(0, 10) } : 1; // pv = 1 : prix vérifiés
-        } else o.pv = 0; // carte injoignable : la cuisine voit « Article inconnu » et vérifie
+        } else o.pv = 0; // carte injoignable : la cuisine voit « Prix non vérifié » et vérifie
       }
       const r = await api("payments", {
         method: "POST",
