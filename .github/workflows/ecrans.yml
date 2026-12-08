@@ -1,0 +1,23 @@
+# Refait automatiquement cuisine/index.html et file/index.html quand index.html change
+# (les deux écrans privés sont des copies d'index.html avec leur propre en-tête).
+name: Ecrans cuisine et file
+on:
+  push:
+    branches: [main]
+    paths: [index.html, outils/ecrans.py]
+permissions:
+  contents: write
+jobs:
+  ecrans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/ecrans.py
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898273+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Écrans cuisine et file refaits à partir d'index.html"
+            git push
+          fi

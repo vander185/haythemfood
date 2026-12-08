@@ -19,6 +19,12 @@ déjà déployée sur le projet Supabase « Haythemfood.com »).
 La commande n'arrive en cuisine que si Mollie confirme le paiement ; l'écran cuisine
 revérifie chaque paiement auprès de Mollie (« ✅ Payé en ligne » ou « ⚠ PAIEMENT NON CONFIRMÉ »).
 
+La fonction `mollie` compare chaque ligne au prix de la carte (DEFAULT_D d'`app.js` + réglages
+`site_config` de Firebase) : un paiement plus bas que la carte est refusé (erreur `price`, le site
+recharge alors la carte et prévient le client). Un article inconnu est marqué `pv` et la cuisine
+l'affiche « ⚠ Article inconnu ». L'écran cuisine signale aussi « ⚠ PRIX MODIFIÉ » sur toute commande
+(espèces comprises) dont un prix est plus bas que la carte.
+
 La commande est gardée dans Supabase (table `mollie_orders`) pendant le paiement. Dès que Mollie
 confirme, la fonction `mollie` l'envoie elle-même en cuisine (une seule fois), même si le client
 a fermé la page après avoir payé.
@@ -31,8 +37,25 @@ a fermé la page après avoir payé.
 
 Chaque écran est une appli à part (installable sur l'écran d'accueil / la TV).
 `cuisine/index.html` et `file/index.html` sont des copies d'`index.html` avec
-`window.HF_SCREEN` : si `index.html` change, refaire ces deux copies.
+`window.HF_SCREEN` : si `index.html` change, lancer `python3 outils/ecrans.py`
+(GitHub le fait aussi tout seul : `.github/workflows/ecrans.yml`).
 
 Icônes des applis : `icons/cuisine-*.png` (écran cuisine, fond bordeaux, toque) et
 `icons/file-*.png` (écran d'attente, fond vert, écran TV) ; reliées dans
 `cuisine/` et `file/` (manifest + index.html).
+
+## Verrou Firebase (règles)
+
+`firebase-rules.json` = les règles à coller dans Firebase → Realtime Database → Règles.
+- Réglages du site (`site_config`) : lisibles par tous, modifiables seulement avec le mot de passe Firebase.
+- Commandes (`orders`) : tout le monde peut en créer une, personne ne peut modifier ou effacer celle
+  d'un autre ; la liste complète n'est lisible qu'avec le mot de passe (requête `endAt` = mot de passe haché).
+- `board`, `q`, `pop` : utilisés par le site public, avec des contrôles de forme.
+- Avant d'installer : créer le mot de passe (logo + code → Sécurité & Sauvegarde → Verrou Firebase),
+  puis « Autoriser cet appareil » sur chaque écran cuisine. Bouton « Tester le verrou » pour vérifier.
+
+## Fausses commandes
+
+Une commande « à payer au comptoir » est limitée à 3 envois en 20 min par téléphone, et à
+`cashMax` € (120 € par défaut, réglable dans Options & paiements ; 0 = sans limite).
+Au-delà, le client doit payer en ligne ou appeler.

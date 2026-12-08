@@ -21,6 +21,74 @@ const CORS = {
 const out = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
+/* ---- Prix de la carte : un paiement ne peut pas être plus bas que la carte ----
+   La carte vient du site (DEFAULT_D dans app.js) et des réglages enregistrés dans Firebase (site_config) :
+   prix modifiés, plats ajoutés ou supprimés. Pour chaque plat on garde son prix le plus bas
+   (sous-choix compris) : les suppléments et boissons ne font qu'augmenter le prix. */
+const SITE = Deno.env.get("SITE_URL") || "https://haythemfood.com";
+const nrm = (s: unknown) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+let MENU: { t: number; m: Map<string, number> } | null = null;
+async function menuFloors(): Promise<Map<string, number> | null> {
+  if (MENU && Date.now() - MENU.t < 120000) return MENU.m;
+  try {
+    const [js, cf] = await Promise.all([
+      fetch(SITE + "/app.js?t=" + Date.now()).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+      fetch(FB + "/site_config.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    // deno-lint-ignore no-explicit-any
+    const CF: any = cf && typeof cf === "object" ? cf : {};
+    const dm = js.match(/const DEFAULT_D = `([\s\S]*?)`/);
+    const raw: string = (typeof CF.customD === "string" && CF.customD) || (dm ? dm[1] : "");
+    if (!raw) return MENU ? MENU.m : null;
+    const m = new Map<string, number>();
+    const add = (k: string, p: number) => { const x = nrm(k); if (x && isFinite(p)) m.set(x, Math.min(m.get(x) ?? Infinity, p)); };
+    raw.split("\n").filter(Boolean).forEach((ln, ci) => {
+      const [n, , pre, items] = ln.split("|");
+      if (items === undefined) return;
+      const cat = n.trim(), px = (pre || "").trim();
+      const one = (id: string, nm: string, p: number, basen: string) => {
+        let lo = p;
+        const v = CF.var && (CF.var[id] || CF.var[cat + "|" + basen]);
+        // deno-lint-ignore no-explicit-any
+        if (Array.isArray(v)) v.forEach((x: any) => { if (x && x.p !== "" && x.p != null && isFinite(+x.p)) lo = Math.min(lo, +x.p); });
+        if (/^softs/i.test(basen)) lo = Math.min(lo, 1); // Caprisun à 1 €
+        const full = px && !nm.toLowerCase().startsWith(px.toLowerCase()) ? px + " " + nm : nm;
+        add(full, lo); add(nm, lo);
+      };
+      items.split(";").filter(Boolean).forEach((t, j) => {
+        const mm = t.trim().match(/^(.*) (\d*\.?\d+)$/);
+        if (!mm) return;
+        const id = ci + "-" + j, ov = (CF.ov && CF.ov[id]) || {};
+        if (ov.del) return;
+        const nm = ov.n !== undefined && ov.n !== "" ? String(ov.n) : mm[1].trim();
+        const p = ov.p !== undefined && ov.p !== "" ? +ov.p : +mm[2];
+        one(id, nm, p, mm[1].trim());
+      });
+      const ad = CF.added && CF.added[cat];
+      // deno-lint-ignore no-explicit-any
+      if (Array.isArray(ad)) ad.forEach((a: any, aj: number) => { if (a && !a.del && a.n) one("add-" + ci + "-" + aj, String(a.n), +a.p, String(a.n)); });
+    });
+    if (m.size < 20) return MENU ? MENU.m : null; // carte illisible : on ne bloque pas les paiements
+    MENU = { t: Date.now(), m };
+    return m;
+  } catch (_) { return MENU ? MENU.m : null; }
+}
+/* Vérifie chaque ligne : { bad } = prix plus bas que la carte (paiement refusé), { unk } = noms absents de la carte */
+// deno-lint-ignore no-explicit-any
+function checkLines(l: any[], m: Map<string, number>) {
+  const unk: string[] = [];
+  for (const x of l) {
+    const paid = +x?.p, q = Math.max(1, Math.round(+x?.q) || 1);
+    if (!isFinite(paid) || paid < 0) return { bad: String(x?.n || "?").slice(0, 60) };
+    const n = nrm(x?.n), i = n.lastIndexOf(" · ");
+    let f = m.get(n);
+    if (f === undefined && i > 0) f = m.get(n.slice(0, i));
+    if (f === undefined) { unk.push(String(x?.n || "?").slice(0, 60)); continue; }
+    if (paid < f * q - 0.02) return { bad: String(x?.n || "?").slice(0, 60) };
+  }
+  return { unk };
+}
+
 /* Table mollie_orders (accès réservé à cette fonction) */
 const db = (q: string, init: RequestInit = {}) =>
   fetch(SB + "/rest/v1/mollie_orders" + q, {
@@ -196,6 +264,13 @@ Deno.serve(async (req) => {
         const sum = l.reduce((s: number, x: { p?: number }) => s + (+x.p || 0), 0);
         if (!l.length || l.length > 60 || Math.abs(sum - amount) > 0.02) return out({ error: "order" }, 400);
         if (JSON.stringify(o).length > 20000) return out({ error: "order" }, 400);
+        // prix comparés à la carte : un prix trafiqué (plus bas que la carte) est refusé
+        const m = await menuFloors();
+        if (m) {
+          const c = checkLines(l, m);
+          if (c.bad) return out({ error: "price", item: c.bad }, 409);
+          o.pv = c.unk && c.unk.length && o.src !== "borne" ? { u: c.unk.slice(0, 10) } : 1; // pv = 1 : prix vérifiés
+        } else o.pv = 0; // carte injoignable : la cuisine voit « Article inconnu » et vérifie
       }
       const r = await api("payments", {
         method: "POST",

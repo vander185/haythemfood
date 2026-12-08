@@ -1,0 +1,62 @@
+{
+  "rules": {
+    "secret": {
+      ".read": false,
+      ".write": "!data.exists() || (newData.parent().child('proof/t').val() === now && newData.parent().child('proof/k').val() === data.val())",
+      ".validate": "newData.isString() && newData.val().length === 64"
+    },
+    "proof": {
+      ".read": false,
+      ".write": true,
+      ".validate": "newData.child('t').val() === now && newData.child('k').isString() && newData.child('k').val().length <= 64"
+    },
+    "site_config": {
+      ".read": true,
+      ".write": "newData.parent().child('proof/t').val() === now && newData.parent().child('proof/k').val() === root.child('secret').val()"
+    },
+    "orders": {
+      ".read": "query.orderByPriority === true && query.endAt === root.child('secret').val()",
+      "$k": {
+        ".read": true,
+        ".write": "(!data.exists() && newData.exists()) || (newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val())",
+        ".validate": "newData.hasChildren(['no', 'l']) && !newData.child('l/60').exists()",
+        "nom": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "g": { ".validate": "newData.isString() && newData.val().length <= 600" },
+        "no": { ".validate": "newData.isString() || newData.isNumber()" }
+      }
+    },
+    "board": {
+      ".read": true,
+      "$k": {
+        ".write": "(!data.exists() && newData.exists() && root.child('orders').child($k).exists()) || (newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val())",
+        "nom": { ".validate": "newData.isString() && newData.val().length <= 60" }
+      }
+    },
+    "q": {
+      ".read": true,
+      "$day": {
+        ".write": "newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val()",
+        "$n": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "pop": {
+      ".read": true,
+      "$k": {
+        ".write": true,
+        ".validate": "$k.length <= 80 && newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + 40"
+      }
+    },
+    "hs": {
+      "$k": {
+        ".write": "$k === root.child('secret').val()"
+      }
+    },
+    "$autre": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

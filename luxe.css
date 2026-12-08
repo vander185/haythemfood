@@ -867,3 +867,24 @@ html.light body.lux #cbar span{color:#fde7b0!important}
 @keyframes hfCbDot{0%{box-shadow:0 0 0 3px #ff5a66,0 0 0 3px #ff5a6699,0 0 12px #ff8a92}100%{box-shadow:0 0 0 3px #ff5a66,0 0 0 12px #ff5a6600,0 0 12px #ff8a92}}
 html.lite body.lux #cbar::after{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){body.lux #cbar,body.lux #cbar::after,body.lux #cbar .dot{animation:none!important}}
+
+/* ---------- Petits téléphones (audit du 8 décembre) ---------- */
+/* noms de plats des « Incontournables » : 2 lignes au lieu d'être coupés (« Grillade maison (merguez, chaw… ») */
+.bcx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.22}
+/* 4 boutons de contact : libellés entiers sur les téléphones étroits (plus de « WHATSA… », « ITINÉRA… ») */
+@media(max-width:420px){
+  body.lux #ct-bar{gap:6px}
+  body.lux #ct-bar .lxa{padding-inline:2px;letter-spacing:.03em}
+  body.lux #ct-bar .lxa span{overflow:visible;text-overflow:clip;white-space:normal;text-align:center;line-height:1.1;overflow-wrap:normal}
+}
+/* titres des catégories (cartes fermées) : 2 lignes au lieu de « Platos combin… », « Frietjes & sna… » */
+#carte.accm>section.acc:not(.on) .acn b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.12}
+@media(max-width:370px){#carte.accm>section.acc:not(.on) .acn b{font-size:17px;letter-spacing:.02em}}
+/* bulle « mode clair / sombre » : plus étroite sur téléphone pour ne plus cacher le logo */
+@media(max-width:520px){
+  #thh{max-width:calc(50vw - 80px);padding:8px 26px 8px 9px;font-size:11.5px;line-height:1.22}
+  #thh .ti{display:none}
+  #thh .tx{width:20px;height:20px;right:4px}
+  [dir=rtl] #thh{padding:8px 10px 8px 28px}
+  [dir=rtl] #thh .tx{left:4px}
+}

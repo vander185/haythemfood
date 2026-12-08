@@ -23,12 +23,23 @@ body{font:600 15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:
 .lg{position:sticky;top:0;z-index:2;display:flex;gap:6px;justify-content:center;padding:10px 8px calc(8px);background:linear-gradient(180deg,#061029 70%,#06102900)}
 .lg button{font:800 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;border:1px solid #d4af3780;background:#0c1b3e;color:#f9e29c;cursor:pointer}
 .lg button.on{color:#1a1200;background:linear-gradient(180deg,#fff2b8,#f9e29c 30%,#d4af37 70%,#b8902a);border-color:transparent}
-.pages{max-width:900px;margin:0 auto;padding:4px 8px 96px;display:flex;flex-direction:column;gap:10px}
+.pages{max-width:900px;margin:0 auto;padding:4px 8px 10px;display:flex;flex-direction:column;gap:10px}
 .pages img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 28px #000a;background:#0c1b3e;aspect-ratio:1240/1754}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#06102900,#061029 40%)}
 .bar a{flex:1;max-width:260px;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 10px;border-radius:14px;color:#1a1200;background:linear-gradient(180deg,#fff2b8,#f9e29c 30%,#d4af37 70%,#b8902a);box-shadow:0 8px 20px #000a}
 .bar a.o{color:#f9e29c;background:#0c1b3e;border:1px solid #d4af3780}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* la carte en texte : lisible par Google et par les lecteurs d'écran, mise à jour avec les prix du site */
+.txt{max-width:900px;margin:6px auto 0;padding:0 8px 110px}
+.txt details{background:#0c1b3ecc;border:1px solid #d4af3766;border-radius:14px;padding:4px 14px}
+.txt summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:16px;list-style-position:inside}
+.txt section{padding:6px 0 10px;border-top:1px solid #d4af3733}
+.txt h2{font:800 16px/1.3 Georgia,serif;color:#f9e29c;margin:8px 0 6px}
+.txt ul{list-style:none;display:grid;gap:3px}
+.txt li{display:flex;justify-content:space-between;gap:12px;font-weight:500;color:#eef2fa}
+.txt li b{color:#f9e29c;white-space:nowrap}
+.txt p{font-weight:500;font-size:13px;color:#c9d2e3;padding:6px 0 10px}
+@media print{.txt{display:none}}
 @media print{.bar,.lg{display:none}.pages{padding:0;gap:0}.pages img{border-radius:0;box-shadow:none;page-break-after:always}}
 </style>
 </head>
@@ -42,6 +53,27 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   <img src="p-4.webp?v=4" alt="La carte Haythem Food, page 4" width="1240" height="1754" loading="lazy">
   <img src="p-5.webp?v=4" alt="La carte Haythem Food, page 5" width="1240" height="1754" loading="lazy">
 </div>
+<div class="txt" id="txt"><details><summary id="txs">📋 La carte en texte, avec les prix</summary>
+<div id="txl" data-d="Dürüms|🌯|Dürüm|Chawarma 7.5;Kefta 7.5;Hamburger 7;Poulet 7.5;Poulet pané 8;Merguez 7.5;Falafels 7.5;Foie 8;Viande 8.5;Poisson 9.5;Dinde 7.5;Tenders 8;Mixte 9.5&#10;Sandwichs|🥖|Sandwich|Chawarma 7.5;Kefta 7.5;Hamburger 7;Poulet 7.5;Poulet pané 8;Merguez 7.5;Falafels 7.5;Foie 8;Viande 8.5;Poisson 9.5;Dinde 7.5;Tenders 8;Mixte 9.5&#10;Panini|🥪|Panini|Kefta 8;Poulet 8;Merguez 8;Tenders 8.5;Falafels 8;Fish 8;Pita 8;Dinde 8;Viande 8.5;Mixte 8.5&#10;Tacos|🌮|Tacos|Kefta 9.5;Poulet 9.5;Tenders 9.5;Falafels 9.5;Dinde 9.5;Viande 9.5;Mixte 10&#10;Kapsalon|🥗|Kapsalon|Poulet 9.5;Falafels 9.5;Tenders 9.5;Viande 10;Hamburger 9;Dinde 9.5;Merguez 9.5;Mixte 10;Foie 9.5;Poisson 10.5&#10;Menus|🍽️|Menu|Bicky 8.5;Pita 9;Poulet 9;Tenders 9.5;Dinde 9;Merguez 9;Viande 10;Mixte 10;Hamburger 8.5;Menu enfant 8&#10;Bicky|🍔|Bicky|Hamburger 5;Kefta 5.5;Fish 5.5&#10;Assiettes|🍛|Assiette|Poulet 14;Merguez 14;Falafels 16;Fish 16;Poulet pané 16;Meze maison 18;Hamburger 12;Kefta 14;Brochettes 15.5;Foie 15;Grillade maison 18;Viande 16;Mixte 16&#10;Grillades|🍖||Grillade (chawarma, poulet) 15.5;Grillade maison (merguez, chawarma, poulet) 17;Grillade du chef (kefta, chawarma, brochettes) 17.5;Grillade pacha (kefta, chawarma, poulet, brochettes) 17.5&#10;Salades|🥬|Salade|Caprice 6;Mixte 6.5;Maison 6.5;Poulet 9.5;Viande au choix 9.5&#10;Spécialités|🍲||Tajine kefta 10.5;Tajine poulet légumes 11.5;Tajine poulet citron olives 13;Tajine agneau pruneaux 14;Couscous viande au choix 11.5&#10;Frites &amp; plus|🍟||Frites petite 3.5;Frites moyenne 4;Frites grande 4.5;Ailes de poulet 4.5;Brochettes viande 6;Poulycroc 3;Boulettes 3;Fricadelles 3&#10;Sauces|🥫|Sauce|Mayonnaise .75;Ketchup .75;Andalouse .75;Algérienne .75;Samouraï .75;Blanche .75;Harissa .75;Américaine .75;Brazil .75;Bicky .75;Mammouth .75;Tartare .75;Cocktail .75;Curry ketchup .75;Sauce à l’ail .75;Barbecue .75;Moutarde .75;Piquante .75;Pili-pili .75;Sweet chili .75;Pita .75&#10;Suppléments|➕|Supplément|Feta 1;Kefta 3.5;Merguez 3.5;Extra sauce .75;Cheddar 1;Poulet 3.5;Côte d’agneau 5&#10;Boissons|🥤||Thé à la menthe 1 pers. 2.5;Thé à la menthe 2 pers. 4.5;Thé à la menthe 5 pers. 8;Café noir 2.5;Café au lait 3;Red Bull 3;Freez 3;Softs 0,33 L 2;Caprisun 1&#10;Desserts|🍰||Dame blanche 3.5;Pâtisserie marocaine 3.5;Tiramisu maison 3.5">
+<section><h2>🌯 Dürüms</h2><ul><li><span>Dürüm Chawarma</span><b>7,50 €</b></li><li><span>Dürüm Kefta</span><b>7,50 €</b></li><li><span>Dürüm Hamburger</span><b>7,00 €</b></li><li><span>Dürüm Poulet</span><b>7,50 €</b></li><li><span>Dürüm Poulet pané</span><b>8,00 €</b></li><li><span>Dürüm Merguez</span><b>7,50 €</b></li><li><span>Dürüm Falafels</span><b>7,50 €</b></li><li><span>Dürüm Foie</span><b>8,00 €</b></li><li><span>Dürüm Viande</span><b>8,50 €</b></li><li><span>Dürüm Poisson</span><b>9,50 €</b></li><li><span>Dürüm Dinde</span><b>7,50 €</b></li><li><span>Dürüm Tenders</span><b>8,00 €</b></li><li><span>Dürüm Mixte</span><b>9,50 €</b></li></ul></section>
+<section><h2>🥖 Sandwichs</h2><ul><li><span>Sandwich Chawarma</span><b>7,50 €</b></li><li><span>Sandwich Kefta</span><b>7,50 €</b></li><li><span>Sandwich Hamburger</span><b>7,00 €</b></li><li><span>Sandwich Poulet</span><b>7,50 €</b></li><li><span>Sandwich Poulet pané</span><b>8,00 €</b></li><li><span>Sandwich Merguez</span><b>7,50 €</b></li><li><span>Sandwich Falafels</span><b>7,50 €</b></li><li><span>Sandwich Foie</span><b>8,00 €</b></li><li><span>Sandwich Viande</span><b>8,50 €</b></li><li><span>Sandwich Poisson</span><b>9,50 €</b></li><li><span>Sandwich Dinde</span><b>7,50 €</b></li><li><span>Sandwich Tenders</span><b>8,00 €</b></li><li><span>Sandwich Mixte</span><b>9,50 €</b></li></ul></section>
+<section><h2>🥪 Panini</h2><ul><li><span>Panini Kefta</span><b>8,00 €</b></li><li><span>Panini Poulet</span><b>8,00 €</b></li><li><span>Panini Merguez</span><b>8,00 €</b></li><li><span>Panini Tenders</span><b>8,50 €</b></li><li><span>Panini Falafels</span><b>8,00 €</b></li><li><span>Panini Fish</span><b>8,00 €</b></li><li><span>Panini Pita</span><b>8,00 €</b></li><li><span>Panini Dinde</span><b>8,00 €</b></li><li><span>Panini Viande</span><b>8,50 €</b></li><li><span>Panini Mixte</span><b>8,50 €</b></li></ul></section>
+<section><h2>🌮 Tacos</h2><ul><li><span>Tacos Kefta</span><b>9,50 €</b></li><li><span>Tacos Poulet</span><b>9,50 €</b></li><li><span>Tacos Tenders</span><b>9,50 €</b></li><li><span>Tacos Falafels</span><b>9,50 €</b></li><li><span>Tacos Dinde</span><b>9,50 €</b></li><li><span>Tacos Viande</span><b>9,50 €</b></li><li><span>Tacos Mixte</span><b>10,00 €</b></li></ul></section>
+<section><h2>🥗 Kapsalon</h2><ul><li><span>Kapsalon Poulet</span><b>9,50 €</b></li><li><span>Kapsalon Falafels</span><b>9,50 €</b></li><li><span>Kapsalon Tenders</span><b>9,50 €</b></li><li><span>Kapsalon Viande</span><b>10,00 €</b></li><li><span>Kapsalon Hamburger</span><b>9,00 €</b></li><li><span>Kapsalon Dinde</span><b>9,50 €</b></li><li><span>Kapsalon Merguez</span><b>9,50 €</b></li><li><span>Kapsalon Mixte</span><b>10,00 €</b></li><li><span>Kapsalon Foie</span><b>9,50 €</b></li><li><span>Kapsalon Poisson</span><b>10,50 €</b></li></ul></section>
+<section><h2>🍽️ Menus</h2><ul><li><span>Menu Bicky</span><b>8,50 €</b></li><li><span>Menu Pita</span><b>9,00 €</b></li><li><span>Menu Poulet</span><b>9,00 €</b></li><li><span>Menu Tenders</span><b>9,50 €</b></li><li><span>Menu Dinde</span><b>9,00 €</b></li><li><span>Menu Merguez</span><b>9,00 €</b></li><li><span>Menu Viande</span><b>10,00 €</b></li><li><span>Menu Mixte</span><b>10,00 €</b></li><li><span>Menu Hamburger</span><b>8,50 €</b></li><li><span>Menu enfant</span><b>8,00 €</b></li></ul></section>
+<section><h2>🍔 Bicky</h2><ul><li><span>Bicky Hamburger</span><b>5,00 €</b></li><li><span>Bicky Kefta</span><b>5,50 €</b></li><li><span>Bicky Fish</span><b>5,50 €</b></li></ul></section>
+<section><h2>🍛 Assiettes</h2><ul><li><span>Assiette Poulet</span><b>14,00 €</b></li><li><span>Assiette Merguez</span><b>14,00 €</b></li><li><span>Assiette Falafels</span><b>16,00 €</b></li><li><span>Assiette Fish</span><b>16,00 €</b></li><li><span>Assiette Poulet pané</span><b>16,00 €</b></li><li><span>Assiette Meze maison</span><b>18,00 €</b></li><li><span>Assiette Hamburger</span><b>12,00 €</b></li><li><span>Assiette Kefta</span><b>14,00 €</b></li><li><span>Assiette Brochettes</span><b>15,50 €</b></li><li><span>Assiette Foie</span><b>15,00 €</b></li><li><span>Assiette Grillade maison</span><b>18,00 €</b></li><li><span>Assiette Viande</span><b>16,00 €</b></li><li><span>Assiette Mixte</span><b>16,00 €</b></li></ul></section>
+<section><h2>🍖 Grillades</h2><ul><li><span>Grillade (chawarma, poulet)</span><b>15,50 €</b></li><li><span>Grillade maison (merguez, chawarma, poulet)</span><b>17,00 €</b></li><li><span>Grillade du chef (kefta, chawarma, brochettes)</span><b>17,50 €</b></li><li><span>Grillade pacha (kefta, chawarma, poulet, brochettes)</span><b>17,50 €</b></li></ul></section>
+<section><h2>🥬 Salades</h2><ul><li><span>Salade Caprice</span><b>6,00 €</b></li><li><span>Salade Mixte</span><b>6,50 €</b></li><li><span>Salade Maison</span><b>6,50 €</b></li><li><span>Salade Poulet</span><b>9,50 €</b></li><li><span>Salade Viande au choix</span><b>9,50 €</b></li></ul></section>
+<section><h2>🍲 Spécialités</h2><ul><li><span>Tajine kefta</span><b>10,50 €</b></li><li><span>Tajine poulet légumes</span><b>11,50 €</b></li><li><span>Tajine poulet citron olives</span><b>13,00 €</b></li><li><span>Tajine agneau pruneaux</span><b>14,00 €</b></li><li><span>Couscous viande au choix</span><b>11,50 €</b></li></ul></section>
+<section><h2>🍟 Frites &amp; plus</h2><ul><li><span>Frites petite</span><b>3,50 €</b></li><li><span>Frites moyenne</span><b>4,00 €</b></li><li><span>Frites grande</span><b>4,50 €</b></li><li><span>Ailes de poulet</span><b>4,50 €</b></li><li><span>Brochettes viande</span><b>6,00 €</b></li><li><span>Poulycroc</span><b>3,00 €</b></li><li><span>Boulettes</span><b>3,00 €</b></li><li><span>Fricadelles</span><b>3,00 €</b></li></ul></section>
+<section><h2>🥫 Sauces</h2><ul><li><span>Sauce Mayonnaise</span><b>0,75 €</b></li><li><span>Sauce Ketchup</span><b>0,75 €</b></li><li><span>Sauce Andalouse</span><b>0,75 €</b></li><li><span>Sauce Algérienne</span><b>0,75 €</b></li><li><span>Sauce Samouraï</span><b>0,75 €</b></li><li><span>Sauce Blanche</span><b>0,75 €</b></li><li><span>Sauce Harissa</span><b>0,75 €</b></li><li><span>Sauce Américaine</span><b>0,75 €</b></li><li><span>Sauce Brazil</span><b>0,75 €</b></li><li><span>Sauce Bicky</span><b>0,75 €</b></li><li><span>Sauce Mammouth</span><b>0,75 €</b></li><li><span>Sauce Tartare</span><b>0,75 €</b></li><li><span>Sauce Cocktail</span><b>0,75 €</b></li><li><span>Sauce Curry ketchup</span><b>0,75 €</b></li><li><span>Sauce à l’ail</span><b>0,75 €</b></li><li><span>Sauce Barbecue</span><b>0,75 €</b></li><li><span>Sauce Moutarde</span><b>0,75 €</b></li><li><span>Sauce Piquante</span><b>0,75 €</b></li><li><span>Sauce Pili-pili</span><b>0,75 €</b></li><li><span>Sauce Sweet chili</span><b>0,75 €</b></li><li><span>Sauce Pita</span><b>0,75 €</b></li></ul></section>
+<section><h2>➕ Suppléments</h2><ul><li><span>Supplément Feta</span><b>1,00 €</b></li><li><span>Supplément Kefta</span><b>3,50 €</b></li><li><span>Supplément Merguez</span><b>3,50 €</b></li><li><span>Supplément Extra sauce</span><b>0,75 €</b></li><li><span>Supplément Cheddar</span><b>1,00 €</b></li><li><span>Supplément Poulet</span><b>3,50 €</b></li><li><span>Supplément Côte d’agneau</span><b>5,00 €</b></li></ul></section>
+<section><h2>🥤 Boissons</h2><ul><li><span>Thé à la menthe 1 pers.</span><b>2,50 €</b></li><li><span>Thé à la menthe 2 pers.</span><b>4,50 €</b></li><li><span>Thé à la menthe 5 pers.</span><b>8,00 €</b></li><li><span>Café noir</span><b>2,50 €</b></li><li><span>Café au lait</span><b>3,00 €</b></li><li><span>Red Bull</span><b>3,00 €</b></li><li><span>Freez</span><b>3,00 €</b></li><li><span>Softs 0,33 L</span><b>2,00 €</b></li><li><span>Caprisun</span><b>1,00 €</b></li></ul></section>
+<section><h2>🍰 Desserts</h2><ul><li><span>Dame blanche</span><b>3,50 €</b></li><li><span>Pâtisserie marocaine</span><b>3,50 €</b></li><li><span>Tiramisu maison</span><b>3,50 €</b></li></ul></section>
+</div>
+<p id="txn">Prix en euros, TVA comprise. Cuisine halal, faite minute. 25A Chaussée d’Anvers, 1000 Bruxelles.</p>
+</details></div>
 <div class="bar">
   <a class="o" id="pdf" href="../carte.pdf?v=4" download="Carte-Haythem-Food.pdf">⬇ PDF</a>
   <a id="go" href="../">🛒 Commander</a>
@@ -51,11 +83,11 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 (function () {
   var V = '4', L = ['fr', 'nl', 'en', 'es', 'ar'];
   var T = {
-    fr: { b: 'FR', t: 'La carte · Haythem Food · Snack halal Bruxelles', a: 'La carte Haythem Food, page ', o: '🛒 Commander', h: 'Haythem Food · La carte' },
-    nl: { b: 'NL', t: 'De kaart · Haythem Food · Halal snackbar Brussel', a: 'De kaart van Haythem Food, pagina ', o: '🛒 Bestellen', h: 'Haythem Food · De kaart' },
-    en: { b: 'EN', t: 'Menu · Haythem Food · Halal snack bar Brussels', a: 'Haythem Food menu, page ', o: '🛒 Order', h: 'Haythem Food · Menu' },
-    es: { b: 'ES', t: 'La carta · Haythem Food · Snack halal Bruselas', a: 'La carta de Haythem Food, página ', o: '🛒 Pedir', h: 'Haythem Food · La carta' },
-    ar: { b: 'عربي', t: 'قائمة الطعام · هيثم فود · مطعم حلال في بروكسل', a: 'قائمة طعام هيثم فود، صفحة ', o: '🛒 اطلب الآن', h: 'هيثم فود · قائمة الطعام' }
+    fr: { b: 'FR', t: 'La carte · Haythem Food · Snack halal Bruxelles', a: 'La carte Haythem Food, page ', o: '🛒 Commander', h: 'Haythem Food · La carte', x: '📋 La carte en texte, avec les prix' },
+    nl: { b: 'NL', t: 'De kaart · Haythem Food · Halal snackbar Brussel', a: 'De kaart van Haythem Food, pagina ', o: '🛒 Bestellen', h: 'Haythem Food · De kaart', x: '📋 De kaart in tekst, met prijzen' },
+    en: { b: 'EN', t: 'Menu · Haythem Food · Halal snack bar Brussels', a: 'Haythem Food menu, page ', o: '🛒 Order', h: 'Haythem Food · Menu', x: '📋 Text menu with prices' },
+    es: { b: 'ES', t: 'La carta · Haythem Food · Snack halal Bruselas', a: 'La carta de Haythem Food, página ', o: '🛒 Pedir', h: 'Haythem Food · La carta', x: '📋 La carta en texto, con precios' },
+    ar: { b: 'عربي', t: 'قائمة الطعام · هيثم فود · مطعم حلال في بروكسل', a: 'قائمة طعام هيثم فود، صفحة ', o: '🛒 اطلب الآن', h: 'هيثم فود · قائمة الطعام', x: '📋 القائمة نصاً مع الأسعار' }
   };
   function pick() {
     try { var q = new URLSearchParams(location.search).get('lang'); if (L.indexOf(q) > -1) return q; } catch (e) {}
@@ -68,6 +100,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     document.documentElement.lang = l;
     document.title = t.t;
     document.querySelector('h1').textContent = t.h;
+    var xs = document.getElementById('txs'); if (xs && t.x) xs.textContent = t.x;
     var im = document.querySelectorAll('#pages img');
     for (var i = 0; i < im.length; i++) { im[i].src = dir + 'p-' + (i + 1) + '.webp?v=' + V; im[i].alt = t.a + (i + 1); }
     var p = document.getElementById('pdf');
@@ -88,6 +121,38 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     box.appendChild(b);
   });
   show(pick(), false);
+})();
+</script>
+<script>
+/* Carte en texte : les prix et plats modifiés dans les réglages du site (Firebase) remplacent ceux écrits ici */
+(function () {
+  var DB = 'https://haythemfood-2f2e9-default-rtdb.europe-west1.firebasedatabase.app';
+  try { var c = JSON.parse(localStorage.getItem('hfc') || 'null'); if (c && c.cfg && /^https:\/\//.test(c.cfg.DB || '')) DB = c.cfg.DB.replace(/\/$/, ''); } catch (e) {}
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var eur = function (p) { return (+p).toFixed(2).replace('.', ',') + ' €'; };
+  fetch(DB + '/site_config.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (CF) {
+    if (!CF || typeof CF !== 'object') return;
+    var raw = typeof CF.customD === 'string' && CF.customD ? CF.customD : null;
+    if (!raw && !CF.ov && !CF.added && !CF.cat) return;
+    raw = raw || document.getElementById('txl').getAttribute('data-d');
+    if (!raw) return;
+    var out = [];
+    raw.split('\n').forEach(function (ln, ci) {
+      var a = ln.split('|'); if (a[3] === undefined) return;
+      var n = a[0].trim(), e = (a[1] || '').trim(), pre = (a[2] || '').trim(), co = (CF.cat && CF.cat[ci]) || {};
+      if (co.hide) return;
+      var li = [];
+      var add = function (nm, p) { var full = pre && nm.toLowerCase().indexOf(pre.toLowerCase()) !== 0 ? pre + ' ' + nm : nm; if (isFinite(p)) li.push('<li><span>' + esc(full) + '</span><b>' + eur(p) + '</b></li>'); };
+      a[3].split(';').forEach(function (t, j) {
+        var m = t.trim().match(/^(.*) (\d*\.?\d+)$/); if (!m) return;
+        var ov = (CF.ov && CF.ov[ci + '-' + j]) || {}; if (ov.del) return;
+        add(ov.n !== undefined && ov.n !== '' ? String(ov.n) : m[1].trim(), ov.p !== undefined && ov.p !== '' ? +ov.p : +m[2]);
+      });
+      ((CF.added && CF.added[n]) || []).forEach(function (x) { if (x && !x.del && x.n) add(String(x.n), +x.p); });
+      if (li.length) out.push('<section><h2>' + esc((co.e || e) + ' ' + (co.l || n)) + '</h2><ul>' + li.join('') + '</ul></section>');
+    });
+    if (out.length > 3) document.getElementById('txl').innerHTML = out.join('');
+  }).catch(function () {});
 })();
 </script>
 </body>

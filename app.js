@@ -53,6 +53,9 @@ const TR = {
     "Préparation de votre commande…": "Uw bestelling wordt voorbereid…",
     "Envoi…": "Verzenden…",
     "Payé en ligne": "Online betaald",
+    "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "De prijzen zijn bijgewerkt: controleer je mandje en betaal opnieuw.",
+    "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Er zijn net meerdere bestellingen vanaf deze telefoon verstuurd. Voor een nieuwe bestelling: betaal online of bel ons.",
+    "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "Voor een bestelling van dit bedrag: betaal online of bel ons.",
     "avec la boisson déjà choisie": "met het al gekozen drankje",
     "Vous économisez": "Je bespaart",
     "Paiement reçu : votre numéro s’affiche sur la borne.": "Betaling ontvangen: je nummer verschijnt op de zuil.",
@@ -151,6 +154,9 @@ const TR = {
     "Préparation de votre commande…": "Preparing your order…",
     "Envoi…": "Sending…",
     "Payé en ligne": "Paid online",
+    "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "Prices have been updated: please check your basket and pay again.",
+    "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Several orders were just sent from this phone. For a new order, please pay online or call us.",
+    "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "For an order of this amount, please pay online or call us.",
     "avec la boisson déjà choisie": "with the drink you already chose",
     "Vous économisez": "You save",
     "Paiement reçu : votre numéro s’affiche sur la borne.": "Payment received: your number is shown on the kiosk.",
@@ -366,6 +372,9 @@ const TR = {
     "Préparation de votre commande…": "Preparando su pedido…",
     "Envoi…": "Enviando…",
     "Payé en ligne": "Pagado en línea",
+    "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "Los precios se han actualizado: revisa tu cesta y vuelve a pagar.",
+    "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Se acaban de enviar varios pedidos desde este teléfono. Para un nuevo pedido, paga en línea o llámanos.",
+    "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "Para un pedido de este importe, paga en línea o llámanos.",
     "avec la boisson déjà choisie": "con la bebida ya elegida",
     "Vous économisez": "Ahorras",
     "Paiement reçu : votre numéro s’affiche sur la borne.": "Pago recibido: tu número aparece en el quiosco.",
@@ -540,6 +549,9 @@ const TR = {
     "Préparation de votre commande…": "جارٍ تجهيز طلبك…",
     "Envoi…": "جارٍ الإرسال…",
     "Payé en ligne": "مدفوع عبر الإنترنت",
+    "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "تم تحديث الأسعار: يرجى مراجعة السلة ثم الدفع من جديد.",
+    "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "تم إرسال عدة طلبات من هذا الهاتف للتو. لطلب جديد، ادفع عبر الإنترنت أو اتصل بنا.",
+    "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "لطلب بهذا المبلغ، يرجى الدفع عبر الإنترنت أو الاتصال بنا.",
     "avec la boisson déjà choisie": "مع المشروب الذي اخترته",
     "Vous économisez": "توفّر",
     "Paiement reçu : votre numéro s’affiche sur la borne.": "تم استلام الدفع: رقمك يظهر على الجهاز.",
@@ -646,6 +658,8 @@ const DEFAULT_CFG = {
   bankName: '',
   bankNote: 'Communication : votre prénom + le numéro de commande',
   molOn: '1',
+  /* commande payée au comptoir : montant maximum (au-delà, paiement en ligne ou appel) ; 0 = pas de limite */
+  cashMax: 120,
   molName: 'Payer en ligne',
   molInfo: 'Bancontact, carte bancaire, Apple Pay, Google Pay ou virement instantané. Paiement 100 % sécurisé : votre commande part en cuisine dès que le paiement est accepté.',
   molFn: 'https://nfdcrufjjqltibqvyprz.supabase.co/functions/v1/mollie'
@@ -930,9 +944,9 @@ const epc = (amount, comm) => {
 };
 
 const $ = s => document.querySelector(s);
-const eur = n => { const v = (+n).toFixed(2).replace('.', ',') + ' €'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
+const eur = n => { const v = (+n).toFixed(2).replace('.', ',') + '\u00a0€'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
 /* « +1,50 € » : le signe reste collé au montant, aussi en arabe */
-const eurP = n => { const v = '+' + (+n).toFixed(2).replace('.', ',') + ' €'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
+const eurP = n => { const v = '+' + (+n).toFixed(2).replace('.', ',') + '\u00a0€'; return lang === 'ar' ? '\u2066' + v + '\u2069' : v; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cssu = u => String(u || '').replace(/["'()\\]/g, c => '%' + c.charCodeAt(0).toString(16));
 const fk = s => String(s).replace(/[.#$\/\[\]]/g, '_');
@@ -1244,13 +1258,13 @@ const dscT = l => {
     l.nt && k('Remarque') + l.nt
   ].filter(Boolean);
 };
-const toast = m => {
+const toast = (m, ms) => {
   const t = $('#ts');
   if (!t) return;
   t.textContent = m;
   t.style.display = 'block';
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => t.style.display = 'none', 2400);
+  toast.t = setTimeout(() => t.style.display = 'none', ms || 2400);
 };
 
 /* ---- Application visuelle de tous les réglages du site ---- */
@@ -1872,7 +1886,7 @@ async function noClean() {
     const all = await (await fetch(DB + '/q.json?shallow=true')).json();
     const keep = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
     for (const d of Object.keys(all || {})) {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < keep) await fetch(DB + '/q/' + d + '.json', { method: 'DELETE' });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < keep && WK()) await rootPatch({ ['q/' + d]: null, proof: proof(WK()) });
     }
   } catch (e) {}
 }
@@ -2012,6 +2026,15 @@ function needNom() {
   return false;
 }
 const orderGo = () => isMol() ? payGo() : send();
+const SENT_WIN = 20 * 60e3, SENT_MAX = 3;
+const sentList = () => (st('hfsent') || []).filter(t => Date.now() - t < SENT_WIN);
+const sentMark = () => { const a = sentList(); a.push(Date.now()); st('hfsent', a); };
+function cashLimit() {
+  if (sentList().length >= SENT_MAX) return 'Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.';
+  const mx = +getCfg('cashMax') || 0;
+  if (mx > 0 && tot() > mx) return 'Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.';
+  return '';
+}
 async function payGo() {
   if (!L.length || payGo.b) return;
   payGo.b = 1;
@@ -2027,6 +2050,13 @@ async function payGo() {
          même si le client ferme la page après avoir payé */
       body: JSON.stringify({ amount: keep.a, desc: getCfg('title') + (nom ? ' · ' + nom : ''), ret, o: toOrder(0, 0), nc: noCfg(), day: bday() }) });
     const j = await r.json();
+    if (j && j.error === 'price') {
+      payGo.b = 0;
+      await Store.loadConfig();
+      toast('🔄 ' + T('Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.'), 6000);
+      draw();
+      return;
+    }
     if (!r.ok || !j.url) throw j.error || 1;
     keep.id = j.id;
     st('hfpay', keep);
@@ -2084,6 +2114,27 @@ if (/[?&]borne=1/.test(location.search)) setTimeout(() => {
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
   toast('✅ ' + T('Paiement reçu : votre numéro s’affiche sur la borne.'));
 }, 900);
+/* Cuisine : chaque ligne est comparée au prix de la carte. Un article payé (ou à payer) moins cher que la carte
+   veut dire que le client a trafiqué les prix : badge rouge. Un article inconnu (nom changé) : badge orange.
+   (Les commandes de la borne gardent leurs propres noms : seuls les prix trop bas y sont signalés.) */
+function kFloors() {
+  const m = new Map(), add = (k, p) => { k = norm(k).replace(/\s+/g, ' ').trim(); if (k && isFinite(p)) m.set(k, Math.min(m.has(k) ? m.get(k) : Infinity, p)); };
+  Object.values(I).forEach(it => { let lo = +it.p; vrs(it).forEach(v => { const p = vprice(it, v); if (isFinite(p)) lo = Math.min(lo, p); }); add(full(it), lo); add(it.n, lo); });
+  return m;
+}
+function kPrice(o) {
+  const m = kFloors(); let low = 0, unk = 0;
+  (o.l || []).forEach(l => {
+    const n = norm(l.n || '').replace(/\s+/g, ' ').trim(), i = n.lastIndexOf(' · ');
+    let f = m.get(n); if (f === undefined && i > 0) f = m.get(n.slice(0, i));
+    if (f === undefined) { unk++; return; }
+    if ((+l.p || 0) < f * Math.max(1, +l.q || 1) - 0.02) low++;
+  });
+  if (low) return `<span class="km" style="background:#e5484d" title="Un ou plusieurs prix sont plus bas que la carte">⚠ ${esc('PRIX MODIFIÉ')}</span>`;
+  if (o.pv === 0) return `<span class="km" style="background:#c2410c" title="La carte n’a pas pu être vérifiée au moment du paiement">⚠ ${esc('Prix non vérifié')}</span>`;
+  if ((o.pv !== undefined && o.pv !== 1) || (unk && o.src !== 'borne')) return `<span class="km" style="background:#c2410c" title="Article absent de la carte : vérifiez le prix">⚠ ${esc('Article inconnu')}</span>`;
+  return '';
+}
 /* Cuisine : chaque paiement en ligne est revérifié auprès de Mollie (montant compris) */
 const KPAY = {};
 function kPaid(o) {
@@ -2169,6 +2220,12 @@ setTimeout(opnLive, 1200);
 async function send() {
   if (!L.length || send.b) return;
   if (!PAID && !openNow().open) { toast('🔴 ' + T('Nous sommes fermés')); draw(); return; }
+  /* anti fausses commandes : une commande « à payer au comptoir » n'a rien coûté au client.
+     Au-delà de 3 envois en 20 min depuis le même téléphone, ou d'un gros montant, on demande de payer en ligne ou d'appeler. */
+  if (!PAID) {
+    const lim = cashLimit();
+    if (lim) { toast('✋ ' + T(lim), 6000); return; }
+  }
   send.b = 1;
   const paid = !!PAID;
   /* La fenêtre WhatsApp est ouverte tout de suite, pendant que le clic du client
@@ -2189,7 +2246,7 @@ async function send() {
   const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(txt);
   if (!paid) try { if (w && !w.closed) w.location.href = wa; else window.open(wa, '_blank'); } catch (e) {}
   let k = '';
-  try { k = (await Store.push(o)) || ''; if (window.hfPopBump) hfPopBump(o.l); } catch (e) { const p = st('hfp') || []; p.push(o); st('hfp', p); toast(T('Réseau faible : nouvel essai automatique')); }
+  try { k = (await Store.push(o)) || ''; if (window.hfPopBump) hfPopBump(o.l); if (!paid) sentMark(); } catch (e) { const p = st('hfp') || []; p.push(o); st('hfp', p); toast(T('Réseau faible : nouvel essai automatique')); }
   /* après un paiement en ligne, le navigateur bloque l'ouverture automatique de WhatsApp :
      la commande est déjà en cuisine, un bouton WhatsApp est proposé dans la confirmation */
   if (paid) { try { if (!window.open(wa, '_blank')) throw 0; } catch (e) {} }
@@ -2606,7 +2663,7 @@ function kdraw(force) {
     $('#n' + s).textContent = a.length;
     $('#k' + s).innerHTML = a.length ? a.map(o => {
       const m = mins(o), cl = ['', 'prep', 'rdy'][s];
-      return `<div class="kd ${cl} ${s < 2 && m >= 20 ? 'late' : s < 2 && m >= 10 ? 'warn' : ''}"><div class="kh"><span class="kn">${esc(String(o.no))}</span>${o.src === 'borne' ? '<span class="km" style="background:#0e7490">🖥️ Borne</span>' : ''}${o.off ? `<span class="km" style="background:#e5484d" title="Numéro donné hors ligne : à vérifier">📵 ${esc('hors ligne')}</span>` : ''}<span class="km ${o.mode === 'À emporter' ? 'em' : ''}">${esc(o.mode || 'Sur place')}</span>${o.pd ? kPaid(o) : o.pay ? `<span class="km" style="background:#1f9d55">💳 ${esc(o.pay)}</span>` : ''}${o.w ? `<span class="km" style="background:#7a4fd0">🕒 ${esc(o.w)}</span>` : ''}<time>${m} min</time></div>${o.nom ? `<div style="color:var(--mu)">${esc(o.nom)}</div>` : ''}${(o.l || []).map(l => `<div class="kli"><b>${esc(String(l.q))}×</b><div>${esc(l.n)}${l.d && l.d.length ? `<em>${esc(l.d.join(' · '))}</em>` : ''}</div></div>`).join('')}${o.g ? `<div class="kli"><b>📝</b><div>${esc(o.g)}</div></div>` : ''}<div class="ka"><button class="btn g kbk" title="Imprimer le ticket" aria-label="Imprimer le ticket" onclick="kprint('${o.k}')">🖨</button>${s < 2 ? `<button class="btn g kbk kx" title="Annuler la commande" aria-label="Annuler la commande" onclick="kcancel('${o.k}')">✕</button>` : ''}${s ? `<button class="btn g kbk" title="Revenir à l’étape précédente" aria-label="Revenir à l’étape précédente" onclick="mv('${o.k}',${s - 1},this)">↩</button>` : ''}<button class="btn" onclick="mv('${o.k}',${s + 1},this)">${['Lancer ▶', 'Prête ✔', 'Servie'][s]}</button></div></div>`;
+      return `<div class="kd ${cl} ${s < 2 && m >= 20 ? 'late' : s < 2 && m >= 10 ? 'warn' : ''}"><div class="kh"><span class="kn">${esc(String(o.no))}</span>${o.src === 'borne' ? '<span class="km" style="background:#0e7490">🖥️ Borne</span>' : ''}${o.off ? `<span class="km" style="background:#e5484d" title="Numéro donné hors ligne : à vérifier">📵 ${esc('hors ligne')}</span>` : ''}<span class="km ${o.mode === 'À emporter' ? 'em' : ''}">${esc(o.mode || 'Sur place')}</span>${kPrice(o)}${o.pd ? kPaid(o) : o.pay ? `<span class="km" style="background:#1f9d55">💳 ${esc(o.pay)}</span>` : ''}${o.w ? `<span class="km" style="background:#7a4fd0">🕒 ${esc(o.w)}</span>` : ''}<time>${m} min</time></div>${o.nom ? `<div style="color:var(--mu)">${esc(o.nom)}</div>` : ''}${(o.l || []).map(l => `<div class="kli"><b>${esc(String(l.q))}×</b><div>${esc(l.n)}${l.d && l.d.length ? `<em>${esc(l.d.join(' · '))}</em>` : ''}</div></div>`).join('')}${o.g ? `<div class="kli"><b>📝</b><div>${esc(o.g)}</div></div>` : ''}<div class="ka"><button class="btn g kbk" title="Imprimer le ticket" aria-label="Imprimer le ticket" onclick="kprint('${o.k}')">🖨</button>${s < 2 ? `<button class="btn g kbk kx" title="Annuler la commande" aria-label="Annuler la commande" onclick="kcancel('${o.k}')">✕</button>` : ''}${s ? `<button class="btn g kbk" title="Revenir à l’étape précédente" aria-label="Revenir à l’étape précédente" onclick="mv('${o.k}',${s - 1},this)">↩</button>` : ''}<button class="btn" onclick="mv('${o.k}',${s + 1},this)">${['Lancer ▶', 'Prête ✔', 'Servie'][s]}</button></div></div>`;
     }).join('') : '<div class="emp">Aucune commande</div>';
   });
   $('#kclk').textContent = new Date().toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
@@ -2911,6 +2968,8 @@ window.showAdmTab = (tab, btn) => {
       <p class="nt">${getCfg('review') ? '✅ Le bouton « ⭐ Donner un avis » apparaît au client dès que sa commande est prête.' : '⚠️ Vide : le bouton « ⭐ Donner un avis » n’apparaît jamais, vous perdez des avis. Pour le lien : ouvrez votre fiche Google Business sur votre téléphone → « Demander des avis » → copiez le lien et collez-le ici.'}</p>
       <label>Note Google affichée en haut du site (ex : 4,8) — vide = pas de note</label>
       <input id="c_gNote" value="${esc(getCfg('gNote'))}" placeholder="4,8" inputmode="decimal">
+      ${(() => { const d = +getCfg('gDate') || 0, j = d ? Math.floor((Date.now() - d) / 864e5) : -1;
+        return getCfg('gNote') && (j < 0 || j > 45) ? `<p class="nt" style="color:#f5a524">⚠️ ${j < 0 ? 'Cette note n’a jamais été vérifiée' : 'Note vérifiée il y a ' + j + ' jours'} : comparez-la avec la fiche Google du snack (la note change avec les nouveaux avis), corrigez-la si besoin, puis enregistrez.</p><label style="display:flex;gap:8px;align-items:center"><input id="c_gOk" type="checkbox" style="width:auto"> La note est à jour (je viens de vérifier)</label>` : ''; })()}
       <label>Nombre d’avis Google (ex : 500+)</label>
       <input id="c_gNb" value="${esc(getCfg('gNb'))}" placeholder="500+">
       <label>Lien quand on touche la note (vide = lien Google Maps)</label>
@@ -3096,6 +3155,9 @@ window.showAdmTab = (tab, btn) => {
       <label>Adresse du service de paiement (ne pas changer)</label>
       <input id="c_molFn" value="${esc(getCfg('molFn'))}" autocomplete="off">
       <button type="button" class="btn g" style="width:100%;margin-top:8px" onclick="molTest()">🔎 Tester la connexion Mollie</button>
+      <label>Montant maximum payé au comptoir (au-delà : paiement en ligne ou appel ; 0 = sans limite)</label>
+      <input id="c_cashMax" type="number" min="0" step="5" inputmode="numeric" value="${esc(getCfg('cashMax'))}">
+      <p class="nt">Contre les fausses commandes : un téléphone ne peut pas non plus envoyer plus de 3 commandes « à payer au comptoir » en 20 minutes.</p>
 
       <h4>🏦 Compte bancaire (affiché pour les modes cochés ci-dessus)</h4>
       <label>Titulaire du compte</label>
@@ -3384,10 +3446,13 @@ window.uploadBanImg = (idx, input) => {
 
 window.saveGenCfg = () => {
   CF.cfg = CF.cfg || {};
+  const gOld = String(getCfg('gNote')) + '|' + String(getCfg('gNb'));
   ['title', 'sub', 'badges', 'promo', 'openText', 'closedText', 'WA', 'tel', 'maps', 'review', 'gNote', 'gNb', 'gUrl', 'footer', 'delvTitle', 'delvBadge', 'delvText', 'delvApps'].forEach(k => {
     const el = $('#c_' + k);
     if (el) CF.cfg[k] = el.value.trim();
   });
+  /* date de la note Google : sert au rappel « vérifiez la note » dans les réglages */
+  if ($('#c_gNote') && (String(getCfg('gNote')) + '|' + String(getCfg('gNb')) !== gOld || ($('#c_gOk') && $('#c_gOk').checked))) CF.cfg.gDate = Date.now();
   if ($('#c_h0')) CF.cfg.hours = DAYS.map((d, i) => $('#c_h' + i).value.replace(/,/g, ' ').trim()).join(',');
   Store.saveConfig(CF);
   build();
@@ -3470,6 +3535,7 @@ window.saveOptCfg = () => {
   CF.cfg.noStart = Math.max(1, Math.round(parseFloat($('#c_noStart').value)) || 1);
   CF.cfg.noOff = Math.max(1, Math.round(parseFloat($('#c_noOff').value)) || 900);
   CF.cfg.dp = parseFloat($('#c_dp').value) || 1.5;
+  if ($('#c_cashMax')) CF.cfg.cashMax = Math.max(0, Math.round(parseFloat($('#c_cashMax').value) || 0));
   CF.cru = $('#c_cru').value.split(',').map(s => s.trim()).filter(Boolean);
   CF.drk = $('#c_drk').value.split(',').map(s => s.trim()).filter(Boolean);
   CF.pays = (CF.pays || []).filter(p => p && String(p.n || '').trim());
