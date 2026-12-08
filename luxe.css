@@ -825,18 +825,6 @@ body.lux .nav .chip[data-k]:nth-child(4n)::after{animation-delay:3.9s!important}
 html.lite body.lux .nav .chip[data-k]::after{animation:none!important;opacity:0}
 @media (prefers-reduced-motion:reduce){body.lux .nav .chip[data-k]::after{animation:none!important;opacity:0}}
 
-/* ---------- Grande photo de l'en-tête : image nette faite pour l'en-tête (large sur ordinateur, haute sur téléphone) ---------- */
-body.lux{--heroimg:url('photos/entete-haut.webp')}
-@media (min-aspect-ratio:1/1){body.lux{--heroimg:url('photos/entete-large.webp')}}
-html.light body.lux{--heroimg:url('photos/entete-haut-clair.webp')}
-@media (min-aspect-ratio:1/1){html.light body.lux{--heroimg:url('photos/entete-large-clair.webp')}}
-/* voile plus léger : les plats se voient, le texte garde un fond discret pour rester lisible */
-body.lux .hero::before{background:radial-gradient(ellipse at 50% 30%,#04091433,#04091400 60%),linear-gradient(180deg,#04091470 0%,#04091440 34%,#04091433 52%,#04091480 74%,#040914e6 92%,#040914 100%),var(--heroimg,var(--herop,none)) center 45%/cover}
-body.lux .hero p:not(:has(a,button)){background:#040914a6;border-radius:14px;padding:6px 12px;width:fit-content;max-width:92%;margin-left:auto;margin-right:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-body.lux .hero .pr span{background:#040914b3}
-html.lite body.lux .hero p:not(:has(a,button)){background:#040914cc}
-body.lux #grate{background:#040914b8}
-
 /* ---------- Astuce « mode clair / sombre » ---------- */
 #lgx.hint .thb{animation:hfThPulse 1.5s ease-out 4;border-color:#f3d77a}
 #lgx.hint .thb svg{animation:hfThWig 1.5s ease-in-out 4}
