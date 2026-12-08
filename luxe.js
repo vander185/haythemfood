@@ -23,6 +23,7 @@
     order: { fr: 'Commander maintenant', nl: 'Nu bestellen', en: 'Order now', es: 'Pedir ahora', ar: 'اطلب الآن' },
     cart: { fr: 'Voir ma commande', nl: 'Mijn bestelling', en: 'View my order', es: 'Ver mi pedido', ar: 'عرض طلبي' },
     search: { fr: 'Dürüm, tacos, sauce…', nl: 'Dürüm, taco’s, saus…', en: 'Dürüm, tacos, sauce…', es: 'Dürüm, tacos, salsa…', ar: 'دُرُم، تاكوس، صلصة…' },
+    thint: { fr: 'Nouveau : mode clair ou sombre, touchez ici', nl: 'Nieuw: lichte of donkere modus, tik hier', en: 'New: light or dark mode, tap here', es: 'Nuevo: modo claro u oscuro, toca aquí', ar: 'جديد: الوضع الفاتح أو الداكن، اضغط هنا' },
     reviews: { fr: 'avis Google', nl: 'Google-reviews', en: 'Google reviews', es: 'reseñas en Google', ar: 'تقييم على Google' },
     wamsg: { fr: 'Bonjour Haythem Food, ', nl: 'Hallo Haythem Food, ', en: 'Hello Haythem Food, ', es: 'Hola Haythem Food, ', ar: 'مرحباً Haythem Food، ' },
     sCall: { fr: 'Appeler', nl: 'Bellen', en: 'Call', es: 'Llamar', ar: 'اتصل' },
@@ -123,6 +124,34 @@
     }
   } catch (e) {}
 
+  /* ---------- Astuce « mode clair / sombre » : le bouton s'anime et une bulle l'explique (2 visites max) ---------- */
+  function thHintOff(box, forever) {
+    var b = $('#thh'); if (b) { b.classList.add('out'); setTimeout(function () { if (b.parentNode) b.remove(); }, 400); }
+    if (box) box.classList.remove('hint');
+    clearTimeout(thHint.t);
+    if (forever) try { localStorage.setItem('hfthint', '9'); } catch (x) {}
+  }
+  function thHint(box) {
+    var n = 0; try { n = +localStorage.getItem('hfthint') || 0; } catch (x) { return; }
+    if (n >= 2 || thHint.shown) return;
+    if (document.body.classList.contains('k') || document.body.classList.contains('f')) return;
+    var k = window.HFT || 1;
+    var wait = function (tries) {
+      if ($('#splash') && tries < 40) return setTimeout(function () { wait(tries + 1); }, 300);
+      if (thHint.shown) return;
+      var bx = $('#lgx'); if (!bx || !bx.querySelector('.thb')) return;
+      thHint.shown = 1;
+      try { localStorage.setItem('hfthint', String(n + 1)); } catch (x) {}
+      bx.classList.add('hint');
+      var b = document.createElement('div'); b.id = 'thh'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span class="ti">☀️🌙</span><span class="tt">' + E(tx('thint')) + '</span><button type="button" class="tx" aria-label="' + E(T('Fermer')) + '">✕</button>';
+      bx.appendChild(b);
+      b.onclick = function (e) { e.stopPropagation(); if (e.target.closest('.tx')) { thHintOff(bx, 1); return; } var t = bx.querySelector('.thb'); if (t) t.click(); };
+      thHint.t = setTimeout(function () { thHintOff(bx, 0); }, 9000 * k);
+    };
+    setTimeout(function () { wait(0); }, 2600 * k);
+  }
+
   /* ---------- 2. Haut de page ---------- */
   function langBox() {
     var hero = $('.hero'); if (!hero) return;
@@ -142,7 +171,7 @@
       '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' +
       '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>';
     box.querySelector('.thb').onclick = function (e) {
-      e.stopPropagation(); box.classList.remove('open');
+      e.stopPropagation(); box.classList.remove('open'); thHintOff(box, 1);
       var d = document.documentElement, go = function () {
         var l = !d.classList.contains('light'); d.classList.toggle('light', l);
         try { localStorage.setItem('hftheme', l ? 'light' : 'dark'); } catch (x) {}
@@ -152,6 +181,7 @@
       if (document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { d.classList.add('thmx'); var vt = document.startViewTransition(go); vt.finished.then(function () { d.classList.remove('thmx'); }, function () { d.classList.remove('thmx'); }); } else go();
     };
     box.querySelector('.lgb').onclick = function (e) { e.stopPropagation(); box.classList.toggle('open'); };
+    thHint(box);
     $$('[data-lg]', box).forEach(function (b) { b.onclick = function () { box.classList.remove('open'); if (typeof setLang === 'function') setLang(b.dataset.lg); }; });
   }
 
