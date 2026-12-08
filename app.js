@@ -3,6 +3,15 @@ let CF = {};
 try { CF = JSON.parse(localStorage.getItem('hfc') || '{}') || {}; } catch (e) {}
 /* Langue : ?lang=nl dans l'adresse (liens Google), sinon le choix déjà fait, sinon la langue du téléphone */
 const LANGS = ['fr', 'nl', 'en', 'es', 'ar'];
+/* heure de Bruxelles : formateur créé une seule fois (le recréer à chaque appel coûtait cher au téléphone) */
+var BXF = null;
+function bxlNow() {
+  try {
+    BXF = BXF || new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Brussels', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+    const p = {}; BXF.formatToParts(new Date()).forEach(x => { p[x.type] = +x.value; });
+    return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+  } catch (e) { return new Date(); }
+}
 const SCRP = /\/(cuisine|file)\//.test(location.pathname);
 let lang = (() => {
   try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) { localStorage.setItem('hflang', q); return q; } } catch (e) {}
@@ -1089,7 +1098,9 @@ const LZ = (() => {
 /* fond de photo à poser plus tard ; eager=1 pour les photos tout de suite visibles */
 /* version HD d'une photo (agrandie ×4 par IA, jusqu'à 1920 px) pour les grandes vues */
 const HDU = u => /^photos\/[^/]+\.webp$/.test(u || '') ? 'photos/hd/' + u.slice(7) : u;
-const BIGSCR = () => (innerWidth * (devicePixelRatio || 1)) >= 1400;
+let BIGW = innerWidth * (devicePixelRatio || 1);
+addEventListener('resize', () => { BIGW = innerWidth * (devicePixelRatio || 1); }, { passive: true });
+const BIGSCR = () => BIGW >= 1400;
 const bg = (u, eager) => u ? ((eager || LZOK.has(u)) ? ` style="background-image:url('${cssu(u)}')" class="lzon"` : ` data-bg="${esc(u)}"`) : '';
 /* les cadres lumineux ne tournent que pour les plats à l'écran (moins de travail pour le téléphone) */
 const VIS = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vis', e.isIntersecting)), { rootMargin: '100px 0px' }) : null;
@@ -1427,7 +1438,7 @@ const hhmm = ms => { try { return new Date(ms).toLocaleTimeString('fr-BE', { tim
 /* Fin de l'ouverture forcée : la fermeture prévue de la plage en cours ou de la prochaine plage d'aujourd'hui, sinon minuit */
 function opnEnd() {
   let d;
-  try { d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { d = new Date(); }
+  try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
   const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
@@ -1444,7 +1455,7 @@ function openNow() {
   if (m === 'closed') return { open: false };
   if (m === 'open') return { open: true };
   let d;
-  try { d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { d = new Date(); }
+  try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
   const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
@@ -1646,14 +1657,22 @@ window.heroGo = () => {
 function upd() {
   heroBtn();
   L = L.filter(l => I[l.id] && !I[l.id].out);
-  document.querySelectorAll('.ctl[data-c]').forEach(e => e.innerHTML = ctl(e.dataset.c));
-  $('#bar').classList.toggle('on', cnt() > 0);
-  $('#bc').textContent = cnt() + T((lang === 'fr' ? cnt() > 1 : cnt() !== 1) ? ' articles' : ' article');
-  $('#bt').textContent = eur(tot());
+  /* fluidité : seuls les boutons dont le contenu change sont réécrits (avant : les 141 à chaque fois) */
+  document.querySelectorAll('.ctl[data-c]').forEach(e => { const h = ctl(e.dataset.c); if (e._h !== h) { e._h = h; e.innerHTML = h; } });
+  const n = cnt(), tt = tot(), sig = n + '|' + tt.toFixed(2) + '|' + lang;
+  $('#bar').classList.toggle('on', n > 0);
+  $('#bc').textContent = n + T((lang === 'fr' ? n > 1 : n !== 1) ? ' articles' : ' article');
+  $('#bt').textContent = eur(tt);
   const b = $('#bar');
-  b.classList.remove('pop');
-  void b.offsetWidth;
-  b.classList.add('pop');
+  /* petit rebond du panier seulement quand il change (évite un recalcul de toute la page à chaque mise à jour) */
+  if (upd.sig !== sig) {
+    upd.sig = sig;
+    if (n > 0) {
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+    }
+  }
   st('hfl', L);
   if (!L.length) { upAsk = 0; upKeep = []; }
   if ($('#dr').classList.contains('on')) draw();
@@ -1805,7 +1824,7 @@ function orderText(no) {
 /* Heure de fermeture d'aujourd'hui en minutes (heure de Bruxelles), ou null */
 function closeMin() {
   let d;
-  try { d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { d = new Date(); }
+  try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
   const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
@@ -1823,7 +1842,7 @@ const WL = () => {
   if (!openNow().open) return a;
   const c = opnMode() === 'auto' ? closeMin() : null;
   let bx;
-  try { bx = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Brussels' })); } catch (e) { bx = new Date(); }
+  try { bx = bxlNow(); } catch (e) { bx = new Date(); }
   const now = bx.getHours() * 60 + bx.getMinutes();
   const end = c ? c.end - 10 : now + 180;           /* ouverture forcée sans heure de fin : 3 h de créneaux */
   for (let t = Math.ceil((now + 15) / 15) * 15; t <= end && a.length < 21; t += 15) {
@@ -2624,7 +2643,8 @@ const beep = () => {
     for (let i = 0; i < n; i++) fn(i * 1.7);
   } catch (e) {}
 };
-document.addEventListener('click', audio);
+/* le son n'est préparé que sur les écrans cuisine / attente (sur le site client, il ralentissait chaque premier toucher) */
+document.addEventListener('click', () => { if (window.HF_SCREEN || SCRP || document.body.classList.contains('k') || document.body.classList.contains('f')) audio(); });
 const mins = o => Math.max(0, Math.floor((Date.now() - o.t) / 60000));
 function kstat(ok) {
   let b = document.getElementById('kst');

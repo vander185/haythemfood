@@ -61,20 +61,53 @@
     var spr=document.createElement('canvas');spr.width=spr.height=64;(function(){var c=spr.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
       g.addColorStop(0,'rgba(253,240,166,1)');g.addColorStop(.4,'rgba(212,175,55,.5)');g.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=g;c.fillRect(0,0,64,64)})();
     /* mode léger (vieux iPad…) : la poussière bouge 2× moins souvent, avec moins de grains */
-    var LITE=function(){return document.documentElement.classList.contains('lite')},odd=0;
-    var frame=function(){
-      if(!run)return;if(Date.now()<scr){requestAnimationFrame(frame);return}
-      if(LITE()&&(odd^=1)){requestAnimationFrame(frame);return}
+    var LITE=function(){return document.documentElement.classList.contains('lite')},last=0,ovT=0,ovOn=false;
+    /* fluidité : la poussière est redessinée 30 fois par seconde (20 en mode léger) au lieu de 60 : même vitesse, moitié moins de travail.
+       Elle s'arrête aussi quand une fenêtre (panier, plat, réglages) couvre l'écran. */
+    /* on ne demande une image au navigateur que quand on va vraiment dessiner : entre deux, le téléphone se repose */
+    var next=function(ms){setTimeout(function(){requestAnimationFrame(frame)},ms)};
+    var frame=function(now){
+      if(!run)return;
+      if(Date.now()<scr){next(200);return}
+      if(now-ovT>400){ovT=now;ovOn=!!document.querySelector('.ov.on,#splash')}
+      if(ovOn){next(400);return}
+      var gap=LITE()?50:33;
+      var k=last&&now-last<500?Math.min(3,(now-last)/16.7):gap/16.7;last=now;
       cx.clearRect(0,0,W,H);
-      var k=LITE()?2:1;for(var i=0;i<P.length;i++){var p=P[i];p.t+=.012*k;p.x+=(p.vx+Math.sin(p.t)*.15)*k;p.y+=p.vy*k;
+      for(var i=0;i<P.length;i++){var p=P[i];p.t+=.012*k;p.x+=(p.vx+Math.sin(p.t)*.15)*k;p.y+=p.vy*k;
         if(p.y<-20||p.x<-20||p.x>W+20){P[i]=mk(false);continue}
         var tw=.6+.4*Math.sin(p.t*2.2),R=p.r*(p.big?5:3);
         cx.globalAlpha=p.a*tw;cx.drawImage(spr,p.x-R,p.y-R,R*2,R*2)}
-      cx.globalAlpha=1;requestAnimationFrame(frame)};
-    size();addEventListener('resize',size);
-    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(frame)});
-    requestAnimationFrame(frame);
+      cx.globalAlpha=1;next(gap-8)};
+    /* démarrage après le chargement de la page : mesurer l'écran plus tôt obligeait le téléphone à calculer la page deux fois */
+    var start=function(){size();addEventListener('resize',size);
+      document.addEventListener('visibilitychange',function(){var was=run;run=!document.hidden;if(run&&!was)requestAnimationFrame(frame)});
+      requestAnimationFrame(frame)};
+    if(document.readyState==='complete')setTimeout(start,0);else addEventListener('load',function(){setTimeout(start,0)});
   }
+
+  /* 2c. Logo du haut : l'animation d'entrée est retirée quand elle est finie (le flottement reste, calculé par la carte graphique) */
+  try{var lgo=document.querySelector('.hero .logo');if(lgo){var risen=function(e){if(e&&e.animationName&&!/rise/.test(e.animationName))return;lgo.classList.add('risen');lgo.removeEventListener('animationend',risen)};
+    lgo.addEventListener('animationend',risen);setTimeout(risen,2600*(window.HFT||1))}}catch(e){}
+
+  /* 2d. Photos des plats préparées à l'avance : dès qu'on pose le doigt sur une catégorie, ses photos commencent à charger
+     (avant même que le doigt se lève) ; et quand la carte est à l'écran, les 4 premières photos de chaque catégorie
+     se chargent tranquillement en fond (sauf mode économie de données). */
+  try{
+    var pre={},pf=function(u){if(!u||pre[u])return;pre[u]=1;var im=new Image();im.decoding='async';im.src=u;if(im.decode)im.decode().catch(function(){})};
+    var secPh=function(sec,n){var a=sec?sec.querySelectorAll('.ph[data-bg]'):[];for(var i=0;i<a.length&&i<(n||99);i++)pf(a[i].getAttribute('data-bg'))};
+    document.addEventListener('pointerdown',function(e){var h=e.target.closest&&e.target.closest('#carte .acch, .chip[data-k], .gc[data-go], .bs[data-go]');if(!h)return;
+      var id=h.dataset.k||h.dataset.go,sec=id?document.getElementById(id):h.closest('section');secPh(sec,16)},{passive:true,capture:true});
+    var nc=navigator.connection,save=nc&&(nc.saveData||/2g/.test(nc.effectiveType||''));
+    var car=$('#carte');
+    if(car&&!save&&!special()&&'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+        var secs=[].slice.call(document.querySelectorAll('#carte > section')),k=0;
+        var step=function(){if(k>=secs.length)return;secPh(secs[k++],4);(window.requestIdleCallback||setTimeout)(step,{timeout:600})};
+        setTimeout(step,1200)},{rootMargin:'300px 0px'});
+      io.observe(car);
+    }
+  }catch(e){}
 
   /* 2b. Le haut du site hors de l'écran : ses animations décoratives se mettent en pause (fluidité) */
   try{var hero=document.querySelector('.hero');if(hero&&'IntersectionObserver' in window)new IntersectionObserver(function(es){document.body.classList.toggle('hoff',!es[0].isIntersecting)}).observe(hero)}catch(e){}

@@ -1,8 +1,8 @@
 // Haythem Food : cache hors-ligne léger.
 // Pages, scripts et styles : réseau d'abord (les mises à jour arrivent tout de suite).
-// Photos et icônes : cache d'abord (chargement instantané).
+// Photos, icônes, polices et décors : cache d'abord (chargement instantané).
 // Firebase et les autres sites ne passent jamais par le cache.
-const V = 'hf-v51', PH = 'hf-photos-v2';
+const V = 'hf-v52', PH = 'hf-photos-v2';
 const CORE = ['./', 'index.html', 'app.js', 'lang.js', 'style.css', 'fx.js', 'plus.js', 'luxe.js', 'luxe.css', 'cat-icons.js', 'photos-borne.js', 'manifest.webmanifest', 'cuisine/', 'file/'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (/\/(photos|icons)\//.test(u.pathname)) {
+  if (/\/(photos|icons|fonts|deco)\//.test(u.pathname)) {
     e.respondWith(caches.open(PH).then(c => c.match(r).then(hit => hit || fetch(r).then(res => {
       if (res.ok) c.put(r, res.clone());
       return res;
