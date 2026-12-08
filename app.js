@@ -1551,7 +1551,7 @@ function renderDelv() {
 
 /* ---- Fiche produit : grande photo animée + informations ---- */
 function openPV(id) {
-  if (!st('hfpv')) { st('hfpv', 1); const t = $('#pvtip'); if (t) { t.classList.add('go'); setTimeout(() => t.remove(), 500); } document.body.classList.add('pvseen'); }
+  if (!st('hfpv')) { st('hfpv', 1); const t = $('#pvtip'); if (t) { t.classList.add('go'); setTimeout(() => t.remove(), 500*(window.HFT||1)); } document.body.classList.add('pvseen'); }
   const it = I[id];
   if (!it) return;
   let el = $('#pv');
@@ -1723,7 +1723,7 @@ function vsheet() {
   }).join('')}</div>`;
   const els = $('#shk').querySelectorAll('.it');
   requestAnimationFrame(() => els.forEach((e, i) => {
-    e.style.transitionDelay = Math.min(i, 11) * 45 + 'ms';
+    e.style.transitionDelay = Math.round(Math.min(i, 11) * 45 * (window.HFT||1)) + 'ms';
     e.classList.add('v');
     setTimeout(() => { e.style.transitionDelay = ''; }, 1200);
   }));
@@ -2328,7 +2328,7 @@ document.addEventListener('click', e => {
     if (sec) {
       sec.scrollIntoView({ behavior: 'smooth' });
       sec.classList.remove('hit'); void sec.offsetWidth; sec.classList.add('hit');
-      setTimeout(() => sec.classList.remove('hit'), 1600);
+      setTimeout(() => sec.classList.remove('hit'), 1600*(window.HFT||1));
     }
     document.querySelectorAll('.chip[data-k]').forEach(c => c.classList.toggle('on', c === ch));
   }

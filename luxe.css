@@ -18,7 +18,7 @@ body.lux #cbar span::before{content:"· ";opacity:.7}
 
 /* point lumineux : vert qui pulse si ouvert, ambre doux si fermé */
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block;background:var(--lx-amber);box-shadow:0 0 0 3px #f5b54426,0 0 10px #f5b544aa}
-#op.on .dot{background:var(--lx-green);box-shadow:0 0 0 0 #34d27b99;animation:lxpulse 1.8s ease-out infinite}
+#op.on .dot{background:var(--lx-green);box-shadow:0 0 0 0 #34d27b99;animation:lxpulse 2.34s ease-out infinite}
 @keyframes lxpulse{0%{box-shadow:0 0 0 0 #34d27b99}70%{box-shadow:0 0 0 9px #34d27b00}100%{box-shadow:0 0 0 0 #34d27b00}}
 
 /* ---------- Haut de page ---------- */
@@ -47,7 +47,7 @@ body.lux #lg{display:none!important}
 #lgx .lgm [lang=ar]{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
 
 /* note Google */
-#grate{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--lx-line);color:#e7ecf5;text-decoration:none;font:600 13.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;animation:rise 1s .3s backwards}
+#grate{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--lx-line);color:#e7ecf5;text-decoration:none;font:600 13.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;animation:rise 1.3s .39s backwards}
 #grate .st{display:inline-flex;gap:1px}#grate .st i{display:inline-flex;color:#ffffff40}#grate .st .ic{width:14px;height:14px}
 #grate .st i.f{color:var(--lx-gold2)}#grate .st i.f .ic{fill:currentColor}
 #grate .st i.h{color:var(--lx-gold2)}#grate .st i.h .ic{fill:#f3d77a66}
@@ -55,7 +55,7 @@ body.lux #lg{display:none!important}
 
 /* statut ouvert / fermé */
 body.lux #op,body.lux.shut #op{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff22;color:#eef2f8;
-  font:600 13.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:none;animation:rise 1s .35s backwards;text-align:start;max-width:100%}
+  font:600 13.5px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:none;animation:rise 1.3s .455s backwards;text-align:start;max-width:100%}
 body.lux #op.on{border-color:#34d27b55;background:#34d27b14}
 body.lux.shut #op{border-color:#f5b54455;background:#f5b54412;color:#fde7b0}
 
@@ -71,7 +71,7 @@ body.lux .hero .btn.cta{display:inline-flex;align-items:center;justify-content:c
   background:var(--lx-btn);color:var(--lx-ink);font:800 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;
   box-shadow:0 10px 26px -6px #d4af37aa,0 0 0 1px #fff3c455 inset,0 -2px 0 #0002 inset;position:relative;overflow:hidden}
 body.lux .hero .btn.cta .ic{width:20px;height:20px;stroke-width:2}
-body.lux .hero .btn.cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:lxshine 4.5s ease-in-out 1.5s infinite}
+body.lux .hero .btn.cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:lxshine 5.85s ease-in-out 1.95s infinite}
 @keyframes lxshine{0%,70%{left:-60%}100%{left:130%}}
 body.lux .hero .btn.cta:active{transform:scale(.97)}
 
@@ -93,10 +93,10 @@ body.lux .gal.hasbs .gs{display:none}
 .bsx::-webkit-scrollbar{display:none}
 .bc{position:relative;flex:none;width:min(62vw,230px);scroll-snap-align:start;border-radius:20px;overflow:hidden;cursor:pointer;
   background:linear-gradient(170deg,var(--lx-card2),var(--lx-card));border:1px solid var(--lx-line);box-shadow:0 14px 30px -12px #000c;
-  animation:lxin .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms);transition:transform .25s,border-color .25s}
+  animation:lxin .78s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.091s);transition:transform .25s,border-color .25s}
 @keyframes lxin{from{opacity:0;transform:translateY(14px)}}
 .bc:active{transform:scale(.98)}.bc:hover{border-color:var(--lx-line2)}
-.bci{display:block;aspect-ratio:1/1;background:#071026 center/cover;transition:transform .5s}
+.bci{display:block;aspect-ratio:1/1;background:#071026 center/cover;transition:transform .65s}
 .bc:hover .bci{transform:scale(1.04)}
 .bcx{padding:11px 13px 13px}
 .bcx b{display:block;font:700 15.5px/1.25 'Plus Jakarta Sans',system-ui,sans-serif;color:#f4f6fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,7 +172,7 @@ body.lux #q{padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xm
 @media(max-width:700px){
   #pv.lxs{align-items:flex-end;padding:0}
   #pv.lxs .pvc{max-width:none;max-height:92vh;max-height:92dvh;border-radius:26px 26px 0 0;border-bottom:0;transform:translateY(100%);opacity:1;
-    transition:transform .42s cubic-bezier(.2,.85,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+    transition:transform .546s cubic-bezier(.2,.85,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}
   #pv.lxs.on .pvc{transform:none}
   #pv.lxs .pvh{display:block;position:absolute;z-index:7;top:8px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:#ffffffaa;box-shadow:0 1px 4px #0008}
   #pv.lxs .pvb>.btn:last-child,#pv.lxs .pvb>.so:last-child{position:sticky;bottom:10px;z-index:4;box-shadow:0 -10px 24px 6px #040914}
@@ -200,12 +200,12 @@ body.lux.shut #op{display:none!important}
 #carte.accm>section.acc:first-of-type{margin-top:10px}
 #carte.accm .acch{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;margin:0;padding:14px 14px 14px 16px;border-radius:22px;overflow:hidden;cursor:pointer;
   background:linear-gradient(110deg,#0d1d42 0%,#0a1633 55%,#071026 100%);border:1px solid var(--lx-line);box-shadow:0 14px 30px -16px #000d;
-  font-size:inherit;text-shadow:none;-webkit-tap-highlight-color:transparent;transition:border-color .3s,box-shadow .3s,transform .2s;user-select:none}
+  font-size:inherit;text-shadow:none;-webkit-tap-highlight-color:transparent;transition:border-color .39s,box-shadow .39s,transform .2s;user-select:none}
 #carte.accm .acch::after{display:none}
 #carte.accm .acch:active{transform:scale(.985)}
 #carte.accm .acch:focus-visible{outline:2px solid var(--lx-gold2);outline-offset:2px}
 .acp{position:absolute;top:0;bottom:0;right:0;width:64%;background:#071026 center/cover no-repeat;opacity:.95;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,#000a 30%,#000 62%);transition:transform 1.04s cubic-bezier(.2,.8,.2,1),opacity .39s}
 [dir=rtl] .acp{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent 0,#000a 30%,#000 62%);mask-image:linear-gradient(270deg,transparent 0,#000a 30%,#000 62%)}
 #carte.accm .acch::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a1633 0%,#0a1633cc 34%,#0a163300 70%)}
 [dir=rtl] #carte.accm .acch::before{background:linear-gradient(270deg,#0a1633 0%,#0a1633cc 34%,#0a163300 70%)}
@@ -215,18 +215,18 @@ body.lux.shut #op{display:none!important}
 .acn b{font:800 23px/1.1 'Cinzel',Georgia,serif;letter-spacing:.03em;color:var(--lx-gold3);text-shadow:0 2px 12px #000c}
 .acn small{font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#dfe6f2;text-shadow:0 1px 8px #000}
 .acv{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:#040914b3;border:1px solid var(--lx-line2);color:var(--lx-gold2);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .52s cubic-bezier(.2,.8,.2,1),background .39s}
 .acv .ic{width:20px;height:20px;stroke-width:2.2}
 section.acc.on .acch{border-color:var(--lx-line2);box-shadow:0 0 0 1px #d4af3740,0 18px 36px -16px #d4af3755}
 section.acc.on .acp{transform:scale(1.06)}
 section.acc.on .acv{transform:rotate(180deg);background:var(--lx-btn);color:var(--lx-ink);border-color:transparent}
-.accb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.accb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .585s cubic-bezier(.2,.8,.2,1)}
 .acci{min-height:0;overflow:hidden}
 section.acc.on .accb{grid-template-rows:1fr}
 section.acc .acci>*:first-child{margin-top:12px}
-section.acc.on .acci .it{animation:lxin .45s cubic-bezier(.2,.8,.2,1) backwards}
-section.acc.on .acci .it:nth-child(2){animation-delay:40ms}section.acc.on .acci .it:nth-child(3){animation-delay:80ms}section.acc.on .acci .it:nth-child(4){animation-delay:120ms}
-section.acc.on .acci .it:nth-child(5){animation-delay:160ms}section.acc.on .acci .it:nth-child(n+6){animation-delay:200ms}
+section.acc.on .acci .it{animation:lxin .585s cubic-bezier(.2,.8,.2,1) backwards}
+section.acc.on .acci .it:nth-child(2){animation-delay:.052s}section.acc.on .acci .it:nth-child(3){animation-delay:.104s}section.acc.on .acci .it:nth-child(4){animation-delay:.156s}
+section.acc.on .acci .it:nth-child(5){animation-delay:.208s}section.acc.on .acci .it:nth-child(n+6){animation-delay:.26s}
 #carte.noanim .accb{transition:none}#carte.noanim .acci .it{animation:none}
 .accx{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:12px 0 4px;border-radius:999px;border:1px solid var(--lx-line);background:#0a1530b3;
   color:var(--lx-gold2);font:600 14px/1.2 'Plus Jakarta Sans',system-ui,sans-serif}
@@ -268,7 +268,7 @@ body.qon #carte.accm>section.acc .acch{flex-direction:row;align-items:center;asp
 #carte.accm>section.acc:not(.on) .acch:hover .acp{transform:scale(1.05)}
 @media(min-width:900px){#carte.accm>section.acc:not(.on) .acn b{font-size:20px}}
 /* tuile ouverte : bannière pleine largeur (style d'avant) */
-#carte.accm>section.acc.on .acch{animation:lxin .4s cubic-bezier(.2,.8,.2,1)}
+#carte.accm>section.acc.on .acch{animation:lxin .52s cubic-bezier(.2,.8,.2,1)}
 
 /* 2. bouton doré « + » rond + description */
 body.lux #carte .ctl .plusb{position:relative;display:grid;place-items:center;width:46px;height:46px;min-width:0;padding:0;border-radius:50%;font-size:0;
@@ -394,7 +394,7 @@ body.lux #ct-bar{gap:10px;margin-top:14px!important}
 body.lux #ct-bar .lxa{position:relative;gap:8px;min-height:84px;padding:12px 4px 10px;border:0;border-radius:20px;overflow:hidden;
   background:linear-gradient(170deg,#ffffff14,#ffffff05 40%,#0000 60%),linear-gradient(165deg,#13285a 0%,#0a1633 70%);
   box-shadow:0 12px 24px -14px #000,0 0 22px -12px #d4af3780;
-  font:700 10.5px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6e7b8;transition:transform .2s,box-shadow .3s}
+  font:700 10.5px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6e7b8;transition:transform .2s,box-shadow .39s}
 body.lux #ct-bar .lxa::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
   background:linear-gradient(160deg,#fff3c4,#d4af37 35%,#7a5714 70%,#e9c968);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -412,14 +412,14 @@ html[lang=ar] body.lux #ct-bar .lxa{letter-spacing:0;font-size:12.5px;text-trans
 #waf{position:fixed;z-index:29;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px + var(--wfb,0px));display:flex;align-items:center;gap:0;height:50px;min-width:50px;padding:0 13px;
   border-radius:999px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3fe07c,#25d366 45%,#128c4a);
   box-shadow:0 12px 26px -8px #000d,0 0 0 2px #f3d77a,0 0 0 4px #04091499;
-  transition:bottom .35s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);animation:wafin .5s cubic-bezier(.2,.8,.2,1)}
+  transition:bottom .455s cubic-bezier(.2,.8,.2,1),opacity .39s,transform .455s cubic-bezier(.2,.8,.2,1);animation:wafin .65s cubic-bezier(.2,.8,.2,1)}
 [dir=rtl] #waf{right:auto;left:10px}
 #waf.scr{opacity:.4;transform:scale(.9)}
 #waf .ic{width:24px;height:24px;stroke-width:2;flex:none}
-#waf .wft{max-width:0;overflow:hidden;white-space:nowrap;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;transition:max-width .4s,margin .4s}
+#waf .wft{max-width:0;overflow:hidden;white-space:nowrap;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;transition:max-width .52s,margin .52s}
 #waf:hover .wft{max-width:120px;margin-inline-start:8px}
 #waf.hid{opacity:0;transform:translateY(18px) scale(.85);pointer-events:none}
-#waf::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #25d36699;animation:wafp 9s ease-out 4s infinite;pointer-events:none}
+#waf::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #25d36699;animation:wafp 11.7s ease-out 5.2s infinite;pointer-events:none}
 @keyframes wafin{from{opacity:0;transform:translateY(18px) scale(.85)}}
 @keyframes wafp{0%,88%{opacity:0;transform:scale(1)}90%{opacity:1}100%{opacity:0;transform:scale(1.45)}}
 body.k #waf,body.f #waf{display:none}
@@ -590,7 +590,7 @@ body.lux .chip.cback{display:none!important}
 .cbk{display:none;flex:none;align-items:center;gap:4px;height:42px;padding:0 13px 0 8px;margin-inline-end:8px;border-radius:999px;
   background:linear-gradient(180deg,#0a1633,#060f26);border:1.5px solid var(--lx-gold);color:var(--lx-gold3);
   font:700 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 4px 12px -6px #000c,0 0 12px -4px #d4af3766;cursor:pointer;
-  animation:cbkin .35s cubic-bezier(.2,.8,.2,1)}
+  animation:cbkin .455s cubic-bezier(.2,.8,.2,1)}
 .cbk .ic{width:18px;height:18px;stroke-width:2.6;color:var(--lx-gold2)}
 .cbk:active{transform:scale(.95);background:#d4af3726}
 body.lux .nav.catopen .cbk{display:inline-flex}
@@ -611,7 +611,7 @@ body.lux #carte .ci,body.lux .cmed{
   background:radial-gradient(circle at 34% 26%,#6a4818 0%,#2e1d09 52%,#150d04 100%)!important;
   border:0!important;color:inherit!important;
   box-shadow:0 0 0 1.6px #e9c46a,0 0 0 3px #5c3d10,0 6px 14px -4px #000d,0 0 18px -5px #f3c85ecc!important;
-  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+  transition:transform .455s cubic-bezier(.3,1.5,.5,1),box-shadow .455s}
 body.lux #carte .ci{padding:6px;box-sizing:border-box}
 body.lux #carte.accm>section.acc:not(.on) .acch .ci{width:46px;height:46px;top:10px;left:10px;-webkit-backdrop-filter:none;backdrop-filter:none}
 [dir=rtl] body.lux #carte.accm>section.acc:not(.on) .acch .ci{left:auto;right:10px}
@@ -665,26 +665,26 @@ body.lux .chip.vu:not(.on){box-shadow:inset 0 0 0 1.5px #f9e29c,0 0 12px #d4af37
  78%{transform:translate3d(0,0,0) scale(1.06,.92)}
  84%{transform:translate3d(0,-3px,0) scale(1,1)}
  90%{transform:translate3d(0,0,0) scale(1,1)}}
-body.lux #delv .dvi{animation:dvHop 2.6s cubic-bezier(.3,.6,.3,1) infinite;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
+body.lux #delv .dvi{animation:dvHop 3.38s cubic-bezier(.3,.6,.3,1) infinite;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
 @media(prefers-reduced-motion:reduce){body.lux #delv .dvi{animation:none}}
 
 /* ---------- Transition entre les catégories (la vignette s'agrandit / se referme en douceur) ---------- */
 #carte.vt .accb{transition:none}
 #carte.vt section.acc.on .acch,#carte.accm>section.acc.vtd .acch,#carte.accm>section.acc.vtd .acci .it{animation:none}
 /* passage d'une catégorie à l'autre : plus lent, pour bien voir la vignette s'agrandir */
-::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.33,.9,.25,1)}
+::view-transition-group(*){animation-duration:.975s;animation-timing-function:cubic-bezier(.33,.9,.25,1)}
 ::view-transition-group(hf-cbar),::view-transition-group(hf-nav),::view-transition-group(hf-bar){z-index:5;animation:none}
 ::view-transition-old(hf-cbar),::view-transition-old(hf-nav),::view-transition-old(hf-bar){display:none}
 ::view-transition-new(hf-cbar),::view-transition-new(hf-nav),::view-transition-new(hf-bar){animation:none}
 /* pas de « flash » : l'ancienne page reste affichée dessous pendant que la nouvelle apparaît par-dessus */
 ::view-transition-old(root){animation:none}
-::view-transition-new(root){animation:.6s cubic-bezier(.2,.8,.2,1) .05s both vtIn;mix-blend-mode:normal}
+::view-transition-new(root){animation:.78s cubic-bezier(.2,.8,.2,1) .065s both vtIn;mix-blend-mode:normal}
 @keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
 /* la vignette touchée garde ses proportions en s'agrandissant (pas d'image écrasée) */
 ::view-transition-old(hf-cat),::view-transition-new(hf-cat){height:100%;width:100%;object-fit:cover;object-position:50% 35%}
 /* l'ancienne vignette s'efface tout de suite (elle ne reste plus « agrandie » derrière le titre) */
 ::view-transition-old(hf-cat){animation:.28s ease-out both vtFadeOut}
-::view-transition-new(hf-cat){animation:.42s ease-out .04s both vtFadeIn;mix-blend-mode:normal}
+::view-transition-new(hf-cat){animation:.546s ease-out .052s both vtFadeIn;mix-blend-mode:normal}
 @keyframes vtFadeOut{to{opacity:0}}
 @keyframes vtFadeIn{from{opacity:0}}
 
@@ -703,10 +703,10 @@ body.lux .hero .btn.cta::after{left:0!important;width:100%!important;background:
 /* petit trait doré sous les titres : fixe (son reflet redessinait la page en permanence) */
 section h2::after{animation:none!important;background-position:30% 0!important}
 /* grand logo du haut : il flotte toujours, mais sa lueur ne « pulse » plus (très coûteux sur une grande image) */
-.hero .logo{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards,float 4s ease-in-out 1s infinite!important;will-change:transform}
+.hero .logo{animation:rise 1.3s cubic-bezier(.2,.8,.2,1) backwards,float 5.2s ease-in-out 1.3s infinite!important;will-change:transform}
 /* reflet du titre « Haythem Food » : un passage rapide puis une pause (au lieu d'un mouvement continu) */
 @keyframes h1shP{0%,62%{background-position:170% 0,0 0,0 0}100%{background-position:-170% 0,0 0,0 0}}
-.hero h1::before{animation:h1shP 7s ease-in-out 1.2s infinite!important}
+.hero h1::before{animation:h1shP 9.1s ease-in-out 1.56s infinite!important}
 /* quand le haut du site n'est plus à l'écran, ses animations se mettent en pause */
 body.hoff .hero .logo,body.hoff .hero h1::before,body.hoff .hero .btn.cta::after{animation-play-state:paused!important}
 /* les grands calques de fond animés restent sur la carte graphique */
@@ -721,31 +721,31 @@ body.qon #carte.accm>section.acc .acci{content-visibility:visible}
 @keyframes fxOn{0%{transform:scale(.9)}45%{transform:scale(1.07)}72%{transform:scale(.985)}100%{transform:scale(1)}}
 @keyframes fxTap{0%{transform:scale(.93)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
 @keyframes fxRing{0%{box-shadow:0 0 0 0 #f3cf63b3,0 0 18px #d4af3780}100%{box-shadow:0 0 0 16px #f3cf6300,0 0 18px #d4af3780}}
-.fxon{animation:fxOn .5s cubic-bezier(.3,.7,.3,1),fxRing .65s ease-out!important}
-.fxtap{animation:fxTap .38s cubic-bezier(.3,.7,.3,1)!important}
+.fxon{animation:fxOn .65s cubic-bezier(.3,.7,.3,1),fxRing .845s ease-out!important}
+.fxtap{animation:fxTap .494s cubic-bezier(.3,.7,.3,1)!important}
 /* le ✓ doré « tombe » en tournant, la photo du choix fait un petit bond */
-.og .fxon::after{animation:ckPop .5s cubic-bezier(.3,1.5,.5,1) both}
+.og .fxon::after{animation:ckPop .65s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes fxImg{0%{transform:scale(.92)}45%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1.04)}}
-.og .fxon .pi{animation:fxImg .55s cubic-bezier(.3,.7,.3,1)}
+.og .fxon .pi{animation:fxImg .715s cubic-bezier(.3,.7,.3,1)}
 /* étincelles dorées */
 .fxsp{position:fixed;z-index:200;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,#fffbe6 0 30%,#f3cf63 55%,#d4af3700 72%);box-shadow:0 0 8px #f3cf63cc;
- animation:fxSp .62s cubic-bezier(.2,.7,.3,1) both;will-change:transform,opacity}
+ animation:fxSp .806s cubic-bezier(.2,.7,.3,1) both;will-change:transform,opacity}
 @keyframes fxSp{0%{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 /* catégories : la vignette s'enfonce légèrement sous le doigt, la photo s'approche */
 #carte.accm>section.acc .acch{transition:transform .18s cubic-bezier(.3,.7,.3,1)}
 #carte.accm>section.acc:not(.on) .acch:active{transform:scale(.965)}
 #carte.accm>section.acc:not(.on) .acch:active .acp{transform:scale(1.08)}
 /* la puce de catégorie choisie s'illumine */
-.chip[data-k].fxon{animation:fxOn .5s cubic-bezier(.3,.7,.3,1),fxRing .65s ease-out!important}
+.chip[data-k].fxon{animation:fxOn .65s cubic-bezier(.3,.7,.3,1),fxRing .845s ease-out!important}
 
 /* ---------- Fenêtres : la fenêtre monte en douceur depuis le bas, et redescend en se fermant ---------- */
-.ov{transition:opacity .34s ease,visibility .34s!important}
+.ov{transition:opacity .442s ease,visibility .442s!important}
 .ov .tk{transform:translate3d(0,64px,0) scale(.97)!important;opacity:.35;
- transition:transform .56s cubic-bezier(.22,.8,.26,1),opacity .34s ease!important}
+ transition:transform .728s cubic-bezier(.22,.8,.26,1),opacity .442s ease!important}
 .ov.on .tk{transform:translate3d(0,0,0) scale(1)!important;opacity:1}
 /* fiche produit : elle « éclot » du centre */
-#pv .pvc{transition:transform .5s cubic-bezier(.2,.95,.25,1),opacity .32s ease!important}
+#pv .pvc{transition:transform .65s cubic-bezier(.2,.95,.25,1),opacity .416s ease!important}
 @media(prefers-reduced-motion:reduce){.ov .tk,#pv .pvc{transition:opacity .2s!important;transform:none!important}}
 
 /* ---------- Heures de retrait : une rangée qui défile, toutes les 15 minutes ---------- */
@@ -758,20 +758,20 @@ body.qon #carte.accm>section.acc .acci{content-visibility:visible}
 #tk .whs .whc::before,#tk .whs .whc::after{content:"";position:absolute;left:50%;bottom:50%;width:1.8px;margin-left:-.9px;background:currentColor;border-radius:2px;transform-origin:50% 100%}
 #tk .whs .whc::before{height:4px}
 #tk .whs .whc::after{height:3.2px;transform:rotate(90deg)}
-#tk .whs button.on .whc{animation:whTick .6s cubic-bezier(.3,1.4,.5,1)}
+#tk .whs button.on .whc{animation:whTick .78s cubic-bezier(.3,1.4,.5,1)}
 @keyframes whTick{0%{transform:rotate(-120deg) scale(.6)}100%{transform:none}}
 
 /* ---------- Vider le panier ---------- */
 @keyframes binGulp{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-8deg)}55%{transform:scale(.92) rotate(6deg)}80%{transform:scale(1.06) rotate(-2deg)}100%{transform:none}}
-[data-x="clr"].gulp{animation:binGulp .42s cubic-bezier(.3,.7,.3,1)}
+[data-x="clr"].gulp{animation:binGulp .546s cubic-bezier(.3,.7,.3,1)}
 /* le sac tombe et rebondit, puis le texte et le bouton arrivent */
 @keyframes bagDrop{0%{transform:translate3d(0,-90px,0) rotate(-14deg) scale(.7);opacity:0}45%{transform:translate3d(0,8px,0) rotate(4deg) scale(1.04);opacity:1}62%{transform:translate3d(0,-14px,0) rotate(-2deg)}78%{transform:translate3d(0,0,0) scale(1.02,.96)}90%{transform:translate3d(0,-3px,0)}100%{transform:none;opacity:1}}
 @keyframes bagRise{from{transform:translate3d(0,14px,0);opacity:0}}
 @keyframes bagHalo{0%{box-shadow:0 0 0 0 #f3cf6399}100%{box-shadow:0 0 0 26px #f3cf6300}}
-#tk.justclr .tkem .tkei{animation:bagDrop .9s cubic-bezier(.3,.7,.3,1) both,bagHalo .9s ease-out .45s}
-#tk.justclr .tkem b{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .38s both}
-#tk.justclr .tkem p{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .48s both}
-#tk.justclr .tkem .btn{animation:bagRise .5s cubic-bezier(.2,.8,.2,1) .58s both}
+#tk.justclr .tkem .tkei{animation:bagDrop 1.17s cubic-bezier(.3,.7,.3,1) both,bagHalo 1.17s ease-out .585s}
+#tk.justclr .tkem b{animation:bagRise .65s cubic-bezier(.2,.8,.2,1) .494s both}
+#tk.justclr .tkem p{animation:bagRise .65s cubic-bezier(.2,.8,.2,1) .624s both}
+#tk.justclr .tkem .btn{animation:bagRise .65s cubic-bezier(.2,.8,.2,1) .754s both}
 
 /* ---------- Livraison : bouton « Uber Eats → » actif, les autres plateformes en « bientôt » ---------- */
 #delv .dva a.dvgo{background:linear-gradient(180deg,#f3cf63,#c99a2e);color:#1a1205;border-color:#f3cf63;font-weight:800;box-shadow:0 4px 14px #d4af3755}
@@ -780,3 +780,32 @@ body.qon #carte.accm>section.acc .acci{content-visibility:visible}
 body.lux #delv .dva a.dvgo{padding:6px 14px;font-size:13.5px}
 #delv .dva .dvsoon{opacity:.62;font-weight:600}
 [dir=rtl] #delv .dva a.dvgo i{transform:scaleX(-1)}
+
+/* =====================================================================
+   Mode « léger » (html.lite) : vieux iPad, appareils peu puissants, ou écran qui saccade.
+   Le design et les animations d'entrée / de transition restent identiques ;
+   on retire seulement ce qui oblige à redessiner l'écran en continu :
+   flous d'arrière-plan, reflets qui défilent, bordures dorées qui tournent, halos qui pulsent.
+   ===================================================================== */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .logo{animation:rise 1.3s cubic-bezier(.2,.8,.2,1) backwards,float 5.2s ease-in-out 1.3s infinite!important}
+html.lite .hero .logo{animation:rise 1.3s cubic-bezier(.2,.8,.2,1) backwards,float 5.2s ease-in-out 1.3s infinite!important}
+html.lite .hero h1{animation:rise 1.3s .195s cubic-bezier(.2,.8,.2,1) backwards!important}
+html.lite .chip.on::after{animation:none!important}
+html.lite section h2::after{animation:none!important}
+html.lite .gc::after{animation:none!important}
+html.lite .it .ph::after{animation:none!important}
+html.lite #splash i{animation:none!important}
+html.lite .bn::after{animation:none!important}
+html.lite .bs.on .bx>b{animation:bxin .975s cubic-bezier(.2,.8,.2,1) .325s forwards!important}
+html.lite .pvi::before{animation:none!important}
+html.lite .hero h1::before{animation:none!important}
+html.lite .dv::after{animation:none!important}
+html.lite [data-bg]{animation:none!important}
+html.lite .it .ph::after,html.lite .gc::after,html.lite .bn::after{animation:none!important}
+html.lite .og button::before{animation:none!important}
+html.lite .og .on::before{animation:none!important}
+html.lite .upplus{animation:none!important}
+html.lite .spb i{animation:spbG .715s cubic-bezier(.2,.9,.3,1) both!important}
+html.lite body.lux .hero .btn.cta::after{animation:none!important}
+html.lite #waf::after{animation:none!important}

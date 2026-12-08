@@ -341,7 +341,7 @@
     var nv = $('.nav'); if (nv) nv.classList.toggle('catopen', !!OPEN);
     if (on) setTimeout(centerChip, 60);
     /* la puce de la catégorie choisie s'illumine dans la barre */
-    if (on) setTimeout(function () { var c = $('.chip[data-k="' + sec.id + '"]'); if (!c) return; c.classList.remove('fxon'); void c.offsetWidth; c.classList.add('fxon'); setTimeout(function () { c.classList.remove('fxon'); }, 700); }, 160);
+    if (on) setTimeout(function () { var c = $('.chip[data-k="' + sec.id + '"]'); if (!c) return; c.classList.remove('fxon'); void c.offsetWidth; c.classList.add('fxon'); setTimeout(function () { c.classList.remove('fxon'); }, 700*(window.HFT||1)); }, 160);
   }
   /* la catégorie ouverte est toujours bien visible au milieu de la barre */
   function centerChip(id) {
@@ -851,14 +851,14 @@
         s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
         s.style.animationDelay = (Math.random() * 60).toFixed(0) + 'ms';
         document.body.appendChild(s);
-        (function (x) { setTimeout(function () { x.remove(); }, 800); })(s);
+        (function (x) { setTimeout(function () { x.remove(); }, 800*(window.HFT||1)); })(s);
       }
     };
     var play = function (el, wasOn) {
       if (!el || !el.isConnected) return;
       var on = el.classList.contains('on'), cls = on && !wasOn ? 'fxon' : 'fxtap';
       el.classList.remove('fxon', 'fxtap'); void el.offsetWidth; el.classList.add(cls);
-      clearTimeout(el._fxT); el._fxT = setTimeout(function () { el.classList.remove('fxon', 'fxtap'); }, 700);
+      clearTimeout(el._fxT); el._fxT = setTimeout(function () { el.classList.remove('fxon', 'fxtap'); }, 700*(window.HFT||1));
       if (cls === 'fxon' && el.closest('.og, .opts, .seg')) sparks(el);
     };
     document.addEventListener('click', function (e) {
@@ -891,7 +891,7 @@
       if (b.classList.contains('ovon') !== on) b.classList.toggle('ovon', on);
       clearTimeout(t);
       if (!on) { b.classList.remove('ovfull'); return; }
-      if (!b.classList.contains('ovfull')) t = setTimeout(function () { if (document.querySelector('.ov.on')) b.classList.add('ovfull'); }, 460);
+      if (!b.classList.contains('ovfull')) t = setTimeout(function () { if (document.querySelector('.ov.on')) b.classList.add('ovfull'); }, 460*(window.HFT||1));
     };
     var watch = function () {
       var mo = new MutationObserver(sync);
@@ -917,7 +917,7 @@
       done();
       if (!tk) return;
       tk.classList.add('justclr');
-      setTimeout(function () { tk.classList.remove('justclr'); }, 1600);
+      setTimeout(function () { tk.classList.remove('justclr'); }, 1600*(window.HFT||1));
       /* étincelles autour du sac */
       setTimeout(function () {
         var bag = tk.querySelector('.tkem .tkei'); if (!bag) return;
@@ -928,16 +928,16 @@
           s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px'); s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
           s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
           document.body.appendChild(s);
-          (function (x) { setTimeout(function () { x.remove(); }, 900); })(s);
+          (function (x) { setTimeout(function () { x.remove(); }, 900*(window.HFT||1)); })(s);
         }
-      }, 430);
+      }, 430*(window.HFT||1));
     };
     try {
       if (!tk || (RMq && RMq.matches)) return end();
       var rows = [].slice.call(tk.querySelectorAll('.ln')), bin = tk.querySelector('[data-x="clr"]');
       if (!rows.length || !bin) return end();
       var b = bin.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
-      var st = 75, dur = 560, n = rows.length;
+      var st = Math.round(75*(window.HFT||1)), dur = Math.round(560*(window.HFT||1)), n = rows.length;
       rows.forEach(function (row, i) {
         var r = row.getBoundingClientRect();
         var dx = bx - (r.left + r.width / 2), dy = by - (r.top + r.height / 2);
@@ -959,4 +959,31 @@
       setTimeout(end, total + 80);
     } catch (e) { end(); }
   };
+})();
+
+/* =====================================================================
+   Mode « léger » automatique : si l'écran saccade vraiment (vieil iPad, téléphone ancien…),
+   on passe en mode léger (html.lite, voir luxe.css) et on s'en souvient pour les visites suivantes.
+   Mesure faite une seule fois, quelques secondes après l'ouverture, quand la page est au repos.
+   ===================================================================== */
+(function () {
+  try {
+    var d = document.documentElement;
+    if (d.classList.contains('lite') || localStorage.getItem('hflite') === '0' || !window.requestAnimationFrame) return;
+    var probe = function () {
+      if (document.hidden) return;
+      var n = 0, t0 = 0, last = 0, long = 0;
+      var f = function (t) {
+        if (!t0) { t0 = last = t; requestAnimationFrame(f); return; }
+        if (t - last > 50) long++;
+        last = t; n++;
+        if (t - t0 < 2000) { requestAnimationFrame(f); return; }
+        var avg = (t - t0) / n;
+        if (!document.hidden && (avg > 26 || long > 12)) { d.classList.add('lite'); try { localStorage.setItem('hflite', '1'); } catch (e) {} }
+      };
+      requestAnimationFrame(f);
+    };
+    var go = function () { setTimeout(probe, 3500); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  } catch (e) {}
 })();

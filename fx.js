@@ -25,7 +25,7 @@
     if(sp){
       sessionStorage.setItem('hfsp','1');
       var im=sp.querySelector('img');
-      var fade=function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700)};
+      var fade=function(){sp.classList.add('out');setTimeout(function(){sp.remove()},700*(window.HFT||1))};
       var rm=function(){
         if(sp._out)return;sp._out=1;
         var hl=document.querySelector('.hero .logo'),t=hl&&hl.getBoundingClientRect();
@@ -35,10 +35,10 @@
         var dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.top+t.height/2)-(r.top+r.height/2),k=t.height/dh;
         document.body.classList.add('spfly');sp.classList.add('fly');
         im.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')';
-        setTimeout(function(){document.body.classList.remove('spfly');sp.remove()},820);
+        setTimeout(function(){document.body.classList.remove('spfly');sp.remove()},820*(window.HFT||1));
       };
       /* le logo grandit seulement quand l'image est prête (sinon l'animation se perd pendant le chargement) */
-      var gone=0,go=function(){if(gone)return;gone=1;requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go')})});setTimeout(rm,RM?300:1550)};
+      var gone=0,go=function(){if(gone)return;gone=1;requestAnimationFrame(function(){requestAnimationFrame(function(){sp.classList.add('go')})});setTimeout(rm,RM?300:1550*(window.HFT||1))};
       if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',go);setTimeout(go,700)}
       sp.addEventListener('click',rm);
     }
@@ -52,19 +52,25 @@
     /* pendant le défilement, la poussière d'or est mise en pause (le téléphone n'a plus à redessiner tout l'écran en même temps) */
     addEventListener('scroll',function(){scr=Date.now()+180},{passive:true});
     var size=function(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-      var n=Math.max(18,Math.min(48,Math.round(W/22)));
+      var n=Math.max(18,Math.min(48,Math.round(W/22)));if(LITE())n=Math.min(n,22);
       while(P.length<n)P.push(mk(true));P.length=n};
     var mk=function(init){var big=Math.random()<.18;return{x:Math.random()*W,y:init?Math.random()*H:H+20,
       r:big?2.4+Math.random()*3.2:.7+Math.random()*1.5,vy:-(.12+Math.random()*.38),vx:(Math.random()-.5)*.18,
       a:big?.10+Math.random()*.12:.25+Math.random()*.45,t:Math.random()*6.28,big:big}};
+    /* un seul « grain » doré dessiné d'avance, puis simplement recopié (bien plus léger que de recalculer un dégradé par grain à chaque image) */
+    var spr=document.createElement('canvas');spr.width=spr.height=64;(function(){var c=spr.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,'rgba(253,240,166,1)');g.addColorStop(.4,'rgba(212,175,55,.5)');g.addColorStop(1,'rgba(212,175,55,0)');c.fillStyle=g;c.fillRect(0,0,64,64)})();
+    /* mode léger (vieux iPad…) : la poussière bouge 2× moins souvent, avec moins de grains */
+    var LITE=function(){return document.documentElement.classList.contains('lite')},odd=0;
     var frame=function(){
-      if(!run)return;if(Date.now()<scr){requestAnimationFrame(frame);return}cx.clearRect(0,0,W,H);
-      for(var i=0;i<P.length;i++){var p=P[i];p.t+=.012;p.x+=p.vx+Math.sin(p.t)*.15;p.y+=p.vy;
+      if(!run)return;if(Date.now()<scr){requestAnimationFrame(frame);return}
+      if(LITE()&&(odd^=1)){requestAnimationFrame(frame);return}
+      cx.clearRect(0,0,W,H);
+      var k=LITE()?2:1;for(var i=0;i<P.length;i++){var p=P[i];p.t+=.012*k;p.x+=(p.vx+Math.sin(p.t)*.15)*k;p.y+=p.vy*k;
         if(p.y<-20||p.x<-20||p.x>W+20){P[i]=mk(false);continue}
-        var tw=.6+.4*Math.sin(p.t*2.2),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*(p.big?5:3));
-        g.addColorStop(0,'rgba(253,240,166,'+(p.a*tw)+')');g.addColorStop(.4,'rgba(212,175,55,'+(p.a*tw*.5)+')');g.addColorStop(1,'rgba(212,175,55,0)');
-        cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*(p.big?5:3),0,6.283);cx.fill()}
-      requestAnimationFrame(frame)};
+        var tw=.6+.4*Math.sin(p.t*2.2),R=p.r*(p.big?5:3);
+        cx.globalAlpha=p.a*tw;cx.drawImage(spr,p.x-R,p.y-R,R*2,R*2)}
+      cx.globalAlpha=1;requestAnimationFrame(frame)};
     size();addEventListener('resize',size);
     document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(frame)});
     requestAnimationFrame(frame);
