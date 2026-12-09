@@ -551,9 +551,32 @@
   const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
   const iosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|opios/i.test(navigator.userAgent);
   let BIP = null, NDG = 0;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; });
-  addEventListener('appinstalled', () => { st('hfinst', { x: 1, t: Date.now() }); ndgOff(); });
-  function ndgOff() { const n = $('#ndg'); if (n) { n.classList.remove('on'); setTimeout(() => n.remove(), 400); } }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; instBtn(); });
+  addEventListener('appinstalled', () => { st('hfinst', { x: 1, t: Date.now() }); ndgOff(); BIP = null; instBtn(); });
+  function ndgOff() { const n = $('#ndg'); if (n) { n.classList.remove('on'); setTimeout(() => { n.remove(); NDG = 0; }, 400); } }
+  /* Bouton « Installer l'appli » toujours en bas de la page (seulement là où l'installation est possible) */
+  async function instGo() {
+    if (BIP) {
+      try { BIP.prompt(); const c = await BIP.userChoice; if (c && c.outcome === 'accepted') { const i = st('hfinst') || {}; i.x = 1; st('hfinst', i); } } catch (e) {}
+      BIP = null; instBtn();
+    } else if (iosSafari) {
+      ndgShow('📲', tt('Installez Haythem Food'), tt('Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.'), '', null, null);
+    }
+  }
+  function instBtn() {
+    if (!cust()) return;
+    let w = $('#instw');
+    const show = !standalone() && (BIP || iosSafari);
+    if (!show) { if (w) w.hidden = true; return; }
+    if (!w) {
+      const ft = $('.ft'); if (!ft) return;
+      w = document.createElement('div'); w.id = 'instw'; w.className = 'instw';
+      w.innerHTML = `<button type="button" class="instb">📲 <span>${esc(tt('Installer l’appli'))}</span></button><small>${esc(tt('Le snack sur votre écran d’accueil : votre commande en deux touches.'))}</small>`;
+      w.querySelector('button').addEventListener('click', instGo);
+      ft.parentNode.insertBefore(w, ft);
+    }
+    w.hidden = false;
+  }
   function ndgShow(ico, title, text, act, onAct, onClose) {
     if (NDG || !cust()) return false;
     if ($('.ov.on') || $('#dr.on')) return false;   /* une fenêtre est ouverte : on n'insiste pas, ce sera pour une autre visite */
@@ -602,6 +625,7 @@
     return ok;
   }
   if (cust()) {
+    instBtn();
     try { if (!sessionStorage.getItem('hfvs')) { sessionStorage.setItem('hfvs', '1'); st('hfvis', (+(st('hfvis') || 0)) + 1); } } catch (e) {}
     rvMark(); setInterval(() => { if (st('hfo')) rvMark(); }, 30000);
     setTimeout(() => { if (!rvNudge()) instNudge(); }, 9000);

@@ -935,3 +935,10 @@ html.light .ndg .ndt b{color:#7a5a0c}
 /* précommande : bouton WhatsApp principal (vert WhatsApp, écriture dorée comme le bouton du site) */
 .btn.wapre{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff3c4;font-weight:800;box-shadow:0 10px 24px #128c4a55}
 .btn.wapre.done{background:#128c4a33;color:#7be3a6;box-shadow:none;border:1px solid #25d36666}
+/* bouton « Installer l'appli » en bas de la page */
+.instw{max-width:520px;margin:18px auto 6px;padding:0 16px;text-align:center}
+.instw[hidden]{display:none}
+.instb{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid var(--lx-line2);
+  background:linear-gradient(160deg,var(--lx-card2),var(--lx-card));color:var(--lx-gold2);font-weight:800;font-size:15px;box-shadow:0 10px 24px #0006}
+.instw small{display:block;margin-top:7px;font-size:12.5px;color:var(--mu,#aebbd4)}
+html.light .instb{background:#fffdf8;color:#7a5a0c;box-shadow:0 8px 20px #5a3c1422}
