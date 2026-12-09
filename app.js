@@ -3,6 +3,8 @@ let CF = {};
 try { CF = JSON.parse(localStorage.getItem('hfc') || '{}') || {}; } catch (e) {}
 /* Langue : ?lang=nl dans l'adresse (liens Google), sinon le choix déjà fait, sinon la langue du téléphone */
 const LANGS = ['fr', 'nl', 'en', 'es', 'ar'];
+/* temps d'attente affiché dans le panier (rempli par wteGet) */
+var WTE = { m: 0, t: 0 };
 /* heure de Bruxelles : formateur créé une seule fois (le recréer à chaque appel coûtait cher au téléphone) */
 var BXF = null;
 function bxlNow() {
@@ -62,6 +64,26 @@ const TR = {
     "Préparation de votre commande…": "Uw bestelling wordt voorbereid…",
     "Envoi…": "Verzenden…",
     "Payé en ligne": "Online betaald",
+    "Précommande en ligne possible": "Online vooruitbestellen mogelijk",
+    "Heure de retrait (précommande)": "Afhaaltijd (vooruitbestelling)",
+    "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Bestel nu vooruit: kies je afhaaltijd, betaal online, het is op tijd klaar.",
+    "et précommander": "en vooruitbestellen",
+    "Précommande": "Vooruitbestelling",
+    "Sans viande": "Zonder vlees",
+    "Plats sans viande": "Gerechten zonder vlees",
+    "Votre repas vous a plu ?": "Heeft het gesmaakt?",
+    "Un avis Google aide beaucoup notre petit snack. Merci !": "Een Google-review helpt onze kleine snackbar enorm. Bedankt!",
+    "Installez Haythem Food": "Installeer Haythem Food",
+    "Le snack sur votre écran d’accueil : votre commande en deux touches.": "De snackbar op je startscherm: bestellen in twee tikken.",
+    "Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.": "Tik op « Delen » en dan « Zet op beginscherm »: bestellen in twee tikken.",
+    "Installer": "Installeren",
+    "Lundi": "Maandag",
+    "Mardi": "Dinsdag",
+    "Mercredi": "Woensdag",
+    "Jeudi": "Donderdag",
+    "Vendredi": "Vrijdag",
+    "Samedi": "Zaterdag",
+    "Dimanche": "Zondag",
     "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "De prijzen zijn bijgewerkt: controleer je mandje en betaal opnieuw.",
     "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Er zijn net meerdere bestellingen vanaf deze telefoon verstuurd. Voor een nieuwe bestelling: betaal online of bel ons.",
     "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "Voor een bestelling van dit bedrag: betaal online of bel ons.",
@@ -163,6 +185,26 @@ const TR = {
     "Préparation de votre commande…": "Preparing your order…",
     "Envoi…": "Sending…",
     "Payé en ligne": "Paid online",
+    "Précommande en ligne possible": "Online pre-order available",
+    "Heure de retrait (précommande)": "Pickup time (pre-order)",
+    "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Pre-order now: pick your pickup time, pay online, it’s ready on time.",
+    "et précommander": "and pre-order",
+    "Précommande": "Pre-order",
+    "Sans viande": "Meat-free",
+    "Plats sans viande": "Meat-free dishes",
+    "Votre repas vous a plu ?": "Did you enjoy your meal?",
+    "Un avis Google aide beaucoup notre petit snack. Merci !": "A Google review really helps our little snack bar. Thank you!",
+    "Installez Haythem Food": "Install Haythem Food",
+    "Le snack sur votre écran d’accueil : votre commande en deux touches.": "The snack bar on your home screen: order in two taps.",
+    "Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.": "Tap “Share” then “Add to Home Screen”: order in two taps.",
+    "Installer": "Install",
+    "Lundi": "Monday",
+    "Mardi": "Tuesday",
+    "Mercredi": "Wednesday",
+    "Jeudi": "Thursday",
+    "Vendredi": "Friday",
+    "Samedi": "Saturday",
+    "Dimanche": "Sunday",
     "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "Prices have been updated: please check your basket and pay again.",
     "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Several orders were just sent from this phone. For a new order, please pay online or call us.",
     "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "For an order of this amount, please pay online or call us.",
@@ -381,6 +423,26 @@ const TR = {
     "Préparation de votre commande…": "Preparando su pedido…",
     "Envoi…": "Enviando…",
     "Payé en ligne": "Pagado en línea",
+    "Précommande en ligne possible": "Pedido anticipado en línea posible",
+    "Heure de retrait (précommande)": "Hora de recogida (pedido anticipado)",
+    "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Haz tu pedido por adelantado: elige la hora de recogida, paga en línea y estará listo a tiempo.",
+    "et précommander": "y pedir por adelantado",
+    "Précommande": "Pedido anticipado",
+    "Sans viande": "Sin carne",
+    "Plats sans viande": "Platos sin carne",
+    "Votre repas vous a plu ?": "¿Te ha gustado?",
+    "Un avis Google aide beaucoup notre petit snack. Merci !": "Una reseña en Google ayuda mucho a nuestro pequeño snack. ¡Gracias!",
+    "Installez Haythem Food": "Instala Haythem Food",
+    "Le snack sur votre écran d’accueil : votre commande en deux touches.": "El snack en tu pantalla de inicio: pide en dos toques.",
+    "Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.": "Toca « Compartir » y luego « Añadir a pantalla de inicio »: pide en dos toques.",
+    "Installer": "Instalar",
+    "Lundi": "Lunes",
+    "Mardi": "Martes",
+    "Mercredi": "Miércoles",
+    "Jeudi": "Jueves",
+    "Vendredi": "Viernes",
+    "Samedi": "Sábado",
+    "Dimanche": "Domingo",
     "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "Los precios se han actualizado: revisa tu cesta y vuelve a pagar.",
     "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "Se acaban de enviar varios pedidos desde este teléfono. Para un nuevo pedido, paga en línea o llámanos.",
     "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "Para un pedido de este importe, paga en línea o llámanos.",
@@ -558,6 +620,26 @@ const TR = {
     "Préparation de votre commande…": "جارٍ تجهيز طلبك…",
     "Envoi…": "جارٍ الإرسال…",
     "Payé en ligne": "مدفوع عبر الإنترنت",
+    "Précommande en ligne possible": "الطلب المسبق عبر الإنترنت متاح",
+    "Heure de retrait (précommande)": "وقت الاستلام (طلب مسبق)",
+    "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "اطلب مسبقاً الآن: اختر وقت الاستلام وادفع عبر الإنترنت، وسيكون جاهزاً في موعده.",
+    "et précommander": "والطلب مسبقاً",
+    "Précommande": "طلب مسبق",
+    "Sans viande": "بدون لحم",
+    "Plats sans viande": "أطباق بدون لحم",
+    "Votre repas vous a plu ?": "هل أعجبتك وجبتك؟",
+    "Un avis Google aide beaucoup notre petit snack. Merci !": "تقييمك على Google يساعد مطعمنا الصغير كثيراً. شكراً!",
+    "Installez Haythem Food": "ثبّت Haythem Food",
+    "Le snack sur votre écran d’accueil : votre commande en deux touches.": "المطعم على شاشتك الرئيسية: اطلب بلمستين.",
+    "Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.": "اضغط « مشاركة » ثم « إضافة إلى الشاشة الرئيسية »: اطلب بلمستين.",
+    "Installer": "تثبيت",
+    "Lundi": "الاثنين",
+    "Mardi": "الثلاثاء",
+    "Mercredi": "الأربعاء",
+    "Jeudi": "الخميس",
+    "Vendredi": "الجمعة",
+    "Samedi": "السبت",
+    "Dimanche": "الأحد",
     "Les prix ont été mis à jour : vérifiez votre panier puis payez à nouveau.": "تم تحديث الأسعار: يرجى مراجعة السلة ثم الدفع من جديد.",
     "Plusieurs commandes viennent d’être envoyées depuis ce téléphone. Pour une nouvelle commande, payez en ligne ou appelez-nous.": "تم إرسال عدة طلبات من هذا الهاتف للتو. لطلب جديد، ادفع عبر الإنترنت أو اتصل بنا.",
     "Pour une commande de ce montant, merci de payer en ligne ou de nous appeler.": "لطلب بهذا المبلغ، يرجى الدفع عبر الإنترنت أو الاتصال بنا.",
@@ -667,6 +749,14 @@ const DEFAULT_CFG = {
   bankName: '',
   bankNote: 'Communication : votre prénom + le numéro de commande',
   molOn: '1',
+  /* précommande quand c'est fermé (paiement en ligne) : '1' oui, '0' non ; délai minimum avant le retrait (min) */
+  preOn: '1',
+  preLead: 30,
+  /* temps de préparation par commande en cours (min), pour le temps d'attente affiché */
+  prepMin: 4,
+  /* repère « sans viande » : '0' caché tant que la liste n'a pas été vérifiée */
+  vegOn: '0',
+  vegList: 'Dürüm Falafels\nSandwich Falafels\nPanini Falafels\nTacos Falafels\nKapsalon Falafels\nAssiette Falafels\nSalade Caprice\nFrites petite\nFrites moyenne\nFrites grande\nDame blanche\nPâtisserie marocaine\nTiramisu maison',
   /* commande payée au comptoir : montant maximum (au-delà, paiement en ligne ou appel) ; 0 = pas de limite */
   cashMax: 120,
   molName: 'Payer en ligne',
@@ -1470,12 +1560,57 @@ function openNow() {
     const di = (d.getDay() + 6 + k) % 7;
     const h = String(String(getCfg('hours')).split(',')[di] || '').split('/')[0].trim();
     const t = h.match(/^(\d{1,2})[:h.](\d{2})/);
-    if (t) return { open: false, next: t[1].padStart(2, '0') + ':' + t[2], when: k === 1 ? T('demain') : T(DJ[di]).toLowerCase() };
+    if (t) return { open: false, next: t[1].padStart(2, '0') + ':' + t[2], when: k === 1 ? T('demain') : (lang === 'en' ? T(DJ[di]) : T(DJ[di]).toLowerCase()) };
   }
   return { open: false };
 }
-/* Phrase complète : « Fermé · Ouvre demain à 11:30 » */
-const closedTxt = o => T(getCfg('closedText')) + (o.next ? ' · ' + T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : '');
+/* ---- Précommande : quand c'est fermé, le client choisit une heure de retrait à la prochaine ouverture
+   (jusqu'à 3 jours), paie en ligne, et la cuisine voit la commande avec « 📅 Précommande ».
+   Seulement en mode « Auto » (pas quand le snack est fermé à la main) et si le paiement en ligne est actif. */
+/* Repère « sans viande » : plats listés dans les réglages (un par ligne), affiché seulement si activé */
+const VEG = { k: null, s: new Set() };
+const isVeg = it => {
+  if (String(getCfg('vegOn')) !== '1' || !it) return false;
+  const k = String(getCfg('vegList') || '');
+  if (VEG.k !== k) { VEG.k = k; VEG.s = new Set(k.split(/\n|;/).map(x => norm(x).trim()).filter(Boolean)); }
+  return VEG.s.has(norm(full(it)).trim()) || VEG.s.has(norm(it.n).trim());
+};
+const PRE_DJ = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const p2 = n => String(n).padStart(2, '0');
+function preSlots() {
+  if (String(getCfg('preOn')) === '0' || !molOn() || opnMode() !== 'auto' || openNow().open) return [];
+  const bx = bxlNow(), now = bx.getHours() * 60 + bx.getMinutes(), H = String(getCfg('hours')).split(',');
+  const lead = Math.max(15, Math.round(+getCfg('preLead') || 30));
+  for (let k = 0; k <= 3; k++) {
+    const dd = new Date(bx.getFullYear(), bx.getMonth(), bx.getDate() + k), di = (dd.getDay() + 6) % 7;
+    const out = [];
+    String(H[di] || '').split('/').forEach(x => {
+      const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
+      if (!t) return;
+      const a = +t[1] * 60 + +t[2]; let b = +t[3] * 60 + +t[4]; if (b <= a) b += 1440;
+      for (let m = a + 15; m <= b - 15; m += 15) { const abs = k * 1440 + m; if (abs >= now + lead) out.push(abs); }
+    });
+    if (!out.length) continue;
+    return out.slice(0, 48).map(abs => {
+      const dk = Math.floor(abs / 1440), mm = abs % 1440, day = new Date(bx.getFullYear(), bx.getMonth(), bx.getDate() + dk);
+      const hm = p2(Math.floor(mm / 60)) + ':' + p2(mm % 60), dn = PRE_DJ[(day.getDay() + 6) % 7];
+      const lbl = dk === 0 ? T('aujourd’hui') : dk === 1 ? T('demain') : T(dn);
+      return {
+        v: lbl.charAt(0).toUpperCase() + lbl.slice(1) + ' ' + hm,
+        ab: T(dn) + ' ' + hm,   /* pour le suivi du client : jour en toutes lettres (reste juste le lendemain) */
+        fr: dn + ' ' + p2(day.getDate()) + '/' + p2(day.getMonth() + 1) + ' · ' + hm,   /* pour la cuisine : jour et date en clair */
+        pt: Date.now() + (abs - now) * 6e4 - bx.getSeconds() * 1e3,
+        day: day.getFullYear() + '-' + p2(day.getMonth() + 1) + '-' + p2(day.getDate())
+      };
+    });
+  }
+  return [];
+}
+const isPre = () => !openNow().open && preSlots().length > 0;
+/* créneau choisi (le premier si aucun ou s'il n'existe plus) */
+const preSel = () => { const ps = preSlots(); return ps.find(x => x.v === when) || ps[0] || null; };
+/* Phrase complète : « Fermé · Ouvre demain à 11:30 » (+ « précommande possible ») */
+const closedTxt = o => T(getCfg('closedText')) + (o.next ? ' · ' + T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : '') + (o.next && preSlots().length ? ' · ' + T('Précommande en ligne possible') : '');
 
 /* ---- Grande bannière publicitaire animée ---- */
 let banT = null, banI = 0;
@@ -1631,7 +1766,7 @@ function build() {
   const vis = cats.filter(c => !c.hide && c.items.length);
   $('#chips').innerHTML = vis.map(c => `<button class="chip" data-k="c${c.i}">${c.e} ${esc(T(c.l))}</button>`).join('');
   trkDraw();
-  $('#carte').innerHTML = (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${accNoteFor(c.n) ? `<p class="nt">${esc(accNoteFor(c.n))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
+  $('#carte').innerHTML = (String(getCfg('vegOn')) === '1' ? `<button type="button" class="vgf" data-x="vgf">🌱 ${esc(T('Plats sans viande'))}</button>` : '') + (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${accNoteFor(c.n) ? `<p class="nt">${esc(accNoteFor(c.n))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}${isVeg(it) ? ' veg' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ') + (isVeg(it) ? ' sans viande vegetarien vegetarian vegetarisch vegetariano ' + T('Sans viande') : '')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}${isVeg(it) ? `<em class="vg" title="${esc(T('Sans viande'))}">🌱</em>` : ''}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
 }
 
 const ctl = id => {
@@ -1838,8 +1973,8 @@ function closeMin() {
 /* Heures de retrait proposées : toutes les 15 minutes, de « dans 15 min » jusqu'à 10 min avant la fermeture (20 au maximum) */
 const WL = () => {
   const a = [T('Dès que possible')];
-  /* fermé : pas d'heures avant l'ouverture, la commande partira dès l'ouverture */
-  if (!openNow().open) return a;
+  /* fermé : précommande sur les créneaux de la prochaine ouverture (sinon rien) */
+  if (!openNow().open) { const ps = preSlots(); return ps.length ? ps.map(x => x.v) : a; }
   const c = opnMode() === 'auto' ? closeMin() : null;
   let bx;
   try { bx = bxlNow(); } catch (e) { bx = new Date(); }
@@ -1910,17 +2045,20 @@ async function noClean() {
   } catch (e) {}
 }
 function toOrder(n, off) {
-  return { no: noFmt(n), nn: n, off: off ? 1 : 0, mode, pay: payOf(), w: when || 'Dès que possible', g: gnote, nom, t: Date.now(), st: 0, ...(PAID ? { pd: { id: PAID.id, a: PAID.a } } : {}), l: L.map(l => ({ q: l.q, n: lineN(l), d: dsc(l), p: unit(l) * l.q })) };
+  const ps = isPre() ? preSel() : null;
+  return { no: noFmt(n), nn: n, off: off ? 1 : 0, mode, pay: payOf(), w: ps ? ps.fr : (when || 'Dès que possible'), ...(ps ? { pre: 1, pt: ps.pt } : {}), g: gnote, nom, t: Date.now(), st: 0, ...(PAID ? { pd: { id: PAID.id, a: PAID.a } } : {}), l: L.map(l => ({ q: l.q, n: lineN(l), d: dsc(l), p: unit(l) * l.q })) };
 }
 function draw() {
+  const PRE = isPre(), OPEN = openNow().open;
+  if (PRE) { const ps = preSlots(); if (!ps.some(x => x.v === when)) when = ps[0].v; pay = getCfg('molName'); }
   $('#tk').innerHTML = `<div class="th"><h3>${T('Ma commande')}</h3><div style="display:flex;gap:8px">${L.length ? `<button class="chip clr" data-x="clr">🗑 ${esc(T('Vider'))}</button>` : ''}<button class="chip" data-x="cld">✕</button></div></div>
-<div class="seg"><button class="${mode === 'Sur place' ? 'on' : ''}" data-x="mode|Sur place">${T('Sur place')}</button><button class="${mode === 'À emporter' ? 'on' : ''}" data-x="mode|À emporter">${T('À emporter')}</button></div><h4>${T('Heure de retrait')}</h4><div class="opts whs">${WL().map((w, j) => `<button class="${whenL() === w ? 'on' : ''}${j ? '' : ' asap'}" data-x="wh|${w}">${j ? '<i class="whc"></i>' : '⚡ '}${w}</button>`).join('')}</div>
+<div class="seg"><button class="${mode === 'Sur place' ? 'on' : ''}" data-x="mode|Sur place">${T('Sur place')}</button><button class="${mode === 'À emporter' ? 'on' : ''}" data-x="mode|À emporter">${T('À emporter')}</button></div><h4>${T(PRE ? 'Heure de retrait (précommande)' : 'Heure de retrait')}</h4>${OPEN && whenL() === T('Dès que possible') ? `<p class="wte" id="wte"${WTE.m ? '' : ' hidden'}>⏱ ${esc(T('Prête dans environ'))} <b>${WTE.m || ''}</b> min</p>` : ''}<div class="opts whs">${WL().map((w, j) => `<button class="${whenL() === w ? 'on' : ''}${j || PRE ? '' : ' asap'}" data-x="wh|${w}">${j || PRE ? '<i class="whc"></i>' : '⚡ '}${w}</button>`).join('')}</div>
 <input id="nm" required autocomplete="given-name" placeholder="${T('Votre prénom (pour vous appeler)')} *" value="${esc(nom)}" oninput="nom=this.value;if(this.value.trim())this.classList.remove('err')">${WAON ? `<input id="wt" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(T('WA_PH'))}" value="${esc(wtel)}" oninput="wtel=this.value">` : ''}
 ${L.length ? L.map((l, i) => `<div class="ln"><span>${esc(lineNT(l))}<em>${esc(dscT(l).join(' · '))}</em><b>${eur(unit(l) * l.q)}</b></span><div class="ctl">${(opt(I[l.id]) || vrs(I[l.id]).length) ? `<button class="lnx" data-x="ced|${i}" title="${esc(T('Modifier'))}" aria-label="${esc(T('Modifier'))}">✏️</button>` : ''}<button class="lnx" data-x="crm|${i}" title="${esc(T('Retirer'))}" aria-label="${esc(T('Retirer'))}">🗑</button><button data-x="ln|${i}|-1">−</button><b>${l.q}</b><button data-x="ln|${i}|1">+</button></div></div>`).join('') : `<p class="nt">${T('Votre panier est vide.')}</p>${(st('hflast') || []).some(l => I[l.id] && !I[l.id].out) ? `<button class="btn g" style="width:100%;margin-bottom:10px" data-x="re">🔁 ${esc(T('Recommander ma dernière commande'))}</button>` : ''}`}
 ${upsell()}${loyLine()}<textarea id="gn" rows="2" placeholder="${T('Remarque pour la commande')}" oninput="gnote=this.value">${esc(gnote)}</textarea><div class="tot"><span>${T('Total')}</span><span>${eur(tot())}</span></div>
-${(() => { const o = openNow(); return o.open ? '' : `<p class="shutn">🔴 <b>${esc(T('Nous sommes fermés'))}</b> · ${esc(o.next ? T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : T('Réouverture bientôt'))}<em>${esc(T('Votre panier est gardé : revenez à l’ouverture pour l’envoyer.'))}</em></p>`; })()}
-<h4>${esc(T(getCfg('payTitle')))}</h4><div class="opts">${PAYS().map(p => `<button class="${payOf() === p[1] ? 'on' : ''}" data-x="pay|${esc(p[1])}">${esc(p[0])} ${esc(T(p[1]))}</button>`).join('')}</div>${payBox()}
-<button class="btn" style="width:100%;margin-top:12px" data-x="send" ${L.length && openNow().open ? '' : 'disabled'}>${openNow().open ? (isMol() && L.length ? '⚡ ' + T('Payer') + ' ' + eur(tot()) + ' ' + T('et commander') : T('Valider ma commande')) : T('Fermé · commande impossible')}</button>`;
+${(() => { const o = openNow(); return o.open ? '' : `<p class="shutn${PRE ? ' pren' : ''}">${PRE ? '🌙' : '🔴'} <b>${esc(T('Nous sommes fermés'))}</b> · ${esc(o.next ? T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : T('Réouverture bientôt'))}<em>${esc(T(PRE ? 'Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.' : 'Votre panier est gardé : revenez à l’ouverture pour l’envoyer.'))}</em></p>`; })()}
+<h4>${esc(T(getCfg('payTitle')))}</h4><div class="opts">${PAYS().filter(p => !PRE || p[1] === getCfg('molName')).map(p => `<button class="${payOf() === p[1] ? 'on' : ''}" data-x="pay|${esc(p[1])}">${esc(p[0])} ${esc(T(p[1]))}</button>`).join('')}</div>${payBox()}
+<button class="btn" style="width:100%;margin-top:12px" data-x="send" ${L.length && (OPEN || PRE) ? '' : 'disabled'}>${OPEN ? (isMol() && L.length ? '⚡ ' + T('Payer') + ' ' + eur(tot()) + ' ' + T('et commander') : T('Valider ma commande')) : PRE ? '⚡ ' + T('Payer') + ' ' + eur(tot()) + ' ' + T('et précommander') : T('Fermé · commande impossible')}</button>`;
   /* l'heure choisie reste visible dans la rangée (qui défile de gauche à droite) */
   const ws = $('#tk .whs .on'); if (ws) ws.parentNode.scrollLeft = ws.offsetLeft - (ws.parentNode.clientWidth - ws.offsetWidth) / 2;
 }
@@ -2058,16 +2196,17 @@ async function payGo() {
   if (!L.length || payGo.b) return;
   payGo.b = 1;
   await opnTick(1);
-  if (!openNow().open) { payGo.b = 0; toast('🔴 ' + T('Nous sommes fermés')); draw(); return; }
+  const PRE = isPre(), PS = PRE ? preSel() : null;
+  if (!openNow().open && !PS) { payGo.b = 0; toast('🔴 ' + T('Nous sommes fermés')); draw(); return; }
   const bt = $('#tk [data-x="send"]');
   if (bt) { bt.disabled = true; bt.textContent = T('Ouverture du paiement…'); }
-  const keep = { L: L.map(l => ({ ...l })), mode, nom, pay, when, gnote, a: +tot().toFixed(2), t: Date.now() };
+  const keep = { L: L.map(l => ({ ...l })), mode, nom, pay, when, gnote, a: +tot().toFixed(2), t: Date.now(), ...(PS ? { pt: PS.pt, pw: PS.ab } : {}) };
   try {
     const ret = location.origin + location.pathname + '?pay=1';
     const r = await fetch(getCfg('molFn'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
       /* la commande part avec le paiement : elle sera envoyée en cuisine dès que Mollie confirme,
          même si le client ferme la page après avoir payé */
-      body: JSON.stringify({ amount: keep.a, desc: getCfg('title') + (nom ? ' · ' + nom : ''), ret, o: toOrder(0, 0), nc: noCfg(), day: bday() }) });
+      body: JSON.stringify({ amount: keep.a, desc: getCfg('title') + (nom ? ' · ' + nom : ''), ret, o: toOrder(0, 0), nc: noCfg(), day: PS ? PS.day : bday() }) });
     const j = await r.json();
     if (j && j.error === 'price') {
       payGo.b = 0;
@@ -2103,7 +2242,7 @@ async function payBack(n) {
     const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(orderText(r.no));
     if (window.hfPopBump) try { hfPopBump(lines); } catch (e) {}
     st('hflast', L.map(l => ({ ...l })));
-    st('hfo', { k: r.k, no: r.no, t: Date.now(), st: 0, wa, pd: { id: k.id, a: r.amount }, loy: '' }); waSub(r.k);
+    st('hfo', { k: r.k, no: r.no, t: Date.now(), st: 0, wa, pd: { id: k.id, a: r.amount }, loy: '', ...(k.pt ? { pt: k.pt, pw: k.pw } : {}) }); waSub(r.k);
     L = []; when = ''; gnote = ''; upd(); closeD(); applySiteSettings(); ocDraw();
     toast('✅ ' + T('Paiement accepté') + ' · ' + eur(r.amount));
   } else if (r && r.paid && r.known === false) {
@@ -2307,7 +2446,7 @@ function ocDraw() {
   el.innerHTML = `<div class="occ"><button class="pvx" data-x="occ" aria-label="${esc(T('Fermer'))}">✕</button>
 <small>✔ ${esc(T('Commande envoyée'))}</small><p class="ocl">${esc(T('Votre numéro de commande'))}</p><div class="ocn${s >= 2 ? ' rdy' : ''}">${o.no}</div>
 ${o.k ? `<div class="ocs">${STL().map((t, i) => `<span class="${i <= s ? 'on' : ''}">${['📨', '👨‍🍳', '✅'][i]} ${esc(t)}</span>`).join('')}</div>` : ''}
-<p>${esc(s === 3 ? T('Bon appétit !') : s === 2 ? T('Votre commande est prête !') : T('Présentez ce numéro au comptoir.'))}</p>
+${o.pt && s < 2 ? `<p class="loy">📅 ${esc(T('Précommande'))} · <b>${esc(o.pw || '')}</b></p>` : ''}<p>${esc(s === 3 ? T('Bon appétit !') : s === 2 ? T('Votre commande est prête !') : T('Présentez ce numéro au comptoir.'))}</p>
 ${o.pd ? `<p class="loy">✅ ${esc(T('Payé en ligne'))} · <b>${eur(o.pd.a)}</b></p>` : ''}${o.loy ? `<p class="loy">${esc(o.loy)}</p>` : ''}
 ${o.k && s < 2 && o.wn ? `<p class="loy">${esc(T('WA_OK'))}</p>` : ''}${o.k && s < 2 && o.np ? `<p class="loy">🔔 ${esc(T('Vous serez prévenu dès que c’est prêt ✅'))}</p>` : o.k && s < 2 && cpOk() ? `<button class="btn g" style="width:100%;margin-bottom:8px" data-x="cpush">🔔 ${esc(T('Me prévenir quand c’est prêt'))}</button>` : ''}
 ${o.wa && s < 2 ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener">📲 ${esc(T('Envoyer aussi sur WhatsApp'))}</a>` : ''}
@@ -2323,7 +2462,7 @@ async function trkTick() {
   const o = st('hfo');
   if (!o) return;
   if (hfoBad(o)) { st('hfo', null); trkDraw(); return; }
-  if (Date.now() - o.t > 108e5 || (o.done && Date.now() - o.done > 6e5)) { st('hfo', null); trkDraw(); return; }
+  if (Date.now() - Math.max(o.t, o.pt || 0) > 108e5 || (o.done && Date.now() - o.done > 6e5)) { st('hfo', null); trkDraw(); return; }
   if (o.done || !o.k || document.hidden || document.body.classList.contains('k') || document.body.classList.contains('f')) return;
   let r;
   try {
@@ -2351,7 +2490,19 @@ function reorder() {
   upd();
   openD();
 }
-const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); }, closeD = () => $('#dr').classList.remove('on');
+/* Temps d'attente avant de commander : commandes en cours sur le tableau public (une lecture, gardée 1 min) */
+async function wteGet() {
+  if (wteGet.b || !openNow().open || Date.now() - WTE.t < 6e4) return;
+  const DB = getDB(); if (!DB) return;
+  wteGet.b = 1;
+  try {
+    const all = (await (await fetch(DB + '/board.json')).json()) || {};
+    const n = Object.values(all).filter(x => x && (x.st || 0) < 2 && x.t > Date.now() - 3 * 36e5 && x.t <= Date.now()).length;
+    WTE.m = Math.max(5, Math.round((n + 1) * Math.max(1, +getCfg('prepMin') || 4) + 3)); WTE.t = Date.now();
+    const e = $('#wte'); if (e) { e.querySelector('b').textContent = WTE.m; e.hidden = false; }
+  } catch (e) {} finally { wteGet.b = 0; }
+}
+const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); wteGet(); }, closeD = () => $('#dr').classList.remove('on');
 
 /* ---- Gestion des clics ---- */
 document.addEventListener('click', e => {
@@ -2390,6 +2541,7 @@ document.addEventListener('click', e => {
     else if (a === 'mode') { mode = b; draw(); }
     else if (a === 'pay') { pay = b; draw(); }
     else if (a === 'wh') { when = b; draw(); }
+    else if (a === 'vgf') { const q = $('#q'); if (q) { q.value = q.value === T('Sans viande') ? '' : T('Sans viande'); q.dispatchEvent(new Event('input', { bubbles: true })); (q.closest('.nav') || q).scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
     else if (a === 'ln') { L[+b].q += +c; if (L[+b].q < 1) L.splice(+b, 1); upd(); }
     else if (a === 'cld') closeD();
     else if (a === 'send') { if (!needNom()) return; if (upNeed()) { upAsk = 1; upSheet(); } else orderGo(); }
@@ -2438,7 +2590,7 @@ const BOARD = o => ({ no: o.no, nn: o.nn != null ? o.nn : null, st: o.st || 0, t
 let BSIG = '', BSYNC = 0;
 async function boardSync(list) {   /* appareil de la cuisine : met le tableau public à jour (sans données privées) */
   const DB = getDB(); if (!DB || !WK() || Date.now() - BSYNC < 4000) return;
-  const want = {}; list.filter(o => o.t > Date.now() - 864e5).forEach(o => { want[o.k] = BOARD(o); });
+  const want = {}; list.filter(o => oT(o) > Date.now() - 864e5 && Date.now() >= oT(o)).forEach(o => { want[o.k] = BOARD(o); });
   const sig = JSON.stringify(want); if (sig === BSIG) return;
   BSYNC = Date.now();
   try {
@@ -2645,7 +2797,9 @@ const beep = () => {
 };
 /* le son n'est préparé que sur les écrans cuisine / attente (sur le site client, il ralentissait chaque premier toucher) */
 document.addEventListener('click', () => { if (window.HF_SCREEN || SCRP || document.body.classList.contains('k') || document.body.classList.contains('f')) audio(); });
-const mins = o => Math.max(0, Math.floor((Date.now() - o.t) / 60000));
+/* précommande : la commande « compte » à partir de 20 min avant l'heure de retrait (chrono, retard, ordre, écran d'attente) */
+const oT = o => (o && o.pre && o.pt ? Math.max(o.t, o.pt - 20 * 6e4) : (o ? o.t : 0));
+const mins = o => Math.max(0, Math.floor((Date.now() - oT(o)) / 60000));
 function kstat(ok) {
   let b = document.getElementById('kst');
   if (!b) {
@@ -2672,7 +2826,7 @@ function kdraw(force) {
     if (kb && !WK()) { if (!w) { w = document.createElement('button'); w.id = 'kwk'; w.type = 'button'; w.className = 'chip'; w.style.cssText = 'background:#e5484d;color:#fff;border:0;font-weight:700'; w.textContent = '🔒 Mot de passe Firebase manquant'; w.onclick = () => toast(KLOCK); kb.appendChild(w); } }
     else if (w) w.remove();
   } catch (e) {}
-  const q = KO.filter(o => o.t > Date.now() - 864e5).sort((a, b) => a.t - b.t);
+  const q = KO.filter(o => oT(o) > Date.now() - 864e5).sort((a, b) => oT(a) - oT(b));
   /* on ne redessine que si une commande a changé (ou chaque minute pour les chronos) :
      sinon un bouton touché pendant le rafraîchissement (toutes les 2,5 s) pouvait être perdu */
   const sig = Math.floor(Date.now() / 60000) + '|' + q.map(o => o.k + ':' + (o.st || 0) + ':' + (o.pd ? JSON.stringify(KPAY[o.pd.id] || 0) : '')).join(',');
@@ -2683,7 +2837,7 @@ function kdraw(force) {
     $('#n' + s).textContent = a.length;
     $('#k' + s).innerHTML = a.length ? a.map(o => {
       const m = mins(o), cl = ['', 'prep', 'rdy'][s];
-      return `<div class="kd ${cl} ${s < 2 && m >= 20 ? 'late' : s < 2 && m >= 10 ? 'warn' : ''}"><div class="kh"><span class="kn">${esc(String(o.no))}</span>${o.src === 'borne' ? '<span class="km" style="background:#0e7490">🖥️ Borne</span>' : ''}${o.off ? `<span class="km" style="background:#e5484d" title="Numéro donné hors ligne : à vérifier">📵 ${esc('hors ligne')}</span>` : ''}<span class="km ${o.mode === 'À emporter' ? 'em' : ''}">${esc(o.mode || 'Sur place')}</span>${kPrice(o)}${o.pd ? kPaid(o) : o.pay ? `<span class="km" style="background:#1f9d55">💳 ${esc(o.pay)}</span>` : ''}${o.w ? `<span class="km" style="background:#7a4fd0">🕒 ${esc(o.w)}</span>` : ''}<time>${m} min</time></div>${o.nom ? `<div style="color:var(--mu)">${esc(o.nom)}</div>` : ''}${(o.l || []).map(l => `<div class="kli"><b>${esc(String(l.q))}×</b><div>${esc(l.n)}${l.d && l.d.length ? `<em>${esc(l.d.join(' · '))}</em>` : ''}</div></div>`).join('')}${o.g ? `<div class="kli"><b>📝</b><div>${esc(o.g)}</div></div>` : ''}<div class="ka"><button class="btn g kbk" title="Imprimer le ticket" aria-label="Imprimer le ticket" onclick="kprint('${o.k}')">🖨</button>${s < 2 ? `<button class="btn g kbk kx" title="Annuler la commande" aria-label="Annuler la commande" onclick="kcancel('${o.k}')">✕</button>` : ''}${s ? `<button class="btn g kbk" title="Revenir à l’étape précédente" aria-label="Revenir à l’étape précédente" onclick="mv('${o.k}',${s - 1},this)">↩</button>` : ''}<button class="btn" onclick="mv('${o.k}',${s + 1},this)">${['Lancer ▶', 'Prête ✔', 'Servie'][s]}</button></div></div>`;
+      return `<div class="kd ${cl} ${s < 2 && m >= 20 ? 'late' : s < 2 && m >= 10 ? 'warn' : ''}"><div class="kh"><span class="kn">${esc(String(o.no))}</span>${o.src === 'borne' ? '<span class="km" style="background:#0e7490">🖥️ Borne</span>' : ''}${o.off ? `<span class="km" style="background:#e5484d" title="Numéro donné hors ligne : à vérifier">📵 ${esc('hors ligne')}</span>` : ''}<span class="km ${o.mode === 'À emporter' ? 'em' : ''}">${esc(o.mode || 'Sur place')}</span>${kPrice(o)}${o.pd ? kPaid(o) : o.pay ? `<span class="km" style="background:#1f9d55">💳 ${esc(o.pay)}</span>` : ''}${o.pre ? `<span class="km" style="background:#b8860b">📅 Précommande</span>` : ''}${o.w ? `<span class="km" style="background:#7a4fd0">🕒 ${esc(o.w)}</span>` : ''}<time>${o.pre && Date.now() < oT(o) ? 'pour ' + esc(hhmm(o.pt)) : m + ' min'}</time></div>${o.nom ? `<div style="color:var(--mu)">${esc(o.nom)}</div>` : ''}${(o.l || []).map(l => `<div class="kli"><b>${esc(String(l.q))}×</b><div>${esc(l.n)}${l.d && l.d.length ? `<em>${esc(l.d.join(' · '))}</em>` : ''}</div></div>`).join('')}${o.g ? `<div class="kli"><b>📝</b><div>${esc(o.g)}</div></div>` : ''}<div class="ka"><button class="btn g kbk" title="Imprimer le ticket" aria-label="Imprimer le ticket" onclick="kprint('${o.k}')">🖨</button>${s < 2 ? `<button class="btn g kbk kx" title="Annuler la commande" aria-label="Annuler la commande" onclick="kcancel('${o.k}')">✕</button>` : ''}${s ? `<button class="btn g kbk" title="Revenir à l’étape précédente" aria-label="Revenir à l’étape précédente" onclick="mv('${o.k}',${s - 1},this)">↩</button>` : ''}<button class="btn" onclick="mv('${o.k}',${s + 1},this)">${['Lancer ▶', 'Prête ✔', 'Servie'][s]}</button></div></div>`;
     }).join('') : '<div class="emp">Aucune commande</div>';
   });
   $('#kclk').textContent = new Date().toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
@@ -2747,7 +2901,7 @@ const KLATE = new Set();
 function klate() {
   if (!document.body.classList.contains('k')) return;
   const lim = Math.max(5, +getCfg('kLate') || 15);
-  const late = KO.filter(o => (o.st || 0) < 2 && mins(o) >= lim && o.t > Date.now() - 864e5 && !KLATE.has(o.k));
+  const late = KO.filter(o => (o.st || 0) < 2 && mins(o) >= lim && oT(o) > Date.now() - 864e5 && Date.now() >= oT(o) && !KLATE.has(o.k));
   if (!late.length) return;
   late.forEach(o => KLATE.add(o.k));
   try { audio(); SOUNDS.alerte(0); SOUNDS.alerte(.7); } catch (e) {}
@@ -3216,6 +3370,28 @@ window.showAdmTab = (tab, btn) => {
         <button type="button" class="${String(getCfg('upAsk')) === '0' ? 'on' : ''}" onclick="setCfg('upAsk','0');showAdmTab('opt')">🚫 Désactivée</button>
       </div>
 
+      <h4>📅 Précommande quand c’est fermé</h4>
+      <p class="nt">Le client choisit une heure de retrait à la prochaine ouverture et paie en ligne (obligatoire). La cuisine voit « 📅 Précommande » ; la commande passe dans la file 20 min avant l’heure de retrait. Désactivée automatiquement si le snack est mis « Fermé » à la main ou si le paiement en ligne est coupé.</p>
+      <div class="seg">
+        <button type="button" class="${String(getCfg('preOn')) !== '0' ? 'on' : ''}" onclick="setCfg('preOn','1');showAdmTab('opt')">✅ Activée</button>
+        <button type="button" class="${String(getCfg('preOn')) === '0' ? 'on' : ''}" onclick="setCfg('preOn','0');showAdmTab('opt')">🚫 Désactivée</button>
+      </div>
+      <label>Délai minimum entre la précommande et le retrait (minutes)</label>
+      <input id="c_preLead" type="number" min="15" max="240" step="5" inputmode="numeric" value="${esc(getCfg('preLead'))}">
+
+      <h4>⏱ Temps d’attente affiché</h4>
+      <label>Minutes de préparation par commande en cours (le panier affiche « Prête dans environ … min »)</label>
+      <input id="c_prepMin" type="number" min="1" max="30" step="1" inputmode="numeric" value="${esc(getCfg('prepMin'))}">
+
+      <h4>🌱 Repère « sans viande »</h4>
+      <p class="nt">Pastille 🌱 sur les plats listés + bouton « Plats sans viande » en haut de la carte. ⚠️ Vérifiez la liste avant d’activer : par exemple, si les frites ou les falafels cuisent dans de la graisse de bœuf, retirez-les.</p>
+      <div class="seg">
+        <button type="button" class="${String(getCfg('vegOn')) === '1' ? 'on' : ''}" onclick="setCfg('vegOn','1');showAdmTab('opt')">✅ Affiché</button>
+        <button type="button" class="${String(getCfg('vegOn')) !== '1' ? 'on' : ''}" onclick="setCfg('vegOn','0');showAdmTab('opt')">🚫 Caché</button>
+      </div>
+      <label>Plats sans viande (un par ligne, nom comme sur la carte)</label>
+      <textarea id="c_vegList" rows="6">${esc(getCfg('vegList'))}</textarea>
+
       <h4>🌯 Choix Dürüm ou Sandwich</h4>
       <p class="nt">Proposé au client dès qu'il compose un plat de la catégorie indiquée. Laissez les choix vides pour supprimer cette étape.</p>
       <label>Catégorie concernée</label>
@@ -3556,6 +3732,9 @@ window.saveOptCfg = () => {
   CF.cfg.noOff = Math.max(1, Math.round(parseFloat($('#c_noOff').value)) || 900);
   CF.cfg.dp = parseFloat($('#c_dp').value) || 1.5;
   if ($('#c_cashMax')) CF.cfg.cashMax = Math.max(0, Math.round(parseFloat($('#c_cashMax').value) || 0));
+  if ($('#c_preLead')) CF.cfg.preLead = Math.min(240, Math.max(15, Math.round(parseFloat($('#c_preLead').value) || 30)));
+  if ($('#c_prepMin')) CF.cfg.prepMin = Math.min(30, Math.max(1, Math.round(parseFloat($('#c_prepMin').value) || 4)));
+  if ($('#c_vegList')) CF.cfg.vegList = $('#c_vegList').value.trim();
   CF.cru = $('#c_cru').value.split(',').map(s => s.trim()).filter(Boolean);
   CF.drk = $('#c_drk').value.split(',').map(s => s.trim()).filter(Boolean);
   CF.pays = (CF.pays || []).filter(p => p && String(p.n || '').trim());

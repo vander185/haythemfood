@@ -544,6 +544,71 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('#hfst.on')) shide(); });
   window.hfStats = p => sshow(({ 1: 'd', 7: 'w', 30: 'm' })[p] || p || 'd');
 
+  /* ---------- 6 & 7. Petits messages clients : avis Google à la visite suivante, « Installer l'appli » ----------
+     Un seul message par visite, jamais pendant une fenêtre ouverte, jamais sur les écrans cuisine / attente.
+     Affiché quelques secondes après le chargement (aucun effet sur l'ouverture du site). */
+  const cust = () => !window.HF_SCREEN && !document.body.classList.contains('k') && !document.body.classList.contains('f') && !/^#(cuisine|file|admin)/i.test(location.hash);
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  const iosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|opios/i.test(navigator.userAgent);
+  let BIP = null, NDG = 0;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); BIP = e; });
+  addEventListener('appinstalled', () => { st('hfinst', { x: 1, t: Date.now() }); ndgOff(); });
+  function ndgOff() { const n = $('#ndg'); if (n) { n.classList.remove('on'); setTimeout(() => n.remove(), 400); } }
+  function ndgShow(ico, title, text, act, onAct, onClose) {
+    if (NDG || !cust()) return false;
+    if ($('.ov.on') || $('#dr.on')) return false;   /* une fenêtre est ouverte : on n'insiste pas, ce sera pour une autre visite */
+    NDG = 1;
+    const n = document.createElement('div');
+    n.id = 'ndg'; n.className = 'ndg'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-live', 'polite');
+    n.innerHTML = `<button type="button" class="ndx" aria-label="${esc(tt('Fermer'))}">✕</button><div class="ndi" aria-hidden="true">${ico}</div><div class="ndt"><b>${esc(title)}</b><span>${esc(text)}</span></div>${act ? `<button type="button" class="btn ndb">${esc(act)}</button>` : ''}`;
+    const bar = $('#bar'); n.style.bottom = `calc(env(safe-area-inset-bottom,0px) + ${bar && bar.classList.contains('on') ? bar.offsetHeight + 22 : 14}px)`;
+    document.body.appendChild(n);
+    requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('on')));
+    n.addEventListener('click', e => {
+      if (e.target.closest('.ndx')) { ndgOff(); if (onClose) onClose(); }
+      else if (e.target.closest('.ndb')) { ndgOff(); onAct(); }
+    });
+    return true;
+  }
+  /* 6. Avis Google : la commande prête ou servie est notée, le message vient à la visite suivante (au moins 45 min après) */
+  const RV = () => getCfg('review');
+  function rvMark() {
+    const o = st('hfo');
+    if (o && o.k && (o.done || (o.st || 0) >= 2)) { const r = st('hfrv'); if (!r || r.k !== o.k) st('hfrv', { k: o.k, t: Date.now() }); }
+  }
+  document.addEventListener('click', e => {   /* avis déjà donné depuis le suivi de commande : on ne redemande pas */
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && RV() && a.href === RV()) { const r = st('hfrv') || {}; r.x = 1; r.t = r.t || Date.now(); st('hfrv', r); }
+  }, true);
+  function rvNudge() {
+    const r = st('hfrv'), url = RV();
+    if (!r || r.x || r.s || !/^https?:\/\//i.test(url)) return false;
+    const age = Date.now() - r.t;
+    if (age < 45 * 6e4 || age > 7 * 864e5) return false;
+    return ndgShow('⭐', tt('Votre repas vous a plu ?'), tt('Un avis Google aide beaucoup notre petit snack. Merci !'), tt('Donner un avis'),
+      () => { r.x = 1; st('hfrv', r); window.open(url, '_blank', 'noopener'); }, () => { r.s = 1; st('hfrv', r); }) && (r.s = 1, st('hfrv', r), true);
+  }
+  /* 7. Installer l'appli : à partir de la 2e visite ou après une commande, 3 fois au plus, plus rien pendant 30 jours après « ✕ » */
+  function instNudge(force) {
+    if (standalone()) return false;
+    const i = st('hfinst') || { n: 0 };
+    if (i.x || (i.n || 0) >= 3 || (i.no && Date.now() - i.no < 30 * 864e5)) return false;
+    if (!force && (+(st('hfvis') || 0)) < 2) return false;
+    if (!BIP && !iosSafari) return false;
+    const ok = ndgShow('📲', tt('Installez Haythem Food'), BIP ? tt('Le snack sur votre écran d’accueil : votre commande en deux touches.') : tt('Touchez « Partager » puis « Sur l’écran d’accueil » : votre commande en deux touches.'),
+      BIP ? tt('Installer') : '', async () => { try { BIP.prompt(); const c = await BIP.userChoice; if (c && c.outcome === 'accepted') i.x = 1; } catch (e) {} BIP = null; st('hfinst', i); },
+      () => { i.no = Date.now(); st('hfinst', i); });
+    if (ok) { i.n = (i.n || 0) + 1; st('hfinst', i); }
+    return ok;
+  }
+  if (cust()) {
+    try { if (!sessionStorage.getItem('hfvs')) { sessionStorage.setItem('hfvs', '1'); st('hfvis', (+(st('hfvis') || 0)) + 1); } } catch (e) {}
+    rvMark(); setInterval(() => { if (st('hfo')) rvMark(); }, 30000);
+    setTimeout(() => { if (!rvNudge()) instNudge(); }, 9000);
+    /* juste après une commande (fenêtre de suivi fermée) : bon moment pour proposer l'appli */
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-x="occ"]') && st('hfo')) setTimeout(() => instNudge(1), 1500); });
+  }
+
   try { deco(); } catch (e) {}
   loadPop(); setInterval(loadPop, 600000);
 })();
