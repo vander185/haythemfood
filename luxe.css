@@ -942,3 +942,19 @@ html.light .ndg .ndt b{color:#7a5a0c}
   background:linear-gradient(160deg,var(--lx-card2),var(--lx-card));color:var(--lx-gold2);font-weight:800;font-size:15px;box-shadow:0 10px 24px #0006}
 .instw small{display:block;margin-top:7px;font-size:12.5px;color:var(--mu,#aebbd4)}
 html.light .instb{background:#fffdf8;color:#7a5a0c;box-shadow:0 8px 20px #5a3c1422}
+/* fermetures exceptionnelles annoncées en haut de la carte */
+.exn{margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--lx-line2);background:linear-gradient(160deg,#2a1d07cc,#14203fcc);color:var(--lx-gold2);font-weight:700;font-size:14px}
+html.light .exn{background:#fff6e0;color:#7a5a0c}
+/* réglages : liste des fermetures, statistiques */
+.excl{display:grid;gap:6px;margin:8px 0}.exr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--lx-line)}
+.exf{border:1px dashed var(--lx-line2);border-radius:14px;padding:10px 12px;margin:8px 0 14px}
+.vsk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.vsk div{border:1px solid var(--lx-line);border-radius:14px;padding:10px 12px}
+.vsk b{display:block;font-size:24px;color:var(--lx-gold2)}.vsk span{font-size:12.5px;color:var(--mu,#aebbd4)}
+.vsc{display:flex;align-items:flex-end;gap:4px;height:130px;padding:6px 0 18px;position:relative}
+.vsc div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;position:relative}
+.vsc i,.vsc em{display:block;width:42%;min-height:2px;border-radius:4px 4px 0 0;background:var(--lx-gold2)}.vsc em{background:#34d27b}
+.vsc span{position:absolute;bottom:-17px;font-size:10.5px;color:var(--mu,#aebbd4)}
+.vsl{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lx-gold2);vertical-align:-1px}.vsl.o{background:#34d27b}
+.vsr{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--lx-line)}
+/* reçus en bas de page */
+.rcl{display:block;margin-top:6px}.rcl a{color:var(--lx-gold2)}

@@ -64,6 +64,25 @@ const TR = {
     "Préparation de votre commande…": "Uw bestelling wordt voorbereid…",
     "Envoi…": "Verzenden…",
     "Payé en ligne": "Online betaald",
+    "TVA": "btw",
+    "Lun": "Ma",
+    "Mar": "Di",
+    "Mer": "Wo",
+    "Jeu": "Do",
+    "Ven": "Vr",
+    "Sam": "Za",
+    "Dim": "Zo",
+    "Horaires spéciaux": "Speciale openingsuren",
+    "Fermeture exceptionnelle": "Uitzonderlijke sluiting",
+    "du": "van",
+    "au": "tot",
+    "Reçu de paiement": "Betaalbewijs",
+    "Reçu introuvable sur ce téléphone": "Betaalbewijs niet gevonden op deze telefoon",
+    "Total payé": "Totaal betaald",
+    "TVA comprise": "btw inbegrepen",
+    "Reçu de paiement, ce document n’est pas une facture. Facture sur demande au snack.": "Betaalbewijs, dit document is geen factuur. Factuur op aanvraag bij de snackbar.",
+    "Imprimer ou enregistrer en PDF": "Afdrukken of opslaan als pdf",
+    "Mes reçus": "Mijn betaalbewijzen",
     "Installer l’appli": "App installeren",
     "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Laatste stap: stuur je vooruitbestelling ook via WhatsApp naar de snackbar.",
     "Envoyer ma précommande sur WhatsApp": "Mijn vooruitbestelling via WhatsApp sturen",
@@ -189,6 +208,18 @@ const TR = {
     "Préparation de votre commande…": "Preparing your order…",
     "Envoi…": "Sending…",
     "Payé en ligne": "Paid online",
+    "TVA": "VAT",
+    "Horaires spéciaux": "Special hours",
+    "Fermeture exceptionnelle": "Exceptional closure",
+    "du": "from",
+    "au": "to",
+    "Reçu de paiement": "Payment receipt",
+    "Reçu introuvable sur ce téléphone": "Receipt not found on this phone",
+    "Total payé": "Total paid",
+    "TVA comprise": "VAT included",
+    "Reçu de paiement, ce document n’est pas une facture. Facture sur demande au snack.": "Payment receipt, this document is not an invoice. Invoice available on request at the snack bar.",
+    "Imprimer ou enregistrer en PDF": "Print or save as PDF",
+    "Mes reçus": "My receipts",
     "Installer l’appli": "Install the app",
     "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Last step: also send your pre-order to the snack bar on WhatsApp.",
     "Envoyer ma précommande sur WhatsApp": "Send my pre-order on WhatsApp",
@@ -431,6 +462,18 @@ const TR = {
     "Préparation de votre commande…": "Preparando su pedido…",
     "Envoi…": "Enviando…",
     "Payé en ligne": "Pagado en línea",
+    "TVA": "IVA",
+    "Horaires spéciaux": "Horario especial",
+    "Fermeture exceptionnelle": "Cierre excepcional",
+    "du": "del",
+    "au": "al",
+    "Reçu de paiement": "Recibo de pago",
+    "Reçu introuvable sur ce téléphone": "Recibo no encontrado en este teléfono",
+    "Total payé": "Total pagado",
+    "TVA comprise": "IVA incluido",
+    "Reçu de paiement, ce document n’est pas une facture. Facture sur demande au snack.": "Recibo de pago, este documento no es una factura. Factura disponible en el snack bajo petición.",
+    "Imprimer ou enregistrer en PDF": "Imprimir o guardar en PDF",
+    "Mes reçus": "Mis recibos",
     "Installer l’appli": "Instalar la app",
     "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Último paso: envía también tu pedido anticipado al snack por WhatsApp.",
     "Envoyer ma précommande sur WhatsApp": "Enviar mi pedido anticipado por WhatsApp",
@@ -632,6 +675,18 @@ const TR = {
     "Préparation de votre commande…": "جارٍ تجهيز طلبك…",
     "Envoi…": "جارٍ الإرسال…",
     "Payé en ligne": "مدفوع عبر الإنترنت",
+    "TVA": "ض.ق.م",
+    "Horaires spéciaux": "مواعيد خاصة",
+    "Fermeture exceptionnelle": "إغلاق استثنائي",
+    "du": "من",
+    "au": "إلى",
+    "Reçu de paiement": "إيصال الدفع",
+    "Reçu introuvable sur ce téléphone": "لم يتم العثور على الإيصال في هذا الهاتف",
+    "Total payé": "المجموع المدفوع",
+    "TVA comprise": "شامل الضريبة",
+    "Reçu de paiement, ce document n’est pas une facture. Facture sur demande au snack.": "إيصال دفع، هذه الوثيقة ليست فاتورة. الفاتورة متاحة عند الطلب في المطعم.",
+    "Imprimer ou enregistrer en PDF": "اطبع أو احفظ بصيغة PDF",
+    "Mes reçus": "إيصالاتي",
     "Installer l’appli": "تثبيت التطبيق",
     "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "الخطوة الأخيرة: أرسل طلبك المسبق إلى المطعم عبر واتساب أيضاً.",
     "Envoyer ma précommande sur WhatsApp": "أرسل طلبي المسبق عبر واتساب",
@@ -766,6 +821,8 @@ const DEFAULT_CFG = {
   bankNote: 'Communication : votre prénom + le numéro de commande',
   molOn: '1',
   /* précommande quand c'est fermé (paiement en ligne) : '1' oui, '0' non ; délai minimum avant le retrait (min) */
+  /* fermetures exceptionnelles / horaires spéciaux (voir dayHours) */
+  exc: [],
   preOn: '1',
   preLead: 30,
   /* temps de préparation par commande en cours (min), pour le temps d'attente affiché */
@@ -1508,14 +1565,14 @@ function applySiteSettings() {
     fx.textContent = T(getCfg('footer'));
     let fh = ft.querySelector('.fth');
     if (!fh) { fh = document.createElement('span'); fh.className = 'fth'; ft.appendChild(fh); }
-    fh.textContent = '🕒 ' + hoursTxt();
+    fh.textContent = '🕒 ' + hoursTxt() + excSoon().map(x => ' · ' + x).join('');
     /* Mentions légales et allergènes, en bas de page */
     let fl = ft.querySelector('.fml');
     if (!fl) { fl = document.createElement('span'); fl.className = 'fml'; ft.appendChild(fl); }
     const tl = String(getCfg('tel') || '').replace(/^\+32(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '0$1$2 $3 $4 $5').replace(/^0(4\d\d)(\d{2})(\d{2})(\d{2})$/, '0$1 $2 $3 $4');
     const telRaw = String(getCfg('tel') || '').replace(/[^\d+]/g, '');
     const ml = [getCfg('bce') && esc(T('TVA') + ' ' + getCfg('bce')), tl && ('📞 ' + esc(T('Tél.')) + ' <a href="tel:' + esc(telRaw) + '" style="color:inherit">' + esc(tl) + '</a>'), getCfg('mail') && esc(getCfg('mail'))].filter(Boolean).join(' · ');
-    fl.innerHTML = [ml ? ml : '', algLine() ? esc(T(algLine())) : ''].filter(Boolean).map(x => '<span>' + x + '</span>').join('');
+    fl.innerHTML = [ml ? ml : '', algLine() ? esc(T(algLine())) : ''].filter(Boolean).map(x => '<span>' + x + '</span>').join('') + rcLinks();
   }
 }
 
@@ -1529,6 +1586,42 @@ const hoursTxt = () => {
   }
   return out.join(' · ');
 };
+
+/* ---- Fermetures exceptionnelles et horaires spéciaux ----
+   Réglage exc = [{ a: '2026-12-25', b: '2026-12-25', h: '' (fermé) ou '11:30-18:00', n: 'Noël' }].
+   Elles remplacent les horaires de la semaine ces jours-là : statut ouvert/fermé, précommande, textes. */
+const ymdOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const excList = () => (Array.isArray(getCfg('exc')) ? getCfg('exc') : []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.a || ''));
+const excOf = d => { const y = ymdOf(d); return excList().find(e => e.a <= y && y <= (e.b && e.b >= e.a ? e.b : e.a)) || null; };
+/* horaires d'un jour précis (heure de Bruxelles) : exception si elle existe, sinon l'horaire de la semaine */
+function dayHours(d) {
+  const e = excOf(d);
+  if (e) return String(e.h || '').trim();
+  return String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '');
+}
+const dmy = y => y.slice(8, 10) + '/' + y.slice(5, 7);
+/* exceptions des 10 prochains jours, pour les annoncer aux clients */
+function excSoon() {
+  const t = ymdOf(bxlNow()), b = bxlNow(), lim = ymdOf(new Date(b.getFullYear(), b.getMonth(), b.getDate() + 10));
+  return excList().filter(e => (e.b || e.a) >= t && e.a <= lim).sort((x, y) => x.a < y.a ? -1 : 1).slice(0, 3).map(e => {
+    const DJ = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], d0 = new Date(e.a + 'T12:00:00');
+    const when = e.b && e.b > e.a ? T('du') + ' ' + dmy(e.a) + ' ' + T('au') + ' ' + dmy(e.b) : T(DJ[d0.getDay()]) + ' ' + dmy(e.a);
+    return (e.h ? '🕒 ' + T('Horaires spéciaux') + ' : ' + when + ' · ' + String(e.h).replace(/-/g, '–') : '🗓️ ' + T('Fermeture exceptionnelle') + ' : ' + when) + (e.n ? ' (' + e.n + ')' : '');
+  });
+}
+function excAdd() {
+  const a = ($('#ex_a') || {}).value || '', b = ($('#ex_b') || {}).value || '', h = (($('#ex_h') || {}).value || '').trim(), n = (($('#ex_n') || {}).value || '').trim().slice(0, 40);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a)) { toast('📅 Choisissez la date de début'); return; }
+  if (h && !/^\d{1,2}[:h.]\d{2}\s*-\s*\d{1,2}[:h.]\d{2}(\s*\/\s*\d{1,2}[:h.]\d{2}\s*-\s*\d{1,2}[:h.]\d{2})?$/.test(h)) { toast('🕒 Horaires : par ex. 11:30-18:00'); return; }
+  const e = { a, b: b && b > a ? b : a, h: h.replace(/\s+/g, ''), n };
+  CF.cfg.exc = excList().filter(x => !(x.a === e.a && (x.b || x.a) === e.b)).concat([e]);
+  Store.saveConfig(CF); build(); upd(); opnTick(1); showAdmTab('gen');
+  toast('✅ Ajouté');
+}
+function excDel(a, b) {
+  CF.cfg.exc = excList().filter(x => !(x.a === a && (x.b || '') === b));
+  Store.saveConfig(CF); build(); upd(); opnTick(1); showAdmTab('gen');
+}
 
 /* ---- Horaires : statut « Auto » calculé à l'heure de Bruxelles ---- */
 /* Mode réel : « Ouvert » forcé ne dure que jusqu'à la prochaine fermeture prévue, puis le site repasse tout seul en « Auto ».
@@ -1546,7 +1639,7 @@ function opnEnd() {
   let d;
   try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
-  const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
+  const rg = dayHours(d).split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
     if (!t) return null;
     const a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4];
@@ -1563,22 +1656,23 @@ function openNow() {
   let d;
   try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
-  const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
+  const rg = dayHours(d).split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
     return t ? [+t[1] * 60 + +t[2], +t[3] * 60 + +t[4], t[1].padStart(2, '0') + ':' + t[2]] : null;
   }).filter(Boolean);
   if (rg.some(r => now >= r[0] && now < (r[1] <= r[0] ? r[1] + 1440 : r[1]))) return { open: true };
+  const ex = excOf(d), why = ex && !ex.h && ex.n ? ex.n : '';
   const nx = rg.find(r => r[0] > now);
-  if (nx) return { open: false, next: nx[2], when: T('aujourd’hui') };
+  if (nx) return { open: false, next: nx[2], when: T('aujourd’hui'), why };
   /* rien d'autre aujourd'hui : on cherche la prochaine ouverture, jusqu'à 7 jours */
   const DJ = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
   for (let k = 1; k <= 7; k++) {
     const di = (d.getDay() + 6 + k) % 7;
-    const h = String(String(getCfg('hours')).split(',')[di] || '').split('/')[0].trim();
+    const h = dayHours(new Date(d.getFullYear(), d.getMonth(), d.getDate() + k)).split('/')[0].trim();
     const t = h.match(/^(\d{1,2})[:h.](\d{2})/);
-    if (t) return { open: false, next: t[1].padStart(2, '0') + ':' + t[2], when: k === 1 ? T('demain') : (lang === 'en' ? T(DJ[di]) : T(DJ[di]).toLowerCase()) };
+    if (t) return { open: false, next: t[1].padStart(2, '0') + ':' + t[2], when: k === 1 ? T('demain') : (lang === 'en' ? T(DJ[di]) : T(DJ[di]).toLowerCase()), why };
   }
-  return { open: false };
+  return { open: false, why };
 }
 /* ---- Précommande : quand c'est fermé, le client choisit une heure de retrait à la prochaine ouverture
    (jusqu'à 3 jours), paie en ligne, et la cuisine voit la commande avec « 📅 Précommande ».
@@ -1595,12 +1689,12 @@ const PRE_DJ = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Di
 const p2 = n => String(n).padStart(2, '0');
 function preSlots() {
   if (String(getCfg('preOn')) === '0' || !molOn() || opnMode() !== 'auto' || openNow().open) return [];
-  const bx = bxlNow(), now = bx.getHours() * 60 + bx.getMinutes(), H = String(getCfg('hours')).split(',');
+  const bx = bxlNow(), now = bx.getHours() * 60 + bx.getMinutes();
   const lead = Math.max(15, Math.round(+getCfg('preLead') || 30));
   for (let k = 0; k <= 3; k++) {
-    const dd = new Date(bx.getFullYear(), bx.getMonth(), bx.getDate() + k), di = (dd.getDay() + 6) % 7;
+    const dd = new Date(bx.getFullYear(), bx.getMonth(), bx.getDate() + k);
     const out = [];
-    String(H[di] || '').split('/').forEach(x => {
+    dayHours(dd).split('/').forEach(x => {
       const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
       if (!t) return;
       const a = +t[1] * 60 + +t[2]; let b = +t[3] * 60 + +t[4]; if (b <= a) b += 1440;
@@ -1626,7 +1720,7 @@ const isPre = () => !openNow().open && preSlots().length > 0;
 /* créneau choisi (le premier si aucun ou s'il n'existe plus) */
 const preSel = () => { const ps = preSlots(); return ps.find(x => x.v === when) || ps[0] || null; };
 /* Phrase complète : « Fermé · Ouvre demain à 11:30 » (+ « précommande possible ») */
-const closedTxt = o => T(getCfg('closedText')) + (o.next ? ' · ' + T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : '') + (o.next && preSlots().length ? ' · ' + T('Précommande en ligne possible') : '');
+const closedTxt = o => T(getCfg('closedText')) + (o.why ? ' (' + o.why + ')' : '') + (o.next ? ' · ' + T('Ouvre') + ' ' + (o.when ? o.when + ' ' : '') + T('à') + ' ' + o.next : '') + (o.next && preSlots().length ? ' · ' + T('Précommande en ligne possible') : '');
 
 /* ---- Grande bannière publicitaire animée ---- */
 let banT = null, banI = 0;
@@ -1782,7 +1876,7 @@ function build() {
   const vis = cats.filter(c => !c.hide && c.items.length);
   $('#chips').innerHTML = vis.map(c => `<button class="chip" data-k="c${c.i}">${c.e} ${esc(T(c.l))}</button>`).join('');
   trkDraw();
-  $('#carte').innerHTML = (String(getCfg('vegOn')) === '1' ? `<button type="button" class="vgf" data-x="vgf">🌱 ${esc(T('Plats sans viande'))}</button>` : '') + (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${accNoteFor(c.n) ? `<p class="nt">${esc(accNoteFor(c.n))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}${isVeg(it) ? ' veg' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ') + (isVeg(it) ? ' sans viande vegetarien vegetarian vegetarisch vegetariano ' + T('Sans viande') : '')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}${isVeg(it) ? `<em class="vg" title="${esc(T('Sans viande'))}">🌱</em>` : ''}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
+  $('#carte').innerHTML = excSoon().map(x => `<p class="exn">${esc(x)}</p>`).join('') + (String(getCfg('vegOn')) === '1' ? `<button type="button" class="vgf" data-x="vgf">🌱 ${esc(T('Plats sans viande'))}</button>` : '') + (st('hfpv') ? '' : `<p class="tip" id="pvtip">${esc(T('Touchez un plat pour voir sa description, ses ingrédients et ses allergènes.'))}</p>`) + vis.map(c => `<section id="c${c.i}"><h2>${c.e} ${esc(T(c.l))}</h2>${c.d ? `<p class="nt">${esc(c.d)}</p>` : ''}${accNoteFor(c.n) ? `<p class="nt">${esc(accNoteFor(c.n))}</p>` : ''}<div class="grid">${c.items.map(it => `<div class="it v ${it.out ? 'out' : ''}${isVeg(it) ? ' veg' : ''}" data-s="${esc(norm(c.n + ' ' + c.l + ' ' + T(c.l) + ' ' + full(it) + ' ' + TN(full(it)) + ' ' + vrs(it).map(v => v.n + ' ' + T(v.n)).join(' ') + (isVeg(it) ? ' sans viande vegetarien vegetarian vegetarisch vegetariano ' + T('Sans viande') : '')))}"><div class="m" data-pv="${it.id}">${th(it)}<div><b>${esc(TN(full(it)))}${isVeg(it) ? `<em class="vg" title="${esc(T('Sans viande'))}">🌱</em>` : ''}</b><span class="prow"><small>${eur(it.p)}</small><i class="pvb" aria-hidden="true">i</i></span></div></div><div class="ctl" data-c="${it.id}"></div></div>`).join('')}</div></section>`).join('');
 }
 
 const ctl = id => {
@@ -1979,7 +2073,7 @@ function closeMin() {
   let d;
   try { d = bxlNow(); } catch (e) { d = new Date(); }
   const now = d.getHours() * 60 + d.getMinutes();
-  const rg = String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').split('/').map(x => {
+  const rg = dayHours(d).split('/').map(x => {
     const t = x.trim().match(/^(\d{1,2})[:h.](\d{2})\s*-\s*(\d{1,2})[:h.](\d{2})$/);
     if (!t) return null;
     const a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4];
@@ -2260,7 +2354,10 @@ async function payBack(n) {
     const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(orderText(r.no, { pa: r.amount, id: k.id, pf: k.pf }));
     if (window.hfPopBump) try { hfPopBump(lines); } catch (e) {}
     st('hflast', L.map(l => ({ ...l })));
-    st('hfo', { k: r.k, no: r.no, t: Date.now(), st: 0, wa, pd: { id: k.id, a: r.amount }, loy: '', ...(k.pt ? { pt: k.pt, pw: k.pw } : {}) }); waSub(r.k);
+    /* reçu de paiement : gardé sur le téléphone du client (10 derniers) */
+    const rc = { no: r.no, a: r.amount, id: k.id, t: Date.now(), mode, nom, pf: k.pf || '', l: lines.map(x => ({ q: x.q, n: x.n, p: x.p, d: x.d || [] })) };
+    st('hfrc', [rc].concat((st('hfrc') || []).filter(x => x && x.id !== k.id)).slice(0, 10));
+    st('hfo', { k: r.k, no: r.no, t: Date.now(), st: 0, wa, pd: { id: k.id, a: r.amount }, loy: '', rid: k.id, ...(k.pt ? { pt: k.pt, pw: k.pw } : {}) }); waSub(r.k);
     L = []; when = ''; gnote = ''; upd(); closeD(); applySiteSettings(); ocDraw();
     toast('✅ ' + T('Paiement accepté') + ' · ' + eur(r.amount));
   } else if (r && r.paid && r.known === false) {
@@ -2465,7 +2562,7 @@ function ocDraw() {
 <small>✔ ${esc(T('Commande envoyée'))}</small><p class="ocl">${esc(T('Votre numéro de commande'))}</p><div class="ocn${s >= 2 ? ' rdy' : ''}">${o.no}</div>
 ${o.k ? `<div class="ocs">${STL().map((t, i) => `<span class="${i <= s ? 'on' : ''}">${['📨', '👨‍🍳', '✅'][i]} ${esc(t)}</span>`).join('')}</div>` : ''}
 ${o.pt && s < 2 ? `<p class="loy">📅 ${esc(T('Précommande'))} · <b>${esc(o.pw || '')}</b></p>` : ''}<p>${esc(s === 3 ? T('Bon appétit !') : s === 2 ? T('Votre commande est prête !') : T('Présentez ce numéro au comptoir.'))}</p>
-${o.pd ? `<p class="loy">✅ ${esc(T('Payé en ligne'))} · <b>${eur(o.pd.a)}</b></p>` : ''}${o.loy ? `<p class="loy">${esc(o.loy)}</p>` : ''}
+${o.rid ? `<button type="button" class="btn g rcb" style="width:100%;margin:2px 0 8px" onclick="rcOpen('${esc(o.rid)}')">🧾 ${esc(T('Reçu de paiement'))}</button>` : ''}${o.pd ? `<p class="loy">✅ ${esc(T('Payé en ligne'))} · <b>${eur(o.pd.a)}</b></p>` : ''}${o.loy ? `<p class="loy">${esc(o.loy)}</p>` : ''}
 ${o.k && s < 2 && o.wn ? `<p class="loy">${esc(T('WA_OK'))}</p>` : ''}${o.k && s < 2 && o.np ? `<p class="loy">🔔 ${esc(T('Vous serez prévenu dès que c’est prêt ✅'))}</p>` : o.k && s < 2 && cpOk() ? `<button class="btn g" style="width:100%;margin-bottom:8px" data-x="cpush">🔔 ${esc(T('Me prévenir quand c’est prêt'))}</button>` : ''}
 ${o.wa && s < 2 && o.pt ? `<p class="nt" style="margin:6px 0 8px">${esc(T('Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.'))}</p><a class="btn wapre${o.ws ? ' done' : ''}" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener" onclick="hfWaSent()">${o.ws ? '✔ ' + esc(T('Envoyée sur WhatsApp')) : '📲 ' + esc(T('Envoyer ma précommande sur WhatsApp'))}</a>` : o.wa && s < 2 ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener">📲 ${esc(T('Envoyer aussi sur WhatsApp'))}</a>` : ''}
 ${s >= 2 && /^https?:\/\//i.test(rv) ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(rv)}" target="_blank" rel="noopener">⭐ ${esc(T('Donner un avis'))}</a>` : ''}
@@ -2474,6 +2571,83 @@ ${s >= 2 && /^https?:\/\//i.test(rv) ? `<a class="btn g" style="width:100%;margi
   trkDrawPill();
   /* déjà autorisé sur ce téléphone : on s'inscrit sans rien demander */
   if (o.k && s < 2 && !o.np && !o.npT && cpOk() && Notification.permission === 'granted') { o.npT = 1; st('hfo', o); custPush(true); }
+}
+/* Reçu de paiement (commandes payées en ligne) : page à part, imprimable ou à enregistrer en PDF.
+   Ce n'est pas une facture : la mention le dit, et la facture reste sur demande au snack. */
+function rcOpen(id) {
+  const r = (st('hfrc') || []).find(x => x && x.id === id);
+  if (!r) { toast(T('Reçu introuvable sur ce téléphone')); return; }
+  const e = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dt = new Date(r.t), d2 = n => String(n).padStart(2, '0');
+  const when = d2(dt.getDate()) + '/' + d2(dt.getMonth() + 1) + '/' + dt.getFullYear() + ' ' + d2(dt.getHours()) + ':' + d2(dt.getMinutes());
+  const html = `<!DOCTYPE html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(T('Reçu de paiement'))} ${e(r.no)}</title>
+<style>body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1a16;background:#f4efe6;margin:0;padding:18px}
+.r{max-width:420px;margin:auto;background:#fff;border-radius:14px;padding:22px 20px;box-shadow:0 8px 28px #0002}
+h1{font:800 22px/1.2 Georgia,serif;margin:0;text-align:center;color:#0e1f45}.c{text-align:center;color:#6b6257;font-size:13px}
+.no{text-align:center;margin:14px 0 4px;font-size:13px;color:#6b6257}.no b{display:block;font:800 34px/1 Georgia,serif;color:#b8860b}
+table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:6px 0;vertical-align:top;border-bottom:1px dashed #ddd}td:last-child{text-align:end;white-space:nowrap}
+small{color:#7a7166}.t td{border:0;font-weight:800;font-size:17px;padding-top:10px}.m{font-size:12px;color:#7a7166;margin-top:14px;text-align:center}
+.ok{text-align:center;background:#eaf8ef;color:#16794a;border-radius:10px;padding:8px;font-weight:700;margin-top:8px}
+button{display:block;width:100%;max-width:420px;margin:14px auto 0;padding:13px;border:0;border-radius:999px;background:#0e1f45;color:#f9e29c;font-weight:800;font-size:15px}
+@media print{body{background:#fff;padding:0}.r{box-shadow:none}button{display:none}}</style></head><body>
+<div class="r"><h1>${e(getCfg('title'))}</h1><div class="c">${e(String(getCfg('footer') || '').split('·')[0].trim())}<br>${e(T('TVA'))} ${e(getCfg('bce'))}${getCfg('tel') ? ' · ' + e(getCfg('tel')) : ''}</div>
+<div class="no">${e(T('Reçu de paiement'))} · ${e(when)}<b>N° ${e(r.no)}</b>${e(r.mode || '')}${r.nom ? ' · ' + e(r.nom) : ''}${r.pf ? '<br>📅 ' + e(T('Précommande')) + ' · ' + e(r.pf) : ''}</div>
+<table>${(r.l || []).map(x => `<tr><td>${e(x.q)}× ${e(x.n)}${(x.d || []).length ? '<br><small>' + x.d.map(e).join('<br>') + '</small>' : ''}</td><td>${e(eur(x.p))}</td></tr>`).join('')}
+<tr class="t"><td>${e(T('Total payé'))} (${e(T('TVA comprise'))})</td><td>${e(eur(r.a))}</td></tr></table>
+<div class="ok">✅ ${e(T('Payé en ligne'))} · ${e(r.id)}</div>
+<div class="m">${e(T('Reçu de paiement, ce document n’est pas une facture. Facture sur demande au snack.'))}</div></div>
+<button onclick="print()">🖨️ ${e(T('Imprimer ou enregistrer en PDF'))}</button></body></html>`;
+  const u = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  const w = window.open(u, '_blank');
+  if (!w) location.href = u;
+  setTimeout(() => URL.revokeObjectURL(u), 6e4);
+}
+/* pied de page : les 3 derniers reçus de ce téléphone */
+function rcLinks() {
+  const a = (st('hfrc') || []).filter(x => x && x.id && Date.now() - x.t < 90 * 864e5).slice(0, 3);
+  if (!a.length) return '';
+  return '<span class="rcl">🧾 ' + esc(T('Mes reçus')) + ' : ' + a.map(x => { const d = new Date(x.t); return `<a href="#" onclick="rcOpen('${esc(x.id)}');return false">${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} · ${esc(eur(x.a))}</a>`; }).join(' · ') + '</span>';
+}
+/* ---- Statistiques de visites (anonymes, sans cookies) ----
+   stats/<jour>/{ v: visites, p: paniers ouverts, c_<catégorie>: catégories ouvertes, l_<langue>, m (téléphones) }
+   Un seul comptage par visite (mémoire de l'onglet), envoyé quand le téléphone est au repos. */
+function hfCount(keys) {
+  try {
+    const DB = getDB(); if (!DB || window.HF_SCREEN || document.body.classList.contains('k') || document.body.classList.contains('f') || /^#(cuisine|file|admin)/i.test(location.hash)) return;
+    const seen = JSON.parse(sessionStorage.getItem('hfst') || '{}'), body = {};
+    keys.forEach(k => { k = String(k).replace(/[^\w-]/g, '').slice(0, 40); if (k && !seen[k]) { seen[k] = 1; body[k] = { '.sv': { increment: 1 } }; } });
+    if (!Object.keys(body).length) return;
+    sessionStorage.setItem('hfst', JSON.stringify(seen));
+    const go = () => fetch(DB + '/stats/' + bday() + '.json', { method: 'PATCH', body: JSON.stringify(body), keepalive: true }).catch(() => {});
+    (window.requestIdleCallback || setTimeout)(go, { timeout: 4000 });
+  } catch (e) {}
+}
+setTimeout(() => hfCount(['v', 'l_' + lang, matchMedia('(pointer:coarse)').matches ? 'm' : 'd']), 2500);
+document.addEventListener('click', e => {
+  const h = e.target.closest && e.target.closest('#carte .acch, #chips .chip[data-k]');
+  if (h) { const sec = h.dataset.k ? document.getElementById(h.dataset.k) : h.closest('section'); if (sec && sec.id) hfCount(['c_' + sec.id]); }
+}, { passive: true, capture: true });
+async function visDraw() {
+  const box = $('#visb'), DB = getDB(); if (!box || !DB) return;
+  const days = [], b = bxlNow();
+  for (let i = 29; i >= 0; i--) days.push(ymdOf(new Date(b.getFullYear(), b.getMonth(), b.getDate() - i)));
+  let S = {};
+  try { S = (await (await fetch(DB + '/stats.json?orderBy="$key"&startAt="' + days[0] + '"')).json()) || {}; } catch (e) {}
+  const Q = {};
+  await Promise.all(days.slice(-14).map(async d => { try { Q[d] = Object.keys((await (await fetch(DB + '/q/' + d + '.json?shallow=true')).json()) || {}).length; } catch (e) { Q[d] = 0; } }));
+  const v = d => +((S[d] || {}).v || 0), sum = (a, f) => a.reduce((n, d) => n + f(d), 0);
+  const d7 = days.slice(-7), d14 = days.slice(-14), vis7 = sum(d7, v), ord7 = sum(d7, d => Q[d] || 0);
+  const mx = Math.max(1, ...d14.map(v), ...d14.map(d => Q[d] || 0));
+  const cats = {}, langs = {};
+  days.forEach(d => Object.entries(S[d] || {}).forEach(([k, n]) => { if (k.startsWith('c_')) cats[k.slice(2)] = (cats[k.slice(2)] || 0) + n; if (k.startsWith('l_')) langs[k.slice(2)] = (langs[k.slice(2)] || 0) + n; }));
+  const cname = id => { const sec = document.getElementById(id), h = sec && (sec.querySelector('.acn b') || sec.querySelector('h2')); return h ? h.textContent.trim() : id; };
+  const tl = Object.values(langs).reduce((a, n) => a + n, 0) || 1;
+  const LN = { fr: 'Français', nl: 'Nederlands', en: 'English', es: 'Español', ar: 'العربية' };
+  box.innerHTML = `<div class="vsk"><div><b>${v(days[29])}</b><span>visites aujourd’hui</span></div><div><b>${vis7}</b><span>visites sur 7 jours</span></div><div><b>${sum(days, v)}</b><span>visites sur 30 jours</span></div><div><b>${vis7 ? Math.round(ord7 / vis7 * 100) : 0} %</b><span>commandes / visites (7 j)</span></div></div>
+    <h4>14 derniers jours</h4><div class="vsc">${d14.map(d => `<div title="${dmy(d)} : ${v(d)} visites, ${Q[d] || 0} commandes"><i style="height:${Math.round(v(d) / mx * 100)}%"></i><em style="height:${Math.round((Q[d] || 0) / mx * 100)}%"></em><span>${d.slice(8)}</span></div>`).join('')}</div>
+    <p class="nt"><i class="vsl"></i> visites &nbsp; <i class="vsl o"></i> commandes</p>
+    <h4>Catégories les plus ouvertes (30 j)</h4>${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `<div class="vsr"><span>${esc(cname(k))}</span><b>${n}</b></div>`).join('') || '<p class="nt">Pas encore de données.</p>'}
+    <h4>Langues (30 j)</h4>${Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="vsr"><span>${esc(LN[k] || k)}</span><b>${Math.round(n / tl * 100)} %</b></div>`).join('') || '<p class="nt">Pas encore de données.</p>'}`;
 }
 /* précommande : le client a touché « Envoyer sur WhatsApp » */
 function hfWaSent() { const o = st('hfo'); if (o) { o.ws = 1; st('hfo', o); setTimeout(ocDraw, 400); } }
@@ -2522,7 +2696,7 @@ async function wteGet() {
     const e = $('#wte'); if (e) { e.querySelector('b').textContent = WTE.m; e.hidden = false; }
   } catch (e) {} finally { wteGet.b = 0; }
 }
-const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); wteGet(); }, closeD = () => $('#dr').classList.remove('on');
+const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); wteGet(); hfCount(['p']); }, closeD = () => $('#dr').classList.remove('on');
 
 /* ---- Gestion des clics ---- */
 document.addEventListener('click', e => {
@@ -3069,6 +3243,7 @@ function setupAdminPanel() {
       <button class="chip" onclick="showAdmTab('gal', this)">🎞️ Bannière & Design</button>
       <button class="chip" onclick="showAdmTab('opt', this)">💳 Options & Paiements</button>
       <button class="chip" onclick="showAdmTab('bak', this)">🔒 Sécurité & Sauvegarde</button>
+      <button class="chip" onclick="showAdmTab('vis', this)">📊 Visites</button>
     </div>
     <div id="adm-body"></div>
   `;
@@ -3131,6 +3306,16 @@ window.showAdmTab = (tab, btn) => {
       <div id="adm-opn">${opnSeg()}</div>
       <p class="nt">Enregistré tout de suite, sur tous les téléphones des clients en moins d'une minute. « Auto » suit les horaires ci-dessous. « Ouvert » force l'ouverture jusqu'à la prochaine fermeture prévue (ou minuit), puis le site repasse tout seul en « Auto ». « Fermé » bloque les commandes jusqu'à ce que vous changiez. Aussi disponible sur l'écran cuisine.</p>
       <div class="hrs">${DAYS.map((d, i) => `<span>${d}</span><input id="c_h${i}" value="${esc(hs[i] || '')}" placeholder="Fermé (ex. 11:30-22:30)" style="margin:0">`).join('')}</div>
+      <h4>🗓️ Fermetures exceptionnelles & horaires spéciaux</h4>
+      <p class="nt">Congés, jours fériés, Ramadan… Ces jours-là, ils remplacent les horaires ci-dessus : le site affiche fermé (ou les horaires spéciaux), refuse les précommandes et prévient les clients 10 jours avant. Enregistré tout de suite.</p>
+      <div class="excl">${excList().sort((x, y) => x.a < y.a ? -1 : 1).map(e => `<div class="exr"><span>${esc(dmy(e.a))}${e.b && e.b > e.a ? ' → ' + esc(dmy(e.b)) : ''} · ${e.h ? '🕒 ' + esc(e.h) : '🚫 Fermé'}${e.n ? ' · ' + esc(e.n) : ''}</span><button type="button" class="chip" onclick="excDel('${esc(e.a)}','${esc(e.b || '')}')">🗑️</button></div>`).join('') || '<p class="nt">Aucune pour le moment.</p>'}</div>
+      <div class="exf">
+        <label>Du</label><input id="ex_a" type="date">
+        <label>Au (vide = un seul jour)</label><input id="ex_b" type="date">
+        <label>Horaires ce(s) jour(s) (vide = fermé ; ex. 11:30-18:00)</label><input id="ex_h" placeholder="Fermé">
+        <label>Raison affichée (facultatif : Noël, Congés…)</label><input id="ex_n" maxlength="40">
+        <button type="button" class="btn g" style="width:100%;margin-top:8px" onclick="excAdd()">➕ Ajouter</button>
+      </div>
       <label>Texte affiché quand Ouvert</label>
       <input id="c_openText" value="${esc(getCfg('openText'))}">
       <label>Texte affiché quand Fermé</label>
@@ -3479,6 +3664,9 @@ window.showAdmTab = (tab, btn) => {
       <button class="btn" style="width:100%;margin-top:12px" onclick="saveOptCfg()">💾 Enregistrer les options & paiements</button>
     `;
     showNoCount();
+  } else if (tab === 'vis') {
+    b.innerHTML = `<h4>📊 Visites du site</h4><p class="nt">Compteurs anonymes, sans cookies ni données personnelles : une visite = une ouverture du site sur un téléphone ou un ordinateur (les écrans cuisine et d’attente ne comptent pas). Les commandes viennent des numéros de commande du jour (site, borne et paiements en ligne).</p><div id="visb"><p class="nt">Chargement…</p></div>`;
+    visDraw();
   } else if (tab === 'bak') {
     b.innerHTML = `
       <h4>🔒 Sécurité</h4>
