@@ -134,12 +134,47 @@ async function waNotify(k: string, o: { no?: string }) {
 
 const eur = (n: number) => (+n || 0).toFixed(2).replace(".", ",") + " €";
 
+/* ---------- Alerte WhatsApp automatique au snack (CallMeBot, gratuit, sans Meta) ----------
+   Secret WA_ALERT = "+32465582024:1234567"  (numéro:clé ; plusieurs numéros séparés par des virgules).
+   Chaque téléphone obtient sa clé en envoyant « I allow callmebot to send me messages » au +34 644 66 32 62.
+   Envoyée pour les commandes payées en ligne et les précommandes : les commandes « au comptoir » partent déjà
+   sur WhatsApp depuis le téléphone du client. Secret WA_ALERT_ALL = "1" : pour toutes les commandes. */
+const WA_ALERT = (Deno.env.get("WA_ALERT") || "").split(",")
+  .map((x) => x.trim().match(/^(\+?\d{8,15})\s*:\s*([\w-]{4,40})$/)).filter((m): m is RegExpMatchArray => !!m);
+const WA_ALL = (Deno.env.get("WA_ALERT_ALL") || "") === "1";
+type Ord = { no?: string; mode?: string; nom?: string; w?: string; pre?: number; pay?: string; g?: string; src?: string;
+  pd?: { a?: number }; l?: { q?: number; n?: string; p?: number; d?: string[] }[] };
+async function waAlert(o: Ord) {
+  if (!WA_ALERT.length || !(WA_ALL || o.pd || o.pre)) return 0;
+  const l = Array.isArray(o.l) ? o.l : [];
+  const tot = l.reduce((s, x) => s + (+(x.p || 0)), 0);
+  const txt = [
+    `🧾 *${o.pre ? "PRÉCOMMANDE" : "Nouvelle commande"} N° ${o.no}*`,
+    `${o.mode || "Sur place"}${o.nom ? " · " + o.nom : ""}${o.src === "borne" ? " · Borne" : ""}`,
+    o.pre ? `📅 Retrait : *${o.w || ""}*` : `🕒 ${o.w || "Dès que possible"}`,
+    o.pd ? `✅ Payé en ligne ${eur(+(o.pd.a || 0) || tot)}` : `💳 ${o.pay || ""}`,
+    "",
+    ...l.map((x) => `${x.q || 1}× ${x.n || ""} · ${eur(+(x.p || 0))}` + (Array.isArray(x.d) && x.d.length ? "\n   " + x.d.join("\n   ") : "")),
+    ...(o.g ? ["", "📝 " + o.g] : []),
+    "",
+    `*Total : ${eur(tot)}*`,
+  ].join("\n");
+  let n = 0;
+  for (const m of WA_ALERT) {
+    try {
+      const r = await fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(m[1])}&apikey=${encodeURIComponent(m[2])}&text=${encodeURIComponent(txt)}`);
+      if (r.ok) n++;
+    } catch (_) { /* service indisponible : la cuisine a quand même la commande */ }
+  }
+  return n;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   try {
     if (req.method === "GET") {
       if (new URL(req.url).searchParams.has("vapid")) return out({ pub: (await vapid()).pub });
-      if (new URL(req.url).searchParams.has("wa")) return out({ on: waOn() });
+      if (new URL(req.url).searchParams.has("wa")) return out({ on: waOn(), alert: WA_ALERT.length });
       return out({ error: "method" }, 405);
     }
     if (req.method !== "POST") return out({ error: "method" }, 405);
@@ -186,7 +221,8 @@ Deno.serve(async (req) => {
         b: `${what}\n${o.mode || "Sur place"} · ${eur(tot)} · ${paid} · ${from}`,
         k,
       });
-      return out({ ok: true, ...r });
+      const wa = await waAlert(o as Ord);   /* WhatsApp automatique au snack (si configuré) */
+      return out({ ok: true, ...r, alert: wa });
     }
     if (b.act === "csub") {
       const k = String(b.k || ""), s = b.sub || {};

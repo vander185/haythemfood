@@ -64,6 +64,9 @@ const TR = {
     "Préparation de votre commande…": "Uw bestelling wordt voorbereid…",
     "Envoi…": "Verzenden…",
     "Payé en ligne": "Online betaald",
+    "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Laatste stap: stuur je vooruitbestelling ook via WhatsApp naar de snackbar.",
+    "Envoyer ma précommande sur WhatsApp": "Mijn vooruitbestelling via WhatsApp sturen",
+    "Envoyée sur WhatsApp": "Verstuurd via WhatsApp",
     "Précommande en ligne possible": "Online vooruitbestellen mogelijk",
     "Heure de retrait (précommande)": "Afhaaltijd (vooruitbestelling)",
     "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Bestel nu vooruit: kies je afhaaltijd, betaal online, het is op tijd klaar.",
@@ -185,6 +188,9 @@ const TR = {
     "Préparation de votre commande…": "Preparing your order…",
     "Envoi…": "Sending…",
     "Payé en ligne": "Paid online",
+    "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Last step: also send your pre-order to the snack bar on WhatsApp.",
+    "Envoyer ma précommande sur WhatsApp": "Send my pre-order on WhatsApp",
+    "Envoyée sur WhatsApp": "Sent on WhatsApp",
     "Précommande en ligne possible": "Online pre-order available",
     "Heure de retrait (précommande)": "Pickup time (pre-order)",
     "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Pre-order now: pick your pickup time, pay online, it’s ready on time.",
@@ -423,6 +429,9 @@ const TR = {
     "Préparation de votre commande…": "Preparando su pedido…",
     "Envoi…": "Enviando…",
     "Payé en ligne": "Pagado en línea",
+    "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "Último paso: envía también tu pedido anticipado al snack por WhatsApp.",
+    "Envoyer ma précommande sur WhatsApp": "Enviar mi pedido anticipado por WhatsApp",
+    "Envoyée sur WhatsApp": "Enviado por WhatsApp",
     "Précommande en ligne possible": "Pedido anticipado en línea posible",
     "Heure de retrait (précommande)": "Hora de recogida (pedido anticipado)",
     "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "Haz tu pedido por adelantado: elige la hora de recogida, paga en línea y estará listo a tiempo.",
@@ -620,6 +629,9 @@ const TR = {
     "Préparation de votre commande…": "جارٍ تجهيز طلبك…",
     "Envoi…": "جارٍ الإرسال…",
     "Payé en ligne": "مدفوع عبر الإنترنت",
+    "Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.": "الخطوة الأخيرة: أرسل طلبك المسبق إلى المطعم عبر واتساب أيضاً.",
+    "Envoyer ma précommande sur WhatsApp": "أرسل طلبي المسبق عبر واتساب",
+    "Envoyée sur WhatsApp": "تم الإرسال عبر واتساب",
     "Précommande en ligne possible": "الطلب المسبق عبر الإنترنت متاح",
     "Heure de retrait (précommande)": "وقت الاستلام (طلب مسبق)",
     "Précommandez maintenant : choisissez votre heure de retrait, payez en ligne, c’est prêt à l’heure.": "اطلب مسبقاً الآن: اختر وقت الاستلام وادفع عبر الإنترنت، وسيكون جاهزاً في موعده.",
@@ -1953,8 +1965,10 @@ function stepAsk(i) {
 }
 
 /* ---- Panier + WhatsApp ---- */
-function orderText(no) {
-  return `🧾 *Commande ${getCfg('title')}* n°${no}\n${mode}${nom ? ' · ' + nom : ''}\n💳 ${payOf()}${PAID ? ` ✅ PAYÉ EN LIGNE ${eur(PAID.a)} (${PAID.id})` : ''}\n🕒 ${whenL()}\n\n${L.map(l => `${l.q}× ${lineN(l)} · ${eur(unit(l) * l.q)}` + dsc(l).map(d => '\n   ' + d).join('')).join('\n')}${gnote ? '\n\n📝 ' + gnote : ''}\n\n*Total : ${eur(tot())}*`;
+/* x (facultatif) : { pa: montant payé, id: paiement Mollie, pf: précommande « Lundi 14/12 · 12:30 » } */
+function orderText(no, x = {}) {
+  const pa = PAID ? PAID.a : x.pa, pid = PAID ? PAID.id : x.id;
+  return `🧾 *Commande ${getCfg('title')}* n°${no}\n${mode}${nom ? ' · ' + nom : ''}\n💳 ${payOf()}${pa ? ` ✅ PAYÉ EN LIGNE ${eur(pa)}${pid ? ' (' + pid + ')' : ''}` : ''}\n${x.pf ? '📅 *PRÉCOMMANDE* · retrait ' + x.pf : '🕒 ' + whenL()}\n\n${L.map(l => `${l.q}× ${lineN(l)} · ${eur(unit(l) * l.q)}` + dsc(l).map(d => '\n   ' + d).join('')).join('\n')}${gnote ? '\n\n📝 ' + gnote : ''}\n\n*Total : ${eur(tot())}*`;
 }
 /* Heure de fermeture d'aujourd'hui en minutes (heure de Bruxelles), ou null */
 function closeMin() {
@@ -2200,7 +2214,7 @@ async function payGo() {
   if (!openNow().open && !PS) { payGo.b = 0; toast('🔴 ' + T('Nous sommes fermés')); draw(); return; }
   const bt = $('#tk [data-x="send"]');
   if (bt) { bt.disabled = true; bt.textContent = T('Ouverture du paiement…'); }
-  const keep = { L: L.map(l => ({ ...l })), mode, nom, pay, when, gnote, a: +tot().toFixed(2), t: Date.now(), ...(PS ? { pt: PS.pt, pw: PS.ab } : {}) };
+  const keep = { L: L.map(l => ({ ...l })), mode, nom, pay, when, gnote, a: +tot().toFixed(2), t: Date.now(), ...(PS ? { pt: PS.pt, pw: PS.ab, pf: PS.fr } : {}) };
   try {
     const ret = location.origin + location.pathname + '?pay=1';
     const r = await fetch(getCfg('molFn'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2239,7 +2253,7 @@ async function payBack(n) {
     st('hfpay', null);
     back();
     const lines = toOrder(0, 0).l;
-    const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(orderText(r.no));
+    const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(orderText(r.no, { pa: r.amount, id: k.id, pf: k.pf }));
     if (window.hfPopBump) try { hfPopBump(lines); } catch (e) {}
     st('hflast', L.map(l => ({ ...l })));
     st('hfo', { k: r.k, no: r.no, t: Date.now(), st: 0, wa, pd: { id: k.id, a: r.amount }, loy: '', ...(k.pt ? { pt: k.pt, pw: k.pw } : {}) }); waSub(r.k);
@@ -2449,7 +2463,7 @@ ${o.k ? `<div class="ocs">${STL().map((t, i) => `<span class="${i <= s ? 'on' : 
 ${o.pt && s < 2 ? `<p class="loy">📅 ${esc(T('Précommande'))} · <b>${esc(o.pw || '')}</b></p>` : ''}<p>${esc(s === 3 ? T('Bon appétit !') : s === 2 ? T('Votre commande est prête !') : T('Présentez ce numéro au comptoir.'))}</p>
 ${o.pd ? `<p class="loy">✅ ${esc(T('Payé en ligne'))} · <b>${eur(o.pd.a)}</b></p>` : ''}${o.loy ? `<p class="loy">${esc(o.loy)}</p>` : ''}
 ${o.k && s < 2 && o.wn ? `<p class="loy">${esc(T('WA_OK'))}</p>` : ''}${o.k && s < 2 && o.np ? `<p class="loy">🔔 ${esc(T('Vous serez prévenu dès que c’est prêt ✅'))}</p>` : o.k && s < 2 && cpOk() ? `<button class="btn g" style="width:100%;margin-bottom:8px" data-x="cpush">🔔 ${esc(T('Me prévenir quand c’est prêt'))}</button>` : ''}
-${o.wa && s < 2 ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener">📲 ${esc(T('Envoyer aussi sur WhatsApp'))}</a>` : ''}
+${o.wa && s < 2 && o.pt ? `<p class="nt" style="margin:6px 0 8px">${esc(T('Dernière étape : envoyez aussi votre précommande au snack sur WhatsApp.'))}</p><a class="btn wapre${o.ws ? ' done' : ''}" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener" onclick="hfWaSent()">${o.ws ? '✔ ' + esc(T('Envoyée sur WhatsApp')) : '📲 ' + esc(T('Envoyer ma précommande sur WhatsApp'))}</a>` : o.wa && s < 2 ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(o.wa)}" target="_blank" rel="noopener">📲 ${esc(T('Envoyer aussi sur WhatsApp'))}</a>` : ''}
 ${s >= 2 && /^https?:\/\//i.test(rv) ? `<a class="btn g" style="width:100%;margin-bottom:8px" href="${esc(rv)}" target="_blank" rel="noopener">⭐ ${esc(T('Donner un avis'))}</a>` : ''}
 <button class="btn" style="width:100%" data-x="occ">OK</button></div>`;
   requestAnimationFrame(() => el.classList.add('on'));
@@ -2457,6 +2471,8 @@ ${s >= 2 && /^https?:\/\//i.test(rv) ? `<a class="btn g" style="width:100%;margi
   /* déjà autorisé sur ce téléphone : on s'inscrit sans rien demander */
   if (o.k && s < 2 && !o.np && !o.npT && cpOk() && Notification.permission === 'granted') { o.npT = 1; st('hfo', o); custPush(true); }
 }
+/* précommande : le client a touché « Envoyer sur WhatsApp » */
+function hfWaSent() { const o = st('hfo'); if (o) { o.ws = 1; st('hfo', o); setTimeout(ocDraw, 400); } }
 const trkDrawPill = () => { const oc = $('#oc'), on = oc && oc.classList.contains('on'); if (on) oc.classList.remove('on'); trkDraw(); if (on) oc.classList.add('on'); };
 async function trkTick() {
   const o = st('hfo');

@@ -932,3 +932,6 @@ html.light .vgf{color:#16794a;background:#e9f8ef;border-color:#16794a55}
 html.light .ndg{background:#fffdf8;color:#2a1a12;box-shadow:0 18px 40px #5a3c1433}
 html.light .ndg .ndt b{color:#7a5a0c}
 @media(prefers-reduced-motion:reduce){.ndg{transition:opacity .2s}}
+/* précommande : bouton WhatsApp principal (vert WhatsApp, écriture dorée comme le bouton du site) */
+.btn.wapre{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff3c4;font-weight:800;box-shadow:0 10px 24px #128c4a55}
+.btn.wapre.done{background:#128c4a33;color:#7be3a6;box-shadow:none;border:1px solid #25d36666}
