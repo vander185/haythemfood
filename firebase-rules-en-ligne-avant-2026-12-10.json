@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "hs": { "$s": { ".read": "$s === root.child('secret').val()", ".write": "$s === root.child('secret').val()" } },
+    "orders": {
+      ".read": "query.orderByPriority === true && query.endAt === root.child('secret').val()",
+      "$id": { ".read": true, ".write": "(!data.exists() && newData.exists()) || (root.child('secret').exists() && newData.parent().parent().child('proof/k').val() === root.child('secret').val() && newData.parent().parent().child('proof/t').val() === now)", ".validate": "newData.hasChildren(['no','t'])" }
+    },
+    "board": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.exists() && newData.child('st').val() === 0) || (root.child('secret').exists() && newData.parent().parent().child('proof/k').val() === root.child('secret').val() && newData.parent().parent().child('proof/t').val() === now)",
+        ".validate": "newData.hasChildren(['no','t']) && (!newData.child('nom').exists() || (newData.child('nom').isString() && newData.child('nom').val().length <= 40))"
+      }
+    },
+    "q": { "$day": { ".read": true, "$id": { ".write": "!data.exists()", ".validate": "newData.isNumber()" } } },
+    "site_config": {
+      ".read": true,
+      ".write": "root.child('secret').exists() && newData.parent().child('proof/k').val() === root.child('secret').val() && newData.parent().child('proof/t').val() === now"
+    },
+    "secret": {
+      ".write": "!data.exists() || (newData.parent().child('proof/k').val() === data.val() && newData.parent().child('proof/t').val() === now)",
+      ".validate": "newData.isString() && newData.val().length === 64"
+    },
+    "proof": { ".write": true, ".validate": "newData.hasChildren(['k','t']) && newData.child('t').val() === now" },
+    "pop": { ".read": true, "$plat": { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (data.exists() ? data.val() : 0) + 20" } }
+  }
+}
