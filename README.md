@@ -48,9 +48,14 @@ Icônes des applis : `icons/cuisine-*.png` (écran cuisine, fond bordeaux, toque
 
 `firebase-rules.json` = les règles à coller dans Firebase → Realtime Database → Règles.
 - Réglages du site (`site_config`) : lisibles par tous, modifiables seulement avec le mot de passe Firebase.
-- Commandes (`orders`) : tout le monde peut en créer une, personne ne peut modifier ou effacer celle
-  d'un autre ; la liste complète n'est lisible qu'avec le mot de passe (requête `endAt` = mot de passe haché).
-- `board`, `q`, `pop` : utilisés par le site public, avec des contrôles de forme.
+- Commandes (`orders`) : une nouvelle commande n'est acceptée qu'avec le pass anonyme Firebase du téléphone
+  et son ticket `rl/<identité>` écrit en même temps (au plus une commande toutes les 15 s par identité) ;
+  personne ne peut modifier ou effacer celle d'un autre ; la liste complète n'est lisible qu'avec le mot de passe
+  (requête `endAt` = mot de passe haché).
+- `q` (numéros du jour) : pris seulement avec le pass anonyme. `board`, `pop` : utilisés par le site public,
+  avec des contrôles de forme.
+- Ces règles (étape 2) sont en ligne depuis le 10/12/2026 à 22 h 35. Retour en arrière possible : coller
+  `firebase-rules-etape1.json` (commandes acceptées aussi sans pass).
 - Avant d'installer : créer le mot de passe (logo + code → Sécurité & Sauvegarde → Verrou Firebase),
   puis « Autoriser cet appareil » sur chaque écran cuisine. Bouton « Tester le verrou » pour vérifier.
 

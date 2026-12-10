@@ -18,7 +18,7 @@
       ".read": "query.orderByPriority === true && query.endAt === root.child('secret').val()",
       "$k": {
         ".read": true,
-        ".write": "(!data.exists() && newData.exists()) || (newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val())",
+        ".write": "(!data.exists() && newData.exists() && auth != null && newData.parent().parent().child('rl').child(auth.uid).val() === now) || (newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val())",
         ".validate": "newData.hasChildren(['no', 'l']) && !newData.child('l/60').exists()",
         "nom": {
           ".validate": "newData.isString() && newData.val().length <= 60"
@@ -73,7 +73,7 @@
       "$day": {
         ".write": "newData.parent().parent().child('proof/t').val() === now && newData.parent().parent().child('proof/k').val() === root.child('secret').val()",
         "$n": {
-          ".write": "!data.exists() && newData.exists()",
+          ".write": "!data.exists() && newData.exists() && auth != null",
           ".validate": "newData.isNumber()"
         },
         ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)"
