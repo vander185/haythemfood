@@ -124,10 +124,58 @@ const row = async (id: string) => {
   return j[0] || null;
 };
 
+/* ---- Pass anonyme Firebase de cette fonction ----
+   Les règles Firebase exigent un pass et un « ticket » rl/<identité> pour créer une commande (délai minimum
+   entre deux commandes d'une même identité). Cette fonction a sa propre identité anonyme, gardée dans la table
+   fb_auth (réservée aux fonctions). Si deux commandes payées arrivent dans le même délai, la deuxième est
+   refusée puis réessayée automatiquement (webhook Mollie ou retour du client). GET ?fbid donne cette identité. */
+const FBKEY = Deno.env.get("FB_KEY") || "AIzaSyAkrHaF2fTTghW5RsGcwrLg9uxnk8porvQ"; // clé Web publique du projet
+let FBP: { t: string; u: string; e: number } | null = null;
+async function fbPass(): Promise<{ t: string; u: string } | null> {
+  try {
+    if (FBP && FBP.e > Date.now() + 60000) return FBP;
+    const fa = (q: string, init: RequestInit = {}) => fetch(SB + "/rest/v1/fb_auth" + q, {
+      ...init, headers: { apikey: SK, Authorization: "Bearer " + SK, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal", ...(init.headers || {}) },
+    });
+    const rows = await (await fa("?id=eq.1&select=refresh,uid")).json().catch(() => []);
+    let x: { id_token?: string; refresh_token?: string; user_id?: string; expires_in?: string; idToken?: string; refreshToken?: string; localId?: string; expiresIn?: string } | null = null;
+    if (Array.isArray(rows) && rows[0] && rows[0].refresh) {
+      const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + FBKEY, {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rows[0].refresh),
+      });
+      if (r.ok) x = await r.json();
+    }
+    if (!x) {
+      const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FBKEY, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}',
+      });
+      if (!r.ok) return null;
+      x = await r.json();
+    }
+    const t = x!.id_token || x!.idToken || "", u = x!.user_id || x!.localId || "", rf = x!.refresh_token || x!.refreshToken || "";
+    if (!t || !u) return null;
+    await fa("", { method: "POST", body: JSON.stringify({ id: 1, refresh: rf, uid: u, updated_at: new Date().toISOString() }) });
+    FBP = { t, u, e: Date.now() + (+(x!.expires_in || x!.expiresIn || 3600)) * 1000 };
+    return FBP;
+  } catch (_) { return null; }
+}
+const withAuth = (u: string, p: { t: string } | null) => p ? u + (u.includes("?") ? "&" : "?") + "auth=" + encodeURIComponent(p.t) : u;
+/* clé de commande au format Firebase (ordre chronologique) */
+const PCH = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+function pushId() {
+  let now = Date.now(), id = "";
+  const ts: string[] = [];
+  for (let i = 7; i >= 0; i--) { ts[i] = PCH.charAt(now % 64); now = Math.floor(now / 64); }
+  id = ts.join("");
+  for (let i = 0; i < 12; i++) id += PCH.charAt(Math.floor(Math.random() * 64));
+  return id;
+}
+
 /* Numéro de commande du jour : même méthode que le site (file /q/<jour> dans Firebase) */
 async function takeNo(day: string): Promise<number | null> {
   try {
-    const r = await fetch(`${FB}/q/${day}.json`, { method: "POST", body: JSON.stringify({ ".sv": "timestamp" }) });
+    const r = await fetch(withAuth(`${FB}/q/${day}.json`, await fbPass()), { method: "POST", body: JSON.stringify({ ".sv": "timestamp" }) });
     if (!r.ok) return null;
     const k = (await r.json()).name;
     const all = await (await fetch(`${FB}/q/${day}.json?shallow=true`)).json();
@@ -152,9 +200,19 @@ async function finalize(id: string, paidAmount: number) {
     const n = Math.max(1, Math.round(+nc.start) || 1) + i;
     const no = String(nc.pre || "") + String(n).padStart(Math.min(4, Math.max(1, Math.round(+nc.pad) || 1)), "0");
     const o = { ...r.o, no, nn: n, off: 0, st: 0, t: Date.now(), pd: { id, a: paidAmount } };
-    const p = await fetch(`${FB}/orders.json`, { method: "POST", body: JSON.stringify(o) });
-    if (!p.ok) throw new Error("firebase " + p.status);
-    const k = (await p.json()).name;
+    // commande + ticket anti-spam écrits ensemble (sans pass : ancienne méthode, refusée une fois les règles durcies)
+    const fp = await fbPass();
+    let k = "";
+    if (fp) {
+      const nk = pushId();
+      const p = await fetch(withAuth(`${FB}/.json`, fp), { method: "PATCH", body: JSON.stringify({ ["orders/" + nk]: o, ["rl/" + fp.u]: { ".sv": "timestamp" } }) });
+      if (p.ok) k = nk;
+    }
+    if (!k) {
+      const p = await fetch(withAuth(`${FB}/orders.json`, fp), { method: "POST", body: JSON.stringify(o) });
+      if (!p.ok) throw new Error("firebase " + p.status);
+      k = (await p.json()).name;
+    }
     // fait sonner les écrans cuisine (même écran éteint)
     try { await fetch(SB + "/functions/v1/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ act: "new", k }) }); } catch (_) { /* rien */ }
     await db("?id=eq." + encodeURIComponent(id), {
@@ -252,6 +310,8 @@ Deno.serve(async (req) => {
       const id = new URL(req.url).searchParams.get("id") || "";
       /* ?ping : dit seulement si la clé est en mode test ou réel (jamais la clé) */
       if (new URL(req.url).searchParams.has("ping")) return out({ ok: true, mode: key.startsWith("live_") ? "live" : key.startsWith("test_") ? "test" : "access" });
+      /* ?fbid : identité anonyme Firebase de cette fonction (à inscrire sous srv/<uid> dans Firebase) */
+      if (new URL(req.url).searchParams.has("fbid")) { const p = await fbPass(); return out({ ok: !!p, uid: p ? p.u : null }); }
       if (!/^tr_\w{4,40}$/.test(id)) return out({ error: "id" }, 400);
       const q = await api("payments/" + id);
       if (!q.ok) return out({ error: "mollie", code: q.status }, 502);

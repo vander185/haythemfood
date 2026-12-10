@@ -2122,12 +2122,52 @@ const noCfg = () => ({
   off: Math.max(1, Math.round(+getCfg('noOff')) || 900)
 });
 const noFmt = n => { const c = noCfg(); return c.pre + String(n).padStart(c.pad, '0'); };
+/* ---- Pass anonyme Firebase (contre les fausses commandes en masse) ----
+   Chaque téléphone reçoit une identité anonyme Firebase (aucun compte, rien à saisir).
+   Une commande s'écrit avec ce pass et un « ticket » rl/<identité> : les règles Firebase imposent
+   un délai entre deux commandes d'une même identité, et Google limite les identités créées par connexion.
+   FBKEY : clé Web publique du projet Firebase (faite pour être dans le site, ce n'est pas un secret). */
+const FBKEY = 'AIzaSyAkrHaF2fTTghW5RsGcwrLg9uxnk8porvQ';
+let FBP = null;
+async function fbPass() {
+  try {
+    const now = Date.now(), c = FBP || st('hffa');
+    if (c && c.t && c.e > now + 60000) return (FBP = c);
+    const to = (u, o) => Promise.race([fetch(u, o), new Promise((_, n) => setTimeout(() => n(new Error('to')), 7000))]);
+    let j = null;
+    if (c && c.r) {
+      const r = await to('https://securetoken.googleapis.com/v1/token?key=' + FBKEY, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(c.r) });
+      if (r.ok) { const x = await r.json(); j = { t: x.id_token, r: x.refresh_token, u: x.user_id, e: now + (+x.expires_in || 3600) * 1000 }; }
+    }
+    if (!j) {
+      const r = await to('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FBKEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+      if (!r.ok) return null;
+      const x = await r.json(); j = { t: x.idToken, r: x.refreshToken, u: x.localId, e: now + (+x.expiresIn || 3600) * 1000 };
+    }
+    if (!j.t || !j.u) return null;
+    st('hffa', j); return (FBP = j);
+  } catch (e) { return null; }
+}
+const withAuth = (u, p) => p ? u + (u.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(p.t) : u;
+/* clé de commande créée sur le téléphone, même format et même ordre que celles de Firebase */
+const PCH = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+let PLAST = 0, PRND = [];
+function pushId() {
+  let now = Date.now(); const dup = now === PLAST; PLAST = now;
+  const ts = new Array(8); for (let i = 7; i >= 0; i--) { ts[i] = PCH.charAt(now % 64); now = Math.floor(now / 64); }
+  let id = ts.join('');
+  if (!dup) { for (let i = 0; i < 12; i++) PRND[i] = Math.floor(Math.random() * 64); }
+  else { let i = 11; for (; i >= 0 && PRND[i] === 63; i--) PRND[i] = 0; if (i >= 0) PRND[i]++; }
+  for (let i = 0; i < 12; i++) id += PCH.charAt(PRND[i]);
+  return id;
+}
 /* Prend le numéro suivant du jour. Renvoie null si Firebase est injoignable. */
 async function takeNo() {
   const DB = getDB(), d = bday();
   if (!DB) return null;
   try {
-    const r = await fetch(DB + '/q/' + d + '.json', { method: 'POST', body: JSON.stringify({ '.sv': 'timestamp' }) });
+    const p = await fbPass();
+    const r = await fetch(withAuth(DB + '/q/' + d + '.json', p), { method: 'POST', body: JSON.stringify({ '.sv': 'timestamp' }) });
     if (!r.ok) throw 1;
     const k = (await r.json()).name;
     const all = await (await fetch(DB + '/q/' + d + '.json?shallow=true')).json();
@@ -2908,7 +2948,19 @@ const KLOCK = '🔒 Refusé : entrez le mot de passe Firebase sur cet appareil (
 const Store = {
   async push(o) {
     const DB = getDB();
-    if (DB) { const r = await fetch(DB + '/orders.json', { method: 'POST', body: JSON.stringify(o) }); if (!r.ok) throw 1; const j = await r.json().catch(() => null); if (j && j.name) { pushNew(j.name); fetch(DB + '/board/' + j.name + '.json', { method: 'PUT', body: JSON.stringify(BOARD(o)) }).catch(() => {}); } return j && j.name; }
+    if (DB) {
+      /* commande + ticket anti-spam écrits ensemble avec le pass anonyme ; sinon, ancienne méthode */
+      const p = await fbPass();
+      let name = null;
+      if (p) {
+        const k = pushId();
+        const r = await fetch(withAuth(DB + '/.json', p), { method: 'PATCH', body: JSON.stringify({ ['orders/' + k]: o, ['rl/' + p.u]: { '.sv': 'timestamp' } }) }).catch(() => null);
+        if (r && r.ok) name = k;
+      }
+      if (!name) { const r = await fetch(withAuth(DB + '/orders.json', p), { method: 'POST', body: JSON.stringify(o) }); if (!r.ok) throw 1; const j = await r.json().catch(() => null); name = j && j.name; }
+      if (name) { pushNew(name); fetch(withAuth(DB + '/board/' + name + '.json', p), { method: 'PUT', body: JSON.stringify(BOARD(o)) }).catch(() => {}); }
+      return name;
+    }
     else { const q = st('hfq') || []; q.push(o); st('hfq', q); try { new BroadcastChannel('hf').postMessage(1); } catch (e) {} return o.no + '-' + o.t; }
   },
   async list() {
