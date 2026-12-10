@@ -27,9 +27,12 @@ const out = (b: unknown, s = 200) =>
    (sous-choix compris) : les suppléments et boissons ne font qu'augmenter le prix. */
 const SITE = Deno.env.get("SITE_URL") || "https://haythemfood.com";
 const nrm = (s: unknown) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-let MENU: { t: number; m: Map<string, number> } | null = null;
-async function menuFloors(): Promise<Map<string, number> | null> {
-  if (MENU && Date.now() - MENU.t < 120000) return MENU.m;
+/* m = prix plancher de chaque plat ; ex = prix de chaque supplément (Cheddar, Poulet…) */
+type Menu = { m: Map<string, number>; ex: Map<string, number> };
+let MENU: { t: number; m: Map<string, number>; ex: Map<string, number> } | null = null;
+const FRN: Record<string, string> = { "extra sauce": "sauce en plus" };
+async function menuFloors(): Promise<Menu | null> {
+  if (MENU && Date.now() - MENU.t < 120000) return MENU;
   try {
     const [js, cf] = await Promise.all([
       fetch(SITE + "/app.js?t=" + Date.now()).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
@@ -39,8 +42,9 @@ async function menuFloors(): Promise<Map<string, number> | null> {
     const CF: any = cf && typeof cf === "object" ? cf : {};
     const dm = js.match(/const DEFAULT_D = `([\s\S]*?)`/);
     const raw: string = (typeof CF.customD === "string" && CF.customD) || (dm ? dm[1] : "");
-    if (!raw) return MENU ? MENU.m : null;
-    const m = new Map<string, number>();
+    if (!raw) return MENU;
+    const m = new Map<string, number>(), ex = new Map<string, number>();
+    const supCat = nrm((CF.cfg && CF.cfg.supCat) || "Suppléments");
     const add = (k: string, p: number) => { const x = nrm(k); if (x && isFinite(p)) m.set(x, Math.min(m.get(x) ?? Infinity, p)); };
     raw.split("\n").filter(Boolean).forEach((ln, ci) => {
       const [n, , pre, items] = ln.split("|");
@@ -54,6 +58,8 @@ async function menuFloors(): Promise<Map<string, number> | null> {
         if (/^softs/i.test(basen)) lo = Math.min(lo, 1); // Caprisun à 1 €
         const full = px && !nm.toLowerCase().startsWith(px.toLowerCase()) ? px + " " + nm : nm;
         add(full, lo); add(nm, lo);
+        if (FRN[nrm(nm)]) add(FRN[nrm(nm)], lo);
+        if (nrm(cat) === supCat) { const k = nrm(nm); ex.set(k, Math.min(ex.get(k) ?? Infinity, p)); if (FRN[k]) ex.set(FRN[k], p); }
       };
       items.split(";").filter(Boolean).forEach((t, j) => {
         const mm = t.trim().match(/^(.*) (\d*\.?\d+)$/);
@@ -68,23 +74,40 @@ async function menuFloors(): Promise<Map<string, number> | null> {
       // deno-lint-ignore no-explicit-any
       if (Array.isArray(ad)) ad.forEach((a: any, aj: number) => { if (a && !a.del && a.n) one("add-" + ci + "-" + aj, String(a.n), +a.p, String(a.n)); });
     });
-    if (m.size < 20) return MENU ? MENU.m : null; // carte illisible : on ne bloque pas les paiements
-    MENU = { t: Date.now(), m };
-    return m;
-  } catch (_) { return MENU ? MENU.m : null; }
+    if (m.size < 20) return MENU; // carte illisible : on ne bloque pas les paiements
+    MENU = { t: Date.now(), m, ex };
+    return MENU;
+  } catch (_) { return MENU; }
+}
+/* Lignes spéciales de la borne : pourboire (❤) et remise formule (🎁) */
+const special = (n: unknown) => /^\s*(❤|🎁)/u.test(String(n ?? ""));
+/* Suppléments écrits dans le détail de la ligne (« Suppléments : Cheddar (+1,00 €), Poulet (+3,50 €) » sur le site,
+   « Extra : Cheddar, Poulet » sur la borne) : chacun doit être payé au prix de la carte.
+   Boisson ajoutée à un plat (« Boisson : Coca-Cola ») : au moins 1 € (Caprisun), sauf dans les menus où elle est comprise. */
+// deno-lint-ignore no-explicit-any
+function extrasFloor(x: any, M: Menu): number {
+  const d: string[] = Array.isArray(x?.d) ? x.d.map((v: unknown) => String(v ?? "")) : [];
+  let s = 0;
+  for (const t of d) {
+    const mm = t.match(/^\s*(?:suppl[ée]ments?|extras?)\s*:\s*(.+)$/i);
+    if (mm) mm[1].split(/,\s*(?![^(]*\))/).forEach((e) => { const k = nrm(e.replace(/\s*\([^)]*\)\s*$/, "")); const p = M.ex.get(k) ?? M.ex.get(nrm("supplement " + k)); if (p !== undefined && isFinite(p)) s += p; });
+    else if (/^\s*boisson\s*:/i.test(t) && !/^menu\b/.test(nrm(x?.n))) s += 1;
+  }
+  return s;
 }
 /* Vérifie chaque ligne : { bad } = prix plus bas que la carte (paiement refusé), { unk } = noms absents de la carte */
 // deno-lint-ignore no-explicit-any
-function checkLines(l: any[], m: Map<string, number>) {
-  const unk: string[] = [];
+function checkLines(l: any[], M: Menu) {
+  const unk: string[] = [], m = M.m;
   for (const x of l) {
     const paid = +x?.p, q = Math.max(1, Math.round(+x?.q) || 1);
     if (!isFinite(paid) || paid < 0) return { bad: String(x?.n || "?").slice(0, 60) };
+    if (special(x?.n)) continue;
     const n = nrm(x?.n), i = n.lastIndexOf(" · ");
     let f = m.get(n);
     if (f === undefined && i > 0) f = m.get(n.slice(0, i));
     if (f === undefined) { unk.push(String(x?.n || "?").slice(0, 60)); continue; }
-    if (paid < f * q - 0.02) return { bad: String(x?.n || "?").slice(0, 60) };
+    if (paid < (f + extrasFloor(x, M)) * q - 0.02) return { bad: String(x?.n || "?").slice(0, 60) };
   }
   return { unk };
 }
@@ -257,6 +280,8 @@ Deno.serve(async (req) => {
       if (!(amount >= 0.5 && amount <= 500)) return out({ error: "amount" }, 400);
       if (!OK_RET.test(ret)) return out({ error: "ret" }, 400);
       const o = b.o && typeof b.o === "object" ? b.o : null;
+      // un paiement sans commande ne sert qu'à « prouver » un faux paiement en cuisine : refusé
+      if (!o) return out({ error: "order" }, 400);
       const day = /^\d{4}-\d{2}-\d{2}$/.test(String(b.day || "")) ? String(b.day) : new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Brussels" });
       if (o) {
         // la commande doit avoir des articles et un total égal au montant payé
@@ -269,7 +294,8 @@ Deno.serve(async (req) => {
         if (m) {
           const c = checkLines(l, m);
           if (c.bad) return out({ error: "price", item: c.bad }, 409);
-          o.pv = c.unk && c.unk.length && o.src !== "borne" ? { u: c.unk.slice(0, 10) } : 1; // pv = 1 : prix vérifiés
+          // la borne n'est plus dispensée : n'importe qui pourrait écrire src « borne » pour cacher un article inventé
+          o.pv = c.unk && c.unk.length ? { u: c.unk.slice(0, 10) } : 1; // pv = 1 : prix vérifiés
         } else o.pv = 0; // carte injoignable : la cuisine voit « Prix non vérifié » et vérifie
       }
       const r = await api("payments", {

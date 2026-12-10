@@ -115,14 +115,8 @@
   var cart = function (n) { return window.HF_CAT ? '<span class="cmed">' + window.HF_CAT(n) + '</span>' : ic(catIc(n)); };
   var cartIn = function (n) { return window.HF_CAT ? window.HF_CAT(n) : ic(catIc(n)); };
 
-  /* ---------- Polices : Cairo pour l'arabe ---------- */
-  try {
-    if (!$('link[data-cairo]')) {
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.setAttribute('data-cairo', '1');
-      lk.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap';
-      document.head.appendChild(lk);
-    }
-  } catch (e) {}
+  /* Police Cairo pour l'arabe : hébergée sur le site (fonts/cairo-arabic.woff2, déclarée dans luxe.css),
+     plus de demande aux serveurs de Google (vie privée des visiteurs) */
 
   /* ---------- Astuce « mode clair / sombre » : le bouton s'anime et une bulle l'explique (2 visites max) ---------- */
   function thHintOff(box, forever) {
@@ -287,13 +281,16 @@
 
   /* ---------- 3. Incontournables : les vrais plats les plus vendus ---------- */
   var BEST = ['Dürüm Chawarma', 'Tacos Poulet', 'Kapsalon Poulet', 'Assiette Mixte', 'Grillade maison', 'Tajine kefta', 'Dürüm Poulet', 'Menu Poulet', 'Sandwich Chawarma'];
+  /* REAL : plats vraiment les plus commandés (comptés par plus.js) ; seuls eux reçoivent le ruban « Le plus commandé » */
+  var REAL = {};
   function bestItems() {
+    REAL = {};
     if (typeof I === 'undefined') return [];
     var all = Object.keys(I).map(function (k) { return I[k]; }).filter(function (it) { return it && !it.out && !it.isOpt; });
     var out = [], seen = {};
     var push = function (it) { if (it && !seen[it.id] && out.length < 6 && IMG(it)) { seen[it.id] = 1; out.push(it); } };
     /* 1) ceux que plus.js marque « Le plus commandé » (vraies commandes) */
-    $$('.it .rib.top, .it .hfb.top').forEach(function (b) { var m = b.closest('.it'); var pv = m && m.querySelector('[data-pv]'); if (pv) push(I[pv.dataset.pv]); });
+    $$('.it .rib.top, .it .hfb.top').forEach(function (b) { var m = b.closest('.it'); var pv = m && m.querySelector('[data-pv]'); if (pv && I[pv.dataset.pv]) { REAL[I[pv.dataset.pv].id] = 1; push(I[pv.dataset.pv]); } });
     /* 2) puis la sélection de la maison */
     BEST.forEach(function (n) {
       var k = nk(n);
@@ -313,7 +310,7 @@
       var u = IMG(it);
       return '<article class="bc" style="--i:' + i + '" data-pv="' + E(it.id) + '" role="button" tabindex="0">' +
         '<i class="bci"' + (typeof bg === 'function' ? bg(u, i < 2) : ' style="background-image:url(\'' + E(u) + '\')"') + '></i>' +
-        (i < 3 ? '<em class="rib">' + ic('star') + E(tx('top')) + '</em>' : '') +
+        (i < 3 && REAL[it.id] ? '<em class="rib">' + ic('star') + E(tx('top')) + '</em>' : '') +
         '<div class="bcx"><b>' + E(TN(full(it))) + '</b>' + (function () { var d = ''; try { d = NOEMO(descOf(it)); } catch (e) {} return d ? '<em class="bcd">' + E(d) + '</em>' : ''; })() + '<span><small>' + eur(it.p) + '</small>' +
         '<span class="bca" aria-label="' + E(tx('add')) + '">' + ic('plus') + '</span></span></div></article>';
     }).join('');
@@ -349,7 +346,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.backgroundImage = "url('" + el.dataset.lbg.replace(/'/g, '%27') + "')"; lzo.unobserve(el); } });
   }, { rootMargin: '300px 0px' }) : null;
   /* photo choisie pour chaque catégorie (la plus belle, sans canette de marque) */
-  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-bicky'],
+  var CATPH = [[/durum/, 'd-chawarma'], [/sandw/, 's-chawarma'], [/panini/, 'p-kefta'], [/taco/, 'tacos-kefta'], [/kapsalon/, 'kapsalon-poulet'], [/^menu/, 'menus-mixte'],
     [/bicky/, 'bicky-hamburger'], [/assiet/, 'assiettes-mixte'], [/boisson/, 'b-the-a-la-menthe-1'], [/suppl/, 'supplements-cote-dagneau']];
   function catPhoto(sec) {
     var c0 = (typeof cats !== 'undefined') && cats.filter(function (c) { return 'c' + c.i === sec.id; })[0];

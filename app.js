@@ -18,7 +18,9 @@ const SCRP = /\/(cuisine|file)\//.test(location.pathname);
 let lang = (() => {
   try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) { localStorage.setItem('hflang', q); return q; } } catch (e) {}
   const s0 = localStorage.getItem('hflang'); if (LANGS.includes(s0)) return s0;
-  try { if (!SCRP) for (const l of (navigator.languages || [navigator.language || ''])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; } } catch (e) {}
+  /* robots (Google, Bing…) : la page d'accueil reste en français, chaque langue a sa propre adresse (?lang=nl…) */
+  const BOT = /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent || '');
+  try { if (!SCRP && !BOT) for (const l of (navigator.languages || [navigator.language || ''])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; } } catch (e) {}
   return 'fr';
 })();
 
@@ -1572,7 +1574,8 @@ function applySiteSettings() {
     const tl = String(getCfg('tel') || '').replace(/^\+32(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '0$1$2 $3 $4 $5').replace(/^0(4\d\d)(\d{2})(\d{2})(\d{2})$/, '0$1 $2 $3 $4');
     const telRaw = String(getCfg('tel') || '').replace(/[^\d+]/g, '');
     const ml = [getCfg('bce') && esc(T('TVA') + ' ' + getCfg('bce')), tl && ('📞 ' + esc(T('Tél.')) + ' <a href="tel:' + esc(telRaw) + '" style="color:inherit">' + esc(tl) + '</a>'), getCfg('mail') && esc(getCfg('mail'))].filter(Boolean).join(' · ');
-    fl.innerHTML = [ml ? ml : '', algLine() ? esc(T(algLine())) : ''].filter(Boolean).map(x => '<span>' + x + '</span>').join('') + rcLinks();
+    const lg = { fr: 'Mentions légales · Conditions de vente · Confidentialité', nl: 'Wettelijke vermeldingen · Verkoopvoorwaarden · Privacy', en: 'Legal notice · Terms of sale · Privacy', es: 'Aviso legal · Condiciones de venta · Privacidad', ar: 'الإشعار القانوني · شروط البيع · الخصوصية' }[lang] || 'Mentions légales';
+    fl.innerHTML = [ml ? ml : '', algLine() ? esc(T(algLine())) : ''].filter(Boolean).map(x => '<span>' + x + '</span>').join('') + '<span class="lgl"><a href="/legal/" style="color:inherit">⚖️ ' + esc(lg) + '</a></span>' + rcLinks();
   }
 }
 
@@ -1857,6 +1860,11 @@ function setMeta() {
     document.title = getCfg('title') + ' – ' + T('Snack halal à Bruxelles · Dürüm, tacos, kapsalon');
     const d = document.querySelector('meta[name=description]');
     if (d) d.content = T('Haythem Food, snack halal à Bruxelles (Chaussée d’Anvers) : dürüms, tacos, kapsalon, grillades et tajines. Commandez en ligne, sur place ou à emporter.');
+    /* adresse canonique = la langue de l'adresse (?lang=nl…), pour que Google garde chaque langue */
+    const ql = new URLSearchParams(location.search).get('lang'), u = 'https://haythemfood.com/' + (LANGS.includes(ql) && ql !== 'fr' ? '?lang=' + ql : '');
+    const cn = document.querySelector('link[rel=canonical]'); if (cn) cn.href = u;
+    const ou = document.querySelector('meta[property="og:url"]'); if (ou) ou.content = u;
+    const ol = document.querySelector('meta[property="og:locale"]'); if (ol) ol.content = { fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB', es: 'es_ES', ar: 'ar_AR' }[LANGS.includes(ql) ? ql : 'fr'];
   } catch (e) {}
 }
 window.setLang = l => {
@@ -2392,33 +2400,54 @@ if (/[?&]borne=1/.test(location.search)) setTimeout(() => {
    (Les commandes de la borne gardent leurs propres noms : seuls les prix trop bas y sont signalés.) */
 function kFloors() {
   const m = new Map(), add = (k, p) => { k = norm(k).replace(/\s+/g, ' ').trim(); if (k && isFinite(p)) m.set(k, Math.min(m.has(k) ? m.get(k) : Infinity, p)); };
-  Object.values(I).forEach(it => { let lo = +it.p; vrs(it).forEach(v => { const p = vprice(it, v); if (isFinite(p)) lo = Math.min(lo, p); }); add(full(it), lo); add(it.n, lo); });
+  Object.values(I).forEach(it => { let lo = +it.p; vrs(it).forEach(v => { const p = vprice(it, v); if (isFinite(p)) lo = Math.min(lo, p); }); add(full(it), lo); add(it.n, lo); if (FRN[it.n]) add(FRN[it.n], lo); });
   return m;
+}
+/* lignes spéciales de la borne : pourboire (❤) et remise formule (🎁) */
+const kSpecial = n => /^\s*(❤|🎁)/u.test(String(n || ''));
+/* suppléments écrits dans le détail (« Suppléments : Cheddar (+1,00 €) » site, « Extra : Cheddar » borne) et boisson ajoutée à un plat */
+function kExtras(l) {
+  let s = 0;
+  (Array.isArray(l.d) ? l.d : []).forEach(t => {
+    t = String(t || '');
+    const mm = t.match(/^\s*(?:suppl[ée]ments?|extras?)\s*:\s*(.+)$/i);
+    if (mm) mm[1].split(/,\s*(?![^(]*\))/).forEach(e => { const n = e.replace(/\s*\([^)]*\)\s*$/, '').trim(); const f = getSUP().find(x => norm(x.n) === norm(n) || norm(FRN[x.n] || '') === norm(n)); if (f) s += +f.p || 0; });
+    else if (/^\s*boisson\s*:/i.test(t) && !/^menu\b/.test(norm(l.n || ''))) s += 1;
+  });
+  return s;
 }
 function kPrice(o) {
   const m = kFloors(); let low = 0, unk = 0;
   (o.l || []).forEach(l => {
+    if (kSpecial(l.n)) return;
     const n = norm(l.n || '').replace(/\s+/g, ' ').trim(), i = n.lastIndexOf(' · ');
     let f = m.get(n); if (f === undefined && i > 0) f = m.get(n.slice(0, i));
     if (f === undefined) { unk++; return; }
-    if ((+l.p || 0) < f * Math.max(1, +l.q || 1) - 0.02) low++;
+    if ((+l.p || 0) < (f + kExtras(l)) * Math.max(1, +l.q || 1) - 0.02) low++;
   });
   if (low) return `<span class="km" style="background:#e5484d" title="Un ou plusieurs prix sont plus bas que la carte">⚠ ${esc('PRIX MODIFIÉ')}</span>`;
   if (o.pv === 0) return `<span class="km" style="background:#c2410c" title="La carte n’a pas pu être vérifiée au moment du paiement">⚠ ${esc('Prix non vérifié')}</span>`;
-  if ((o.pv !== undefined && o.pv !== 1) || (unk && o.src !== 'borne')) return `<span class="km" style="background:#c2410c" title="Article absent de la carte : vérifiez le prix">⚠ ${esc('Article inconnu')}</span>`;
+  if ((o.pv !== undefined && o.pv !== 1) || unk) return `<span class="km" style="background:#c2410c" title="Article absent de la carte : vérifiez le prix">⚠ ${esc('Article inconnu')}</span>`;
   return '';
 }
 /* Cuisine : chaque paiement en ligne est revérifié auprès de Mollie (montant compris) */
 const KPAY = {};
+kPaid.r = {};
 function kPaid(o) {
   const id = o.pd.id, v = KPAY[id];
   if (v === undefined) {
     KPAY[id] = null;
     fetch(getCfg('molFn') + '?id=' + encodeURIComponent(id)).then(r => r.json()).then(j => { KPAY[id] = j; kdraw(); }).catch(() => { delete KPAY[id]; });
   }
-  const ok = v && v.paid && Math.abs(v.amount - o.l.reduce((s, l) => s + (+l.p || 0), 0)) < 0.02;
-  const bad = v && (!v.paid || !ok);
-  return `<span class="km" style="background:${bad ? '#e5484d' : ok ? '#1f9d55' : '#555'}">${bad ? '⚠ ' + esc('PAIEMENT NON CONFIRMÉ') : ok ? '✅ Payé en ligne ' + esc(eur(v.amount)) + (v.test ? ' (test)' : '') : '⏳ Vérif. paiement'}</span>`;
+  /* le paiement doit appartenir à CETTE commande : une copie d'une commande payée (même paiement) est refusée */
+  const sameAmt = v && Math.abs(v.amount - (o.l || []).reduce((s, l) => s + (+l.p || 0), 0)) < 0.02;
+  if (v && v.paid && v.known && !v.k && !kPaid.r[id]) { kPaid.r[id] = 1; setTimeout(() => { delete KPAY[id]; kdraw(true); }, 5000); }
+  const wait = !v || (v.paid && v.known && !v.k);
+  const ok = !wait && v.paid && sameAmt && v.known && v.k === o.k;
+  const copy = !wait && v.paid && v.known && v.k && v.k !== o.k;
+  const old = !wait && v.paid && sameAmt && v.known === false;
+  const bad = !wait && !ok && !old;
+  return `<span class="km" style="background:${bad ? '#e5484d' : ok ? '#1f9d55' : old ? '#c2410c' : '#555'}">${copy ? '⚠ ' + esc('COPIE : PAIEMENT DÉJÀ UTILISÉ') : bad ? '⚠ ' + esc('PAIEMENT NON CONFIRMÉ') : ok ? '✅ Payé en ligne ' + esc(eur(v.amount)) + (v.test ? ' (test)' : '') : old ? '⚠ ' + esc('Paiement à vérifier') + ' ' + esc(eur(v.amount)) : '⏳ Vérif. paiement'}</span>`;
 }
 window.molTest = async () => {
   const u = ($('#c_molFn') && $('#c_molFn').value.trim()) || getCfg('molFn');
@@ -2504,7 +2533,8 @@ async function send() {
   /* La fenêtre WhatsApp est ouverte tout de suite, pendant que le clic du client
      est encore « frais » : sinon le navigateur la bloquerait après l'attente réseau. */
   let w = null;
-  if (!paid) try { w = window.open('', '_blank'); if (w) w.document.write('<title>' + esc(getCfg('title')) + '</title><body style="margin:0;display:grid;place-items:center;height:100vh;background:#040914;color:#f9e29c;font:600 17px system-ui">' + esc(T('Préparation de votre commande…')) + '</body>'); } catch (e) {}
+  const waMe = !paid && !WAALERT;   /* WhatsApp chez le client seulement si l'alerte automatique n'est pas installée */
+  if (waMe) try { w = window.open('', '_blank'); if (w) w.document.write('<title>' + esc(getCfg('title')) + '</title><body style="margin:0;display:grid;place-items:center;height:100vh;background:#040914;color:#f9e29c;font:600 17px system-ui">' + esc(T('Préparation de votre commande…')) + '</body>'); } catch (e) {}
   const bt = $('#tk [data-x="send"]');
   if (bt) { bt.disabled = true; bt.textContent = T('Envoi…'); }
   if (!paid) { await opnTick(1); if (!openNow().open) { try { if (w) w.close(); } catch (e) {} send.b = 0; toast('🔴 ' + T('Nous sommes fermés')); draw(); return; } }
@@ -2517,7 +2547,7 @@ async function send() {
   if (gift) o.g = (o.g ? o.g + ' · ' : '') + gift;
   const txt = orderText(o.no) + (gift ? '\n\n' + gift : '');
   const wa = 'https://wa.me/' + getCfg('WA') + '?text=' + encodeURIComponent(txt);
-  if (!paid) try { if (w && !w.closed) w.location.href = wa; else window.open(wa, '_blank'); } catch (e) {}
+  if (waMe) try { if (w && !w.closed) w.location.href = wa; else window.open(wa, '_blank'); } catch (e) {}
   let k = '';
   try { k = (await Store.push(o)) || ''; if (window.hfPopBump) hfPopBump(o.l); if (!paid) sentMark(); } catch (e) { const p = st('hfp') || []; p.push(o); st('hfp', p); toast(T('Réseau faible : nouvel essai automatique')); }
   /* après un paiement en ligne, le navigateur bloque l'ouverture automatique de WhatsApp :
@@ -2818,8 +2848,10 @@ async function custPush(silent) {
   } catch (e) { if (!silent) toast('⚠ ' + T('Erreur réseau')); }
 }
 /* Client : message WhatsApp quand c'est prêt (affiché seulement si WhatsApp est activé sur le serveur) */
-let WAON = false, wtel = st('hfwt') || '';
-(async () => { try { const u = PUSHFN(); if (/^https:/.test(u)) { WAON = !!(await (await fetch(u + '?wa=1')).json()).on; if (WAON && $('#tk') && $('#tk').classList.contains('on')) draw(); } } catch (e) {} })();
+let WAON = false, WAALERT = false, wtel = st('hfwt') || '';
+/* WAALERT : le snack reçoit déjà chaque commande sur WhatsApp automatiquement (service « push ») :
+   le client n'a alors plus besoin d'ouvrir WhatsApp pour l'envoyer lui-même */
+(async () => { try { const u = PUSHFN(); if (/^https:/.test(u)) { const j = await (await fetch(u + '?wa=1')).json(); WAON = !!j.on; WAALERT = +j.alert > 0; if (WAON && $('#tk') && $('#tk').classList.contains('on')) draw(); } } catch (e) {} })();
 const telOk = t => /^\+?\d{9,15}$/.test(String(t || '').replace(/[\s.\-\/()]/g, ''));
 function waSub(k) {
   if (!WAON || !k || !telOk(wtel)) return;

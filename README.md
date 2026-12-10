@@ -59,3 +59,23 @@ Icônes des applis : `icons/cuisine-*.png` (écran cuisine, fond bordeaux, toque
 Une commande « à payer au comptoir » est limitée à 3 envois en 20 min par téléphone, et à
 `cashMax` € (120 € par défaut, réglable dans Options & paiements ; 0 = sans limite).
 Au-delà, le client doit payer en ligne ou appeler.
+
+## Sécurité des paiements (mise à jour du 10/12/2026)
+
+- L'écran cuisine n'affiche « ✅ Payé en ligne » que si le paiement Mollie appartient à CETTE commande.
+  Une copie d'une commande déjà payée affiche « ⚠ COPIE : PAIEMENT DÉJÀ UTILISÉ ».
+- La fonction `mollie` refuse un paiement sans commande, vérifie aussi le prix des suppléments
+  (« Suppléments : … » sur le site, « Extra : … » sur la borne) et la boisson ajoutée à un plat.
+- Les commandes de la borne ne sont plus dispensées du contrôle « Article inconnu »
+  (seuls le pourboire ❤ et la remise 🎁 de la borne sont ignorés).
+
+## Alerte WhatsApp automatique (CallMeBot)
+
+Secret Supabase `WA_ALERT` = `+32465582024:CLÉ` (clé reçue en envoyant « I allow callmebot to send me messages »
+au +34 644 66 32 62 depuis ce numéro). Une fois installée, chaque commande (site et borne) arrive sur WhatsApp
+et le site n'ouvre plus WhatsApp chez le client. `WA_ALERT_ALL` = `0` pour la limiter aux commandes payées.
+
+## Pages
+
+- Mentions légales, conditions de vente et confidentialité : https://haythemfood.com/legal/
+  (l'e-mail affiché vient du réglage « E-mail » : Réglages → Infos & Horaires).

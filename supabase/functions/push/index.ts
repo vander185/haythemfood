@@ -137,11 +137,12 @@ const eur = (n: number) => (+n || 0).toFixed(2).replace(".", ",") + " €";
 /* ---------- Alerte WhatsApp automatique au snack (CallMeBot, gratuit, sans Meta) ----------
    Secret WA_ALERT = "+32465582024:1234567"  (numéro:clé ; plusieurs numéros séparés par des virgules).
    Chaque téléphone obtient sa clé en envoyant « I allow callmebot to send me messages » au +34 644 66 32 62.
-   Envoyée pour les commandes payées en ligne et les précommandes : les commandes « au comptoir » partent déjà
-   sur WhatsApp depuis le téléphone du client. Secret WA_ALERT_ALL = "1" : pour toutes les commandes. */
+   Envoyée pour TOUTES les commandes (site et borne, payées ou au comptoir) : dès que cette alerte est installée,
+   le site n'ouvre plus WhatsApp chez le client (il voit « alert » > 0 dans GET ?wa=1).
+   Secret WA_ALERT_ALL = "0" : seulement les commandes payées en ligne et les précommandes. */
 const WA_ALERT = (Deno.env.get("WA_ALERT") || "").split(",")
   .map((x) => x.trim().match(/^(\+?\d{8,15})\s*:\s*([\w-]{4,40})$/)).filter((m): m is RegExpMatchArray => !!m);
-const WA_ALL = (Deno.env.get("WA_ALERT_ALL") || "") === "1";
+const WA_ALL = (Deno.env.get("WA_ALERT_ALL") || "1") !== "0";
 type Ord = { no?: string; mode?: string; nom?: string; w?: string; pre?: number; pay?: string; g?: string; src?: string;
   pd?: { a?: number }; l?: { q?: number; n?: string; p?: number; d?: string[] }[] };
 async function waAlert(o: Ord) {
