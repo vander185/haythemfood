@@ -25,6 +25,11 @@ recharge alors la carte et prévient le client). Un article inconnu est marqué 
 l'affiche « ⚠ Article inconnu ». L'écran cuisine signale aussi « ⚠ PRIX MODIFIÉ » sur toute commande
 (espèces comprises) dont un prix est plus bas que la carte.
 
+Titres-repas : chaque paiement liste les articles avec la catégorie « meal », pour que Mollie propose
+Edenred Repas (et Pluxee / Monizze s'ils sont activés dans Mollie → Paiements en ligne → Voucher).
+Pourboire et remise (❤ 🎁) restent hors titres-repas. Si Mollie refuse les lignes, le paiement est recréé
+sans elles. Contrat Edenred Haythem Food : 04743195 (demande d'activation envoyée dans Mollie le 11/12/2026).
+
 La commande est gardée dans Supabase (table `mollie_orders`) pendant le paiement. Dès que Mollie
 confirme, la fonction `mollie` l'envoie elle-même en cuisine (une seule fois), même si le client
 a fermé la page après avoir payé.

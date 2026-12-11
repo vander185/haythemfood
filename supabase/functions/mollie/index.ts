@@ -358,16 +358,33 @@ Deno.serve(async (req) => {
           o.pv = c.unk && c.unk.length ? { u: c.unk.slice(0, 10) } : 1; // pv = 1 : prix vérifiés
         } else o.pv = 0; // carte injoignable : la cuisine voit « Prix non vérifié » et vérifie
       }
-      const r = await api("payments", {
-        method: "POST",
-        body: JSON.stringify({
-          amount: { currency: "EUR", value: amount.toFixed(2) },
-          description: String(b.desc || "Commande Haythem Food").slice(0, 140),
-          redirectUrl: ret,
-          ...(o && SB ? { webhookUrl: SELF } : {}),
-          locale: "fr_BE",
-        }),
+      const base = {
+        amount: { currency: "EUR", value: amount.toFixed(2) },
+        description: String(b.desc || "Commande Haythem Food").slice(0, 140),
+        redirectUrl: ret,
+        ...(o && SB ? { webhookUrl: SELF } : {}),
+        locale: "fr_BE",
+      };
+      /* Titres-repas (Edenred Repas, Pluxee Lunch, Monizze Meal) : Mollie ne les propose au client que si
+         le paiement liste les articles avec la catégorie « meal ». Pourboire et remise (❤ 🎁) n'y ont pas droit :
+         le client paie cette partie avec un autre moyen. Si Mollie refuse les lignes, le paiement est
+         recréé sans elles (comme avant) : le paiement en ligne ne casse jamais à cause des titres-repas. */
+      const cents = (v: unknown) => Math.round((+v || 0) * 100);
+      // deno-lint-ignore no-explicit-any
+      const lines = (Array.isArray(o.l) ? o.l : []).filter((x: any) => cents(x?.p) > 0).map((x: any) => {
+        const v = (cents(x.p) / 100).toFixed(2);
+        return {
+          description: String(x?.n || "Article").slice(0, 100) || "Article",
+          quantity: 1,
+          unitPrice: { currency: "EUR", value: v },
+          totalAmount: { currency: "EUR", value: v },
+          ...(special(x?.n) ? {} : { categories: ["meal"] }),
+        };
       });
+      const linesOk = lines.length > 0 &&
+        lines.reduce((s: number, x: { totalAmount: { value: string } }) => s + cents(x.totalAmount.value), 0) === cents(amount);
+      let r = await api("payments", { method: "POST", body: JSON.stringify(linesOk ? { ...base, lines } : base) });
+      if (!r.ok && linesOk) { await r.body?.cancel(); r = await api("payments", { method: "POST", body: JSON.stringify(base) }); }
       const p = await r.json();
       if (!r.ok) return out({ error: "mollie", detail: p.detail || "" }, 502);
       if (o && SK) {
