@@ -310,7 +310,7 @@ Deno.serve(async (req) => {
       const id = new URL(req.url).searchParams.get("id") || "";
       /* ?ping : dit seulement si la clé est en mode test ou réel (jamais la clé) */
       if (new URL(req.url).searchParams.has("ping")) return out({ ok: true, mode: key.startsWith("live_") ? "live" : key.startsWith("test_") ? "test" : "access" });
-      /* ?fbid : identité anonyme Firebase de cette fonction (à inscrire sous srv/<uid> dans Firebase) */
+      /* ?fbid : identité anonyme Firebase de cette fonction (vérifie que son pass fonctionne) */
       if (new URL(req.url).searchParams.has("fbid")) { const p = await fbPass(); return out({ ok: !!p, uid: p ? p.u : null }); }
       if (!/^tr_\w{4,40}$/.test(id)) return out({ error: "id" }, 400);
       const q = await api("payments/" + id);
