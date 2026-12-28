@@ -5,6 +5,9 @@ try { CF = JSON.parse(localStorage.getItem('hfc') || '{}') || {}; } catch (e) {}
 const LANGS = ['fr', 'nl', 'en', 'es', 'ar'];
 /* temps d'attente affiché dans le panier (rempli par wteGet) */
 var WTE = { m: 0, t: 0 };
+/* chèques-repas Edenred : v = 1 quand Mollie les a activés (rempli par mealGet, gardé 1 h) */
+var MEAL = { v: 0, t: 0 };
+try { MEAL = JSON.parse(localStorage.getItem('hfmeal') || 'null') || MEAL; } catch (e) {}
 /* heure de Bruxelles : formateur créé une seule fois (le recréer à chaque appel coûtait cher au téléphone) */
 var BXF = null;
 function bxlNow() {
@@ -2224,7 +2227,7 @@ ${(() => { const o = openNow(); return o.open ? '' : `<p class="shutn${PRE ? ' p
 }
 /* Détails du mode de paiement choisi (message, lien, compte bancaire) */
 function payBox() {
-  if (isMol()) return `<div class="pb"><p>🔒 ${esc(T(getCfg('molInfo')))}</p></div>`;
+  if (isMol()) return `<div class="pb"><p>🔒 ${esc(T(getCfg('molInfo')))}</p><p id="mealn"${MEAL.v ? '' : ' hidden'}>🍽️ ${esc(T('Chèques-repas Edenred acceptés : choisissez « Chèques » sur la page de paiement. Si le solde ne suffit pas, vous payez le reste avec un autre moyen.'))}</p></div>`;
   const p = (CF.pays || DEFAULT_PAYS).filter(Boolean).find(x => x.on !== false && x.n === payOf());
   if (!p) return '';
   const r = [];
@@ -2766,7 +2769,21 @@ async function wteGet() {
     const e = $('#wte'); if (e) { e.querySelector('b').textContent = WTE.m; e.hidden = false; }
   } catch (e) {} finally { wteGet.b = 0; }
 }
-const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); wteGet(); hfCount(['p']); }, closeD = () => $('#dr').classList.remove('on');
+/* Chèques-repas acceptés ? La fonction Supabase « mollie-methods » le demande à Mollie (une lecture, gardée 1 h) :
+   le message apparaît tout seul le jour où Edenred est activé, et disparaît s'il est désactivé */
+async function mealGet() {
+  if (mealGet.b || !molOn() || Date.now() - MEAL.t < 36e5) return;
+  mealGet.b = 1;
+  try {
+    const r = await (await fetch(getCfg('molFn').replace(/\/+$/, '') + '-methods')).json();
+    if (r && r.ok) {
+      MEAL = { v: r.meal ? 1 : 0, t: Date.now() };
+      try { localStorage.setItem('hfmeal', JSON.stringify(MEAL)); } catch (e) {}
+      const e = $('#mealn'); if (e) e.hidden = !MEAL.v;
+    }
+  } catch (e) {} finally { mealGet.b = 0; }
+}
+const openD = () => { draw(); $('#dr').classList.add('on'); opnTick(1); wteGet(); mealGet(); hfCount(['p']); }, closeD = () => $('#dr').classList.remove('on');
 
 /* ---- Gestion des clics ---- */
 document.addEventListener('click', e => {

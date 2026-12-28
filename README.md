@@ -28,7 +28,9 @@ l'affiche « ⚠ Article inconnu ». L'écran cuisine signale aussi « ⚠ PRIX 
 Titres-repas : chaque paiement liste les articles avec la catégorie « meal », pour que Mollie propose
 Edenred Repas (et Pluxee / Monizze s'ils sont activés dans Mollie → Paiements en ligne → Voucher).
 Pourboire et remise (❤ 🎁) restent hors titres-repas. Si Mollie refuse les lignes, le paiement est recréé
-sans elles. Contrat Edenred Haythem Food : 04743195 (demande d'activation envoyée dans Mollie le 11/12/2026).
+sans elles. L'identifiant de contrat Edenred du site est enregistré dans Mollie (demande envoyée le 28/12/2026).
+Le panier affiche « Chèques-repas Edenred acceptés » tout seul dès que Mollie les a activés : la fonction Supabase
+`mollie-methods` (lecture seule) le demande à Mollie, et le téléphone garde la réponse 1 h.
 
 La commande est gardée dans Supabase (table `mollie_orders`) pendant le paiement. Dès que Mollie
 confirme, la fonction `mollie` l'envoie elle-même en cuisine (une seule fois), même si le client
