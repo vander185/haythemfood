@@ -78,6 +78,17 @@ const TR = {
     "Sam": "Za",
     "Dim": "Zo",
     "Horaires spéciaux": "Speciale openingsuren",
+    "Jours fériés": "Feestdagen",
+    "Nouvel An": "Nieuwjaar",
+    "Lundi de Pâques": "Paasmaandag",
+    "Fête du Travail": "Dag van de Arbeid",
+    "Ascension": "Hemelvaart",
+    "Lundi de Pentecôte": "Pinkstermaandag",
+    "Fête nationale": "Nationale feestdag",
+    "Assomption": "O.L.V.-Hemelvaart",
+    "Toussaint": "Allerheiligen",
+    "Armistice": "Wapenstilstand",
+    "Noël": "Kerstmis",
     "Fermeture exceptionnelle": "Uitzonderlijke sluiting",
     "du": "van",
     "au": "tot",
@@ -215,6 +226,17 @@ const TR = {
     "Payé en ligne": "Paid online",
     "TVA": "VAT",
     "Horaires spéciaux": "Special hours",
+    "Jours fériés": "Public holidays",
+    "Nouvel An": "New Year’s Day",
+    "Lundi de Pâques": "Easter Monday",
+    "Fête du Travail": "Labour Day",
+    "Ascension": "Ascension Day",
+    "Lundi de Pentecôte": "Whit Monday",
+    "Fête nationale": "Belgian National Day",
+    "Assomption": "Assumption Day",
+    "Toussaint": "All Saints’ Day",
+    "Armistice": "Armistice Day",
+    "Noël": "Christmas Day",
     "Fermeture exceptionnelle": "Exceptional closure",
     "du": "from",
     "au": "to",
@@ -469,6 +491,17 @@ const TR = {
     "Payé en ligne": "Pagado en línea",
     "TVA": "IVA",
     "Horaires spéciaux": "Horario especial",
+    "Jours fériés": "Festivos",
+    "Nouvel An": "Año Nuevo",
+    "Lundi de Pâques": "Lunes de Pascua",
+    "Fête du Travail": "Día del Trabajo",
+    "Ascension": "Ascensión",
+    "Lundi de Pentecôte": "Lunes de Pentecostés",
+    "Fête nationale": "Fiesta nacional",
+    "Assomption": "Asunción",
+    "Toussaint": "Todos los Santos",
+    "Armistice": "Armisticio",
+    "Noël": "Navidad",
     "Fermeture exceptionnelle": "Cierre excepcional",
     "du": "del",
     "au": "al",
@@ -682,6 +715,17 @@ const TR = {
     "Payé en ligne": "مدفوع عبر الإنترنت",
     "TVA": "ض.ق.م",
     "Horaires spéciaux": "مواعيد خاصة",
+    "Jours fériés": "أيام العطل الرسمية",
+    "Nouvel An": "رأس السنة",
+    "Lundi de Pâques": "اثنين الفصح",
+    "Fête du Travail": "عيد العمال",
+    "Ascension": "عيد الصعود",
+    "Lundi de Pentecôte": "اثنين العنصرة",
+    "Fête nationale": "العيد الوطني",
+    "Assomption": "عيد انتقال العذراء",
+    "Toussaint": "عيد جميع القديسين",
+    "Armistice": "يوم الهدنة",
+    "Noël": "عيد الميلاد",
     "Fermeture exceptionnelle": "إغلاق استثنائي",
     "du": "من",
     "au": "إلى",
@@ -828,6 +872,8 @@ const DEFAULT_CFG = {
   /* précommande quand c'est fermé (paiement en ligne) : '1' oui, '0' non ; délai minimum avant le retrait (min) */
   /* fermetures exceptionnelles / horaires spéciaux (voir dayHours) */
   exc: [],
+  /* horaires des jours fériés légaux belges (calculés tout seuls, voir ferOf) ; 'normal' = comme la semaine, 'fermé' = fermé */
+  ferH: '14:30-22:00',
   preOn: '1',
   preLead: 30,
   /* temps de préparation par commande en cours (min), pour le temps d'attente affiché */
@@ -1570,7 +1616,7 @@ function applySiteSettings() {
     fx.textContent = T(getCfg('footer'));
     let fh = ft.querySelector('.fth');
     if (!fh) { fh = document.createElement('span'); fh.className = 'fth'; ft.appendChild(fh); }
-    fh.textContent = '🕒 ' + hoursTxt() + excSoon().map(x => ' · ' + x).join('');
+    fh.textContent = '🕒 ' + hoursTxt() + ferTxt() + excSoon().map(x => ' · ' + x).join('');
     /* Mentions légales et allergènes, en bas de page */
     let fl = ft.querySelector('.fml');
     if (!fl) { fl = document.createElement('span'); fl.className = 'fml'; ft.appendChild(fl); }
@@ -1598,7 +1644,27 @@ const hoursTxt = () => {
    Elles remplacent les horaires de la semaine ces jours-là : statut ouvert/fermé, précommande, textes. */
 const ymdOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const excList = () => (Array.isArray(getCfg('exc')) ? getCfg('exc') : []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.a || ''));
-const excOf = d => { const y = ymdOf(d); return excList().find(e => e.a <= y && y <= (e.b && e.b >= e.a ? e.b : e.a)) || null; };
+const excOf = d => { const y = ymdOf(d); return excList().find(e => e.a <= y && y <= (e.b && e.b >= e.a ? e.b : e.a)) || ferOf(d); };
+/* ---- Jours fériés légaux belges : horaires ferH, chaque année, sans rien encoder.
+   Une exception encodée à la main passe avant ; un jour de fermeture habituel (dimanche) reste fermé. */
+const FERH = /^\d{1,2}[:h.]\d{2}\s*-\s*\d{1,2}[:h.]\d{2}(\s*\/\s*\d{1,2}[:h.]\d{2}\s*-\s*\d{1,2}[:h.]\d{2})?$/;
+const ferH = () => { const h = String(getCfg('ferH')).trim(); return FERH.test(h) ? h.replace(/\s+/g, '') : /^ferm/i.test(h) ? '' : null; };
+function ferName(d) {
+  const y = d.getFullYear(), fx = { '01-01': 'Nouvel An', '05-01': 'Fête du Travail', '07-21': 'Fête nationale', '08-15': 'Assomption', '11-01': 'Toussaint', '11-11': 'Armistice', '12-25': 'Noël' };
+  const k = ymdOf(d).slice(5);
+  /* dimanche de Pâques (calendrier grégorien) */
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), s = h + l - 7 * m + 114;
+  const at = n => ymdOf(new Date(y, Math.floor(s / 31) - 1, s % 31 + 1 + n)).slice(5);
+  return fx[k] || (k === at(1) ? 'Lundi de Pâques' : k === at(39) ? 'Ascension' : k === at(50) ? 'Lundi de Pentecôte' : '');
+}
+function ferOf(d) {
+  const h = ferH(), n = h === null ? '' : ferName(d);
+  if (!n || !String(String(getCfg('hours')).split(',')[(d.getDay() + 6) % 7] || '').trim()) return null;
+  const y = ymdOf(d);
+  return { a: y, b: y, h, n };
+}
+const ferTxt = () => { const h = ferH(); return h === null ? '' : ' · ' + T('Jours fériés') + ' ' + (h ? h.replace(/-/g, '–') : T('fermé')); };
 /* horaires d'un jour précis (heure de Bruxelles) : exception si elle existe, sinon l'horaire de la semaine */
 function dayHours(d) {
   const e = excOf(d);
@@ -1609,10 +1675,12 @@ const dmy = y => y.slice(8, 10) + '/' + y.slice(5, 7);
 /* exceptions des 10 prochains jours, pour les annoncer aux clients */
 function excSoon() {
   const t = ymdOf(bxlNow()), b = bxlNow(), lim = ymdOf(new Date(b.getFullYear(), b.getMonth(), b.getDate() + 10));
-  return excList().filter(e => (e.b || e.a) >= t && e.a <= lim).sort((x, y) => x.a < y.a ? -1 : 1).slice(0, 3).map(e => {
+  const fer = [];
+  for (let k = 0; k <= 10; k++) { const e = excOf(new Date(b.getFullYear(), b.getMonth(), b.getDate() + k)); if (e && !excList().includes(e)) fer.push(e); }
+  return excList().filter(e => (e.b || e.a) >= t && e.a <= lim).concat(fer).sort((x, y) => x.a < y.a ? -1 : 1).slice(0, 3).map(e => {
     const DJ = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], d0 = new Date(e.a + 'T12:00:00');
     const when = e.b && e.b > e.a ? T('du') + ' ' + dmy(e.a) + ' ' + T('au') + ' ' + dmy(e.b) : T(DJ[d0.getDay()]) + ' ' + dmy(e.a);
-    return (e.h ? '🕒 ' + T('Horaires spéciaux') + ' : ' + when + ' · ' + String(e.h).replace(/-/g, '–') : '🗓️ ' + T('Fermeture exceptionnelle') + ' : ' + when) + (e.n ? ' (' + e.n + ')' : '');
+    return (e.h ? '🕒 ' + T('Horaires spéciaux') + ' : ' + when + ' · ' + String(e.h).replace(/-/g, '–') : '🗓️ ' + T('Fermeture exceptionnelle') + ' : ' + when) + (e.n ? ' (' + T(e.n) + ')' : '');
   });
 }
 function excAdd() {
@@ -1667,7 +1735,7 @@ function openNow() {
     return t ? [+t[1] * 60 + +t[2], +t[3] * 60 + +t[4], t[1].padStart(2, '0') + ':' + t[2]] : null;
   }).filter(Boolean);
   if (rg.some(r => now >= r[0] && now < (r[1] <= r[0] ? r[1] + 1440 : r[1]))) return { open: true };
-  const ex = excOf(d), why = ex && !ex.h && ex.n ? ex.n : '';
+  const ex = excOf(d), why = ex && !ex.h && ex.n ? T(ex.n) : '';
   const nx = rg.find(r => r[0] > now);
   if (nx) return { open: false, next: nx[2], when: T('aujourd’hui'), why };
   /* rien d'autre aujourd'hui : on cherche la prochaine ouverture, jusqu'à 7 jours */
@@ -3407,6 +3475,8 @@ window.showAdmTab = (tab, btn) => {
       <div id="adm-opn">${opnSeg()}</div>
       <p class="nt">Enregistré tout de suite, sur tous les téléphones des clients en moins d'une minute. « Auto » suit les horaires ci-dessous. « Ouvert » force l'ouverture jusqu'à la prochaine fermeture prévue (ou minuit), puis le site repasse tout seul en « Auto ». « Fermé » bloque les commandes jusqu'à ce que vous changiez. Aussi disponible sur l'écran cuisine.</p>
       <div class="hrs">${DAYS.map((d, i) => `<span>${d}</span><input id="c_h${i}" value="${esc(hs[i] || '')}" placeholder="Fermé (ex. 11:30-22:30)" style="margin:0">`).join('')}</div>
+      <label>Jours fériés belges, automatique chaque année (ex. 14:30-22:00 ; « fermé » ou « normal » = comme la semaine)</label>
+      <input id="c_ferH" value="${esc(getCfg('ferH'))}">
       <h4>🗓️ Fermetures exceptionnelles & horaires spéciaux</h4>
       <p class="nt">Congés, jours fériés, Ramadan… Ces jours-là, ils remplacent les horaires ci-dessus : le site affiche fermé (ou les horaires spéciaux), refuse les précommandes et prévient les clients 10 jours avant. Enregistré tout de suite.</p>
       <div class="excl">${excList().sort((x, y) => x.a < y.a ? -1 : 1).map(e => `<div class="exr"><span>${esc(dmy(e.a))}${e.b && e.b > e.a ? ' → ' + esc(dmy(e.b)) : ''} · ${e.h ? '🕒 ' + esc(e.h) : '🚫 Fermé'}${e.n ? ' · ' + esc(e.n) : ''}</span><button type="button" class="chip" onclick="excDel('${esc(e.a)}','${esc(e.b || '')}')">🗑️</button></div>`).join('') || '<p class="nt">Aucune pour le moment.</p>'}</div>
@@ -3958,6 +4028,11 @@ window.saveGenCfg = () => {
   });
   /* date de la note Google : sert au rappel « vérifiez la note » dans les réglages */
   if ($('#c_gNote') && (String(getCfg('gNote')) + '|' + String(getCfg('gNb')) !== gOld || ($('#c_gOk') && $('#c_gOk').checked))) CF.cfg.gDate = Date.now();
+  if ($('#c_ferH')) {
+    const fv = $('#c_ferH').value.trim();
+    if (!fv || FERH.test(fv) || /^(ferm|normal)/i.test(fv)) CF.cfg.ferH = fv;
+    else { toast('🕒 Jours fériés : par ex. 14:30-22:00'); return; }
+  }
   if ($('#c_h0')) CF.cfg.hours = DAYS.map((d, i) => $('#c_h' + i).value.replace(/,/g, ' ').trim()).join(',');
   Store.saveConfig(CF);
   build();
